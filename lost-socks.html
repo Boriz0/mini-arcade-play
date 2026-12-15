@@ -24,14 +24,29 @@ button:hover{background:#4a4064}button[hidden]{display:none}button:disabled{opac
 button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
 .pad,.actions{display:flex;gap:.3rem;flex-wrap:wrap}.pad button{font-size:1.2rem}
 #status{min-height:1.6em;margin:.6rem 0;color:var(--mint)}.hint{font-size:.83rem;margin-top:.7rem}
+
+[hidden]{display:none!important}.progress{width:100%;height:.5rem;display:block;margin:.65rem 0 0;accent-color:var(--mint)}
+.finale{text-align:center;background:radial-gradient(ellipse at 50% 40%,#433250,var(--panel) 70%);padding-block:clamp(1.3rem,5vw,2.7rem);overflow:hidden}
+.finale h2{font-size:clamp(2rem,7vw,3.8rem);letter-spacing:-.04em;margin:.1em 0;line-height:1.04}
+.reunion{position:relative;max-width:22rem;margin:.5rem auto}.drawer{width:100%;height:auto;position:relative}
+.reunion-pink{animation:sock-in-left .78s cubic-bezier(.15,.55,.3,1) both}.reunion-mint{animation:sock-in-right .78s .12s cubic-bezier(.15,.55,.3,1) both}
+.spark{transform-origin:150px 32px;animation:spark .46s .66s cubic-bezier(.2,1.65,.3,1) both}
+.confetti i{position:absolute;left:50%;top:55%;width:.47rem;height:.3rem;border-radius:.1rem;background:#ffcf8b;opacity:0;animation:confetti 1.15s var(--delay) ease-out both}
+.confetti i:nth-child(3n){background:var(--pink)}.confetti i:nth-child(3n+1){background:var(--mint)}
+@keyframes sock-in-left{0%{transform:translate(-68px,-36px) rotate(-8deg);opacity:0}100%{transform:translate(0);opacity:1}}
+@keyframes sock-in-right{0%{transform:translate(68px,-36px) rotate(8deg);opacity:0}100%{transform:translate(0);opacity:1}}
+@keyframes spark{0%{transform:scale(.1);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes confetti{0%{transform:translate(0,0);opacity:0}30%{opacity:1}75%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 35px)) rotate(var(--tilt));opacity:0}}
+@media(prefers-reduced-motion:reduce){.reunion-pink,.reunion-mint,.spark,.confetti i{animation:none}}
 </style>
 </head>
 <body><main>
 <div class="kicker">A two-sock puzzle</div>
 <h1>Lost Socks</h1>
 <p>Two socks, two washing machines, one set of controls. Left and right are mirrored; up and down move both socks the same way. Get both onto their dashed squares at the same time.</p>
-<section class="panel" aria-label="Lost Socks puzzle">
+<section id="puzzle" class="panel" aria-label="Lost Socks puzzle">
 <div class="top"><b id="level"></b><span id="score"></span></div>
+<progress class="progress" id="progress" max="10" value="0" aria-label="Loads sorted"></progress>
 <div class="boards">
 <div><div class="label">Pink sock</div><div class="board" id="left" role="img"></div></div>
 <div><div class="label">Mint sock · mirrored</div><div class="board" id="right" role="img"></div></div>
@@ -50,10 +65,34 @@ button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:fo
 </div>
 <p class="hint">Use arrow keys or tap. A wall stops only the sock that hits it. Z undoes a move; R resets.</p>
 </section>
+<section id="ending" class="panel finale" aria-labelledby="ending-title" hidden>
+<div class="kicker">10 / 10 loads sorted</div>
+<h2 id="ending-title" tabindex="-1">A pair again.</h2>
+<p>Ten washes later, the two socks finally share a drawer.</p>
+<div class="reunion" aria-hidden="true">
+<div class="confetti"><i style="--dx:-133px;--dy:-24px;--tilt:55deg;--delay:0ms"></i><i style="--dx:-95px;--dy:-40px;--tilt:98deg;--delay:22ms"></i><i style="--dx:-57px;--dy:-56px;--tilt:141deg;--delay:44ms"></i><i style="--dx:-19px;--dy:-24px;--tilt:184deg;--delay:66ms"></i><i style="--dx:19px;--dy:-40px;--tilt:227deg;--delay:88ms"></i><i style="--dx:57px;--dy:-56px;--tilt:270deg;--delay:110ms"></i><i style="--dx:95px;--dy:-24px;--tilt:313deg;--delay:132ms"></i><i style="--dx:133px;--dy:-40px;--tilt:356deg;--delay:154ms"></i><i style="--dx:-133px;--dy:-114px;--tilt:399deg;--delay:176ms"></i><i style="--dx:-95px;--dy:-82px;--tilt:442deg;--delay:198ms"></i><i style="--dx:-57px;--dy:-98px;--tilt:485deg;--delay:220ms"></i><i style="--dx:-19px;--dy:-114px;--tilt:528deg;--delay:242ms"></i><i style="--dx:19px;--dy:-82px;--tilt:571deg;--delay:264ms"></i><i style="--dx:57px;--dy:-98px;--tilt:614deg;--delay:286ms"></i><i style="--dx:95px;--dy:-114px;--tilt:657deg;--delay:308ms"></i><i style="--dx:133px;--dy:-82px;--tilt:700deg;--delay:330ms"></i></div>
+<svg class="drawer" viewBox="0 0 300 180">
+<ellipse cx="150" cy="158" rx="112" ry="13" fill="#120f20"/>
+<path d="M56 96h188l20 38H36Z" fill="#a16b68" stroke="#39273a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M67 103h166l12 22H55Z" fill="#523650"/>
+<g class="reunion-pink" fill="#ffa9d7" stroke="#39273a" stroke-width="2.5" stroke-linejoin="round">
+<path d="M110 52h31v49c0 12-10 21-22 21H94c-10 0-13-12-5-17l21-13Z"/><path d="M112 63h27m-27 8h27"/>
+</g>
+<g class="reunion-mint" fill="#9aefcf" stroke="#39273a" stroke-width="2.5" stroke-linejoin="round">
+<path d="M160 52h31v40l21 13c8 5 5 17-5 17h-25c-12 0-22-9-22-21Z"/><path d="M162 63h27m-27 8h27"/>
+</g>
+<path d="M37 134h226v14a9 9 0 0 1-9 9H46a9 9 0 0 1-9-9Z" fill="#b77e72" stroke="#39273a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M138 144h24" stroke="#ffd398" stroke-width="5" stroke-linecap="round"/>
+<path class="spark" d="M150 40c-14-10-9-21 0-14 9-7 14 4 0 14Z" fill="#ffcf8b"/>
+</svg>
+</div>
+<p id="final-score"></p>
+<button id="replay" class="primary" type="button">Play again</button>
+</section>
 </main>
 <script>
 'use strict';
-const levels = [{"name":"Spin cycle","goals":[[3,2],[0,3]],"start":[[0,0],[0,2]],"boards":[["..#.","....",".#..","...."],["..#.","..#.","....","...."]],"par":5},{"name":"Inside out","goals":[[3,1],[2,4]],"start":[[2,4],[4,1]],"boards":[[".##..","....#","...#.",".....","....#"],["..#..",".##..",".....","#.#..","....."]],"par":9},{"name":"The last load","goals":[[3,0],[4,4]],"start":[[0,4],[1,0]],"boards":[[".....","#....","...#.",".##.#",".##.."],["....#","....#",".....","####.","...#."]],"par":16}];
+const levels = [{"name":"Spin cycle","goals":[[3,2],[0,3]],"start":[[0,0],[0,2]],"boards":[["..#.","....",".#..","...."],["..#.","..#.","....","...."]],"par":5},{"name":"Inside out","goals":[[3,1],[2,4]],"start":[[2,4],[4,1]],"boards":[[".##..","....#","...#.",".....","....#"],["..#..",".##..",".....","#.#..","....."]],"par":9},{"name":"The tangled load","goals":[[3,0],[4,4]],"start":[[0,4],[1,0]],"boards":[[".....","#....","...#.",".##.#",".##.."],["....#","....#",".....","####.","...#."]],"par":16},{"name":"Lint trap","goals":[[0,2],[0,4]],"start":[[4,3],[0,0]],"boards":[["...#.","..#.#",".#..#","..#..","....."],["..##.",".....","#.###",".....","....."]],"par":13},{"name":"Tumble dry","goals":[[4,1],[3,2]],"start":[[1,2],[0,0]],"boards":[[".#...","#....","..###",".....","...##"],[".....",".#...","#....",".##.#",".#..#"]],"par":14},{"name":"Inside the drum","goals":[[4,0],[3,0]],"start":[[3,4],[0,3]],"boards":[[".....","#..#.","...##","#.#.#","....."],[".....",".#...","..#.#","..#..","..###"]],"par":17},{"name":"The missing drawer","goals":[[4,2],[0,4]],"start":[[2,3],[0,1]],"boards":[["#.##.",".#.#.","#.#..",".....","....#"],["#..#.","...#.","...#.",".#...",".#.##"]],"par":19},{"name":"A long way home","goals":[[2,3],[1,0]],"start":[[2,1],[0,5]],"boards":[["#....#","##.#..","#.##..",".#....",".#....","......"],["#.....",".#..#.","...#.#","..#.##",".##...","......"]],"par":20},{"name":"Almost a pair","goals":[[0,0],[1,1]],"start":[[5,1],[5,4]],"boards":[["...##.","#...#.","#...#.","#..#..","...##.","#....."],[".#.#..","......","...##.",".#..#.",".#..#.","#...##"]],"par":22},{"name":"The final fold","goals":[[1,0],[5,4]],"start":[[2,2],[4,5]],"boards":[["#.....","....#.","##..#.","#.#...","##.#.#","....#."],[".....#",".##...","..###.","..#.#.","#.#.#.",".....#"]],"par":25}];
 function move(board, p, dx, dy) {
   const x = p[0] + dx, y = p[1] + dy;
   return board[y]?.[x] && board[y][x] !== '#' ? [x,y] : p;
@@ -67,7 +106,30 @@ function won(level, pair) {
 const el = id => document.getElementById(id);
 const boards = [el('left'),el('right')];
 const icon = '<svg aria-hidden="true" viewBox="0 0 30 30"><path class="sock" d="M12 3h12v17c0 3-2 6-5 7H8c-5 0-7-6-3-9l7-4z"/><path class="stripe" d="M13 8h10m-10 4h10"/></svg>';
-let levelIndex=0, pair, history;
+const saveKey='mini-arcade:lost-socks:ten-loads';
+function loadProgress(){
+  try {
+    const data=JSON.parse(localStorage.getItem(saveKey));
+    if(Array.isArray(data)&&data.length<=levels.length&&data.every(n=>Number.isSafeInteger(n)&&n>=1))return data;
+  } catch {}
+  return [];
+}
+let completed=loadProgress(), levelIndex=Math.min(completed.length,levels.length-1), pair, history, ended=false;
+function saveProgress(){try{localStorage.setItem(saveKey,JSON.stringify(completed))}catch{}}
+function finish(){
+  ended=true;
+  const total=completed.reduce((sum,n)=>sum+n,0);
+  const onPar=completed.filter((n,i)=>n===levels[i].par).length;
+  el('final-score').textContent=total+' moves total · '+onPar+' of '+levels.length+' loads solved on par';
+  el('puzzle').hidden=true;
+  el('ending').hidden=false;
+  el('ending-title').focus();
+}
+function replay(){
+  completed=[];saveProgress();levelIndex=0;ended=false;
+  el('ending').hidden=true;el('puzzle').hidden=false;
+  reset();el('reset').focus();
+}
 function reset() { pair=levels[levelIndex].start; history=[]; render(); }
 function render() {
   const level=levels[levelIndex], done=won(level,pair), last=levelIndex===levels.length-1;
@@ -83,10 +145,11 @@ function render() {
     })).join('');
   });
   const parked=pair.filter(([x,y],i)=>x===level.goals[i][0]&&y===level.goals[i][1]).length;
-  el('status').textContent=done?(last?'All three loads sorted!':history.length===level.par?'Matched in the fewest moves!':'Both socks matched!'):parked?'One sock home. Both need to reach their squares together.':'';
+  el('status').textContent=done?(last?'The final load is sorted. There’s one drawer left to open.':history.length===level.par?'Matched in the fewest moves!':'Both socks matched!'):parked?'One sock home. Both need to reach their squares together.':'';
+  el('progress').value=levelIndex+(done?1:0);
   el('undo').disabled=history.length===0;
   el('next').hidden=!done;
-  el('next').textContent=last?'Play again':'Next load';
+  el('next').textContent=last?'Open the drawer':'Next load';
 }
 function play(dx,dy) {
   const level=levels[levelIndex];
@@ -99,14 +162,20 @@ function undo(){if(history.length){pair=history.pop();render()}}
 document.querySelectorAll('[data-dx]').forEach(button=>button.addEventListener('click',()=>play(+button.dataset.dx,+button.dataset.dy)));
 el('undo').addEventListener('click',undo);
 el('reset').addEventListener('click',reset);
-el('next').addEventListener('click',()=>{if(won(levels[levelIndex],pair)){levelIndex=(levelIndex+1)%levels.length;reset();el('reset').focus()}});
+el('next').addEventListener('click',()=>{
+  if(ended||!won(levels[levelIndex],pair))return;
+  completed.push(history.length);saveProgress();
+  if(completed.length===levels.length){finish();return}
+  levelIndex++;reset();el('reset').focus();
+});
+el('replay').addEventListener('click',replay);
 const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  if(ended||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
   if(Object.hasOwn(keys,e.key)){e.preventDefault();play(...keys[e.key])}
   else if(e.key.toLowerCase()==='z')undo();
   else if(e.key.toLowerCase()==='r')reset();
 });
-reset();
+if(completed.length===levels.length)finish();else reset();
 </script>
 </body></html>
