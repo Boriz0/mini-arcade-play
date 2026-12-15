@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Something Erased · Mini Arcade</title>
+<meta name="description" content="A tiny wedding photography game. Erase the photobombers, not the happy couple.">
+<style>
+:root{color-scheme:light;--paper:#f8edda;--ink:#302330;--soft:#665363;--plum:#322539;--cream:#fff7e8;--green:#145846;--rose:#a53e59;--line:#d5c2ac}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:#ebdac4;font:1rem/1.45 system-ui,sans-serif}
+main{width:min(47rem,100% - 1.25rem);margin:clamp(.65rem,2.4vw,1.9rem) auto 2rem}
+a{color:var(--green)}:focus-visible{outline:3px solid #a43553;outline-offset:3px}
+.nav,.eyebrow,.shotnum,.clock,.label{font-size:.77rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.nav{display:inline-block;margin-bottom:.3rem;letter-spacing:.07em;padding:.35rem 0}
+h1,h2{font-family:Georgia,serif;line-height:1.04;margin:.16em 0;letter-spacing:-.035em}
+h1{font-size:clamp(2rem,7.3vw,4.35rem)}h1 em{color:var(--rose);font-weight:500}h2{font-size:clamp(1.6rem,6vw,2.55rem)}
+p{margin:.45rem 0}.muted{color:var(--soft)}.eyebrow{color:var(--green);display:block}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:1.05rem;padding:clamp(.72rem,2.5vw,1.2rem);margin-top:.65rem;box-shadow:0 10px 24px #4f25301a}
+#intro{max-width:38rem}.intro-art{border-radius:.7rem;overflow:hidden;aspect-ratio:640/302;background:var(--plum);margin-bottom:.55rem}
+svg{display:block;width:100%;height:auto}.introrow,.head,.tools,.reviewtools,.album-head{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.head{align-items:flex-start;flex-wrap:nowrap}.shotnum{color:var(--green)}.clock{background:var(--plum);color:var(--cream);padding:.43rem .62rem;border-radius:.5rem;min-width:4.15rem;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.07em}.clock.urgent{background:var(--rose)}
+.view{position:relative;background:var(--plum);border:3px solid var(--plum);border-radius:.75rem;overflow:hidden;isolation:isolate;touch-action:manipulation;user-select:none;cursor:crosshair;margin:.55rem 0}
+.view.frozen{cursor:default}
+.shot-status{display:flex;align-items:center;gap:.55rem;min-height:2.08rem;margin:.25rem 0;font-weight:700;font-size:.9rem}
+.led{display:inline-block;width:.76rem;height:.76rem;border:2px solid #806c78;border-radius:50%;flex:none}.shot-status.ready{color:var(--green)}.ready .led{background:#237963;border-color:#237963}
+.aim{display:flex;gap:.35rem}.tools{margin:.45rem 0;gap:.55rem}
+button{color:var(--ink);background:var(--cream);border:1px solid #a69383;border-radius:.62rem;padding:.55rem .85rem;min-height:46px;min-width:46px;font:inherit;font-weight:800;cursor:pointer;touch-action:manipulation}
+button:hover{background:#efe2cb}button[aria-pressed=true]{color:white;background:var(--plum);border-color:var(--plum)}
+button.primary{color:#fff;background:var(--green);border-color:var(--green)}button.primary:hover{background:#1d6e58}
+button.shutter{background:#8c2f4d;color:white;border:2px solid #8c2f4d;min-width:9rem}
+button.shutter:hover{background:#792640}button.shutter.armed{background:var(--green);border-color:var(--green)}
+.hint,.controls-note{font-size:.84rem;color:var(--soft)}.hint{color:var(--green);font-weight:700;margin:.3rem 0 0}
+.reviewtools{margin-top:.55rem;justify-content:flex-start}.reviewtools h3{margin:0 .25rem 0 0;font:700 1.12rem/1.25 Georgia,serif}
+.reviewtools p{width:100%;color:var(--soft);margin:.1rem 0}
+#album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem;margin:.8rem 0}
+figure{margin:0;padding:.4rem;background:var(--cream);border:1px solid var(--line);border-radius:.5rem;box-shadow:0 3px 6px #30233015;overflow:hidden}
+figure:first-child{grid-column:span 2}@media(max-width:440px){figure:first-child{grid-column:auto}.tools .shutter{flex:1;min-width:7rem}.card{padding:.68rem}.nav{font-size:.7rem}}
+figcaption{padding:.38rem .2rem .15rem;font-size:.81rem;font-weight:700}.photo-note{display:block;color:var(--soft);font-weight:500}
+@media(min-width:700px){.hero-title{display:flex;align-items:baseline;gap:1rem}}
+@media(prefers-reduced-motion:no-preference){.view.frozen{animation:flash .26s ease-out}@keyframes flash{0%{filter:brightness(1.8)}100%{filter:brightness(1)}}}
+</style></head>
+<body><main>
+<a class="nav" href="./">← Mini Arcade</a>
+<header><span class="eyebrow">Veil &amp; Vow Studio · Wedding assignment</span><h1>Something <em>Erased</em></h1></header>
+<section class="card" id="intro" aria-labelledby="intro-title">
+<div class="intro-art"><svg viewBox="0 0 640 302" aria-hidden="true" id="cover"></svg></div>
+<h2 id="intro-title">Don’t erase the couple.</h2>
+<p>A wedding ring that removes whatever it circles. A goose with no respect for the seating chart. Take two photos at each of five stops before the party moves on.</p>
+<p class="muted"><strong>Move the ring</strong> with ← / → or tap a lane. <strong>Snap</strong> with Space or the shutter button. A green ring means the photo is ready.</p>
+<div class="introrow"><button type="button" class="primary" id="start">Start the shoot</button><span class="controls-note">10 photos · 24 seconds each</span></div>
+</section>
+<section class="card" id="game" aria-labelledby="scene-title" hidden>
+<div class="head"><div><div class="shotnum" id="shot-label"></div><h2 id="scene-title" tabindex="-1"></h2></div><div class="clock" id="clock" aria-label="Time remaining"></div></div>
+<p class="muted" id="brief"></p>
+<div class="view" id="view"><svg viewBox="0 0 640 350" aria-hidden="true"><g id="scenery"></g><g id="actors"></g><g id="overlay"></g></svg></div>
+<div id="live-tools">
+<div class="shot-status" id="signal"><span class="led"></span><span id="signal-text"></span></div>
+<div class="tools"><div class="aim" role="group" aria-label="Ring position">
+<button type="button" data-lane="0" aria-label="Left lane">←</button><button type="button" data-lane="1" aria-label="Center lane">•</button><button type="button" data-lane="2" aria-label="Right lane">→</button>
+</div><button type="button" class="shutter" id="shutter">◉ &nbsp; Snap photo</button></div>
+<p class="hint" id="hint" hidden></p>
+</div>
+<div class="reviewtools" id="review" hidden>
+<h3 id="review-title" tabindex="-1"></h3><p id="review-copy"></p>
+<button type="button" class="primary" id="keep">Keep photo</button><button type="button" id="retry">Try again</button>
+</div>
+</section>
+<section class="card" id="album" aria-labelledby="album-title" hidden>
+<div class="album-head"><div><div class="eyebrow">Delivered · Ten prints</div><h2 id="album-title" tabindex="-1">The wedding album</h2></div><button type="button" id="replay">Shoot again</button></div>
+<p id="album-line"></p><div id="album-grid"></div>
+</section>
+</main>
+<script>
+'use strict';
+const LANES=[180,320,460], LANE_NAMES=['left','center','right'], RING_Y=185, SHOT_MS=24000;
+const s=(kind,x,y,dx=0,phase=0,dy=0)=>({kind,x,y,dx,phase,dy,bad:!['bride','groom'].includes(kind)});
+const venues=[
+ {title:'The garden portrait',brief:'Erase the goose and the balloon. Keep both newlyweds.',skin:'garden',period:5950,ring:79,help:1,actors:[s('bride',163,184,6),s('groom',482,180,4,1),s('goose',285,218,122,.08,4),s('balloon',347,156,-122,-.04,10)]},
+ {title:'Aisle interruption',brief:'The left aisle is getting crowded. Lose the goose and the bouquet.',skin:'aisle',period:5350,ring:73,help:0,actors:[s('bride',326,188,12),s('groom',446,180,8,2),s('goose',150,217,108,.13,5),s('bouquet',216,175,-122,-.09,12)]},
+ {title:'Cake walk',brief:'The goose has the cake. Erase both before they reach the couple.',skin:'party',period:5100,ring:74,help:2,actors:[s('bride',197,189,12),s('groom',347,183,23,.9),s('goose',433,217,130,.22,6),s('cake',486,177,-129,-.09,8)]},
+ {title:'The confetti photo',brief:'Three intruders this time: goose, balloon, and a drifting confetti cannon.',skin:'garden',period:5400,ring:72,help:1,actors:[s('bride',171,189,13),s('groom',475,183,14,2),s('goose',291,215,131,.2,5),s('balloon',350,149,-113,-.12,12),s('cannon',320,192,132,3.3,6)]},
+ {title:'One last photo',brief:'The couple are moving too. Lose the goose, balloon, and cake in the same frame.',skin:'night',period:5050,ring:70,help:2,actors:[s('bride',206,188,29,.7),s('groom',367,183,24,1.05),s('goose',433,216,137,.20,6),s('balloon',490,149,-128,-.18,7),s('cake',463,185,139,3.33,9)]}
+];
+const alternate=[
+ {title:'The garden, take two',brief:'A paper plane joins the goose. Erase both.',swap:{balloon:'plane'},tempo:1.04,start:.35},
+ {title:'The aisle, take two',brief:'The ring is on the other side now. Clear the goose and bouquet.',tempo:.94,start:.40},
+ {title:'The cake, take two',brief:'The flower dog wants in. Keep it and the cake out of this photo.',swap:{goose:'dog'},tempo:1.04,start:.32},
+ {title:'Confetti, take two',brief:'Clear the goose, balloon, and stray paper plane.',swap:{cannon:'plane'},tempo:.97,start:.48},
+ {title:'The send-off',brief:'Your last frame: erase all three photobombers, but not the moving couple.',tempo:1.05,start:.44}
+];
+const scenes=venues.flatMap((venue,i)=>{
+ const b=alternate[i];
+ return [venue,{...venue,title:b.title,brief:b.brief,period:Math.round(venue.period*b.tempo),start:b.start,ring:venue.ring-2,help:2-venue.help,
+   actors:venue.actors.map(o=>({...o,x:640-o.x,dx:-o.dx,kind:b.swap?.[o.kind]||o.kind}))}];
+});
+const art={
+ bride:'<ellipse cy="64" rx="33" ry="7" fill="#242036" opacity=".24"/><path d="M-19-24q-22 8-24 64 18 2 31-20l24-4Q8-29-19-24" fill="#fff3f8" opacity=".84"/><path d="M-9-2 11-2 17 20 30 59Q0 68-30 59l15-40Z" fill="#fff8eb" stroke="#67566a" stroke-width="2"/><path d="M-5 24-10 55m14-31 10 31" fill="none" stroke="#dcc9d6" stroke-width="2"/><path d="M-10 1l8 9L11 1" fill="none" stroke="#c27c8e" stroke-width="3"/><circle cx="1" cy="-17" r="13" fill="#c9815d"/><path d="M-11-16q-3-18 17-17 10 1 11 13-11 0-19-7-2 9-9 11Z" fill="#482c37"/><path d="M15 15q12 13 0 24" fill="none" stroke="#c9815d" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="33" r="5" fill="#ef778d"/>',
+ groom:'<ellipse cy="64" rx="30" ry="7" fill="#242036" opacity=".24"/><path d="M-16 35h13l-1 27h-12Zm19 0h13v27H4Z" fill="#29233a"/><path d="M-14-2h27l9 17-6 28h-32l-7-27Z" fill="#3b3655" stroke="#252239" stroke-width="2"/><path d="M-8-3 0 20 8-3Z" fill="#fff2db"/><path d="M-7 1 7 8V0L-7 7Z" fill="#922e59"/><circle cy="-17" r="13" fill="#a96351"/><path d="M-13-15q-4-18 15-18 10 2 12 13-9 0-15-5-3 7-12 10" fill="#252134"/><path d="M-16 61h14v4h-17Zm19 0h14l2 4H3Z" fill="#211c2c"/>',
+ goose:'<ellipse cy="23" rx="31" ry="6" fill="#312e3a" opacity=".23"/><path d="M-17 11l-4 9m29-9 3 10" stroke="#e9a658" stroke-width="4" stroke-linecap="round"/><ellipse cx="-5" cy="2" rx="28" ry="15" fill="#fff4e0" stroke="#685260" stroke-width="2"/><path d="M8 5q16-10 10-24-2-8 6-14" fill="none" stroke="#fff4e0" stroke-width="12" stroke-linecap="round"/><circle cx="24" cy="-31" r="9" fill="#fff4e0"/><path d="M30-34 45-30l-14 5Z" fill="#f2a04b"/><circle cx="26" cy="-33" r="1.8" fill="#322539"/><path d="M-22 1q14 12 25 0" fill="none" stroke="#d4b8aa" stroke-width="2"/>',
+ balloon:'<path d="M0 13c-10 12 13 22 2 37" stroke="#756374" fill="none" stroke-width="2"/><path d="M0 13l-5 5h10Z" fill="#943f66"/><ellipse cy="-7" rx="18" ry="24" fill="#da527d" stroke="#943f66" stroke-width="2"/><ellipse cx="-6" cy="-18" rx="4" ry="8" fill="#ffb5c5" transform="rotate(18 -6 -18)"/>',
+ bouquet:'<path d="M-14-3 2 19 13-1Z" fill="#e1af74" stroke="#7f5358" stroke-width="2"/><path d="M2 19 5 23m-8-7 9-4" stroke="#955066" stroke-width="2"/><path d="M-13 0-22-12-10-10 3-16 15-10 20-6 11 2Z" fill="#357e69"/><circle cx="-11" cy="-9" r="7" fill="#fa8a9e"/><circle cx="8" cy="-10" r="8" fill="#efc663"/><circle cy="-17" r="7" fill="#fff3e1"/>',
+ cake:'<ellipse cy="17" rx="26" ry="4" fill="#a7686d"/><path d="M-21-5h42v21h-42Z" fill="#f5c2bf" stroke="#8d5968" stroke-width="2"/><path d="M-14-16h28v13h-28Z" fill="#fff0d6" stroke="#8d5968" stroke-width="2"/><path d="M-20 1q6 8 12 0 7 8 14 0 7 8 14 0" fill="none" stroke="#fff0d6" stroke-width="3"/><path d="M0-16v-10m-5 6 5-6 5 6" fill="none" stroke="#eab95f" stroke-width="2"/>',
+ plane:'<path d="M-25-10 27-16 7 19 1 5-10 12Z" fill="#fff5e0" stroke="#705375" stroke-width="2" stroke-linejoin="round"/><path d="M1 5l26-21-37 28M-30 2l-12 3m16 4-9 5" fill="none" stroke="#be7a91" stroke-width="2" stroke-linecap="round"/>',
+ dog:'<ellipse cy="23" rx="27" ry="5" fill="#312e3a" opacity=".23"/><path d="M-21 7v12m12-8v10m19-13v13" stroke="#805244" stroke-width="5" stroke-linecap="round"/><ellipse cx="-5" cy="3" rx="22" ry="12" fill="#df9e6d"/><path d="M-23 2l-10-10" stroke="#805244" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="-4" r="13" fill="#df9e6d"/><path d="M10-14q-10 4-4 18 5 5 7-5l1-12" fill="#805244"/><circle cx="20" cy="-7" r="2" fill="#362738"/><circle cx="27" cy="-2" r="2.7" fill="#362738"/><path d="M6 4l9 6m-2-2 2 6" stroke="#a83960" stroke-width="3"/>',
+ cannon:'<g transform="rotate(-35)"><rect x="-7" y="-15" width="14" height="32" rx="4" fill="#66529d" stroke="#3b315a" stroke-width="2"/><path d="M-6 4H6m-6-12v5" stroke="#f4c769" stroke-width="3"/><path d="M-5-23l-5-7m10 5v-9m5 11 7-7" stroke="#b84268" fill="none" stroke-width="3" stroke-linecap="round"/></g>'
+};
+const names={bride:'the bride',groom:'the groom',goose:'the goose',balloon:'the balloon',bouquet:'the bouquet',cake:'the cake',cannon:'the cannon',plane:'the paper plane',dog:'the flower dog'};
+const palette={
+ garden:['#f3cdb3','#ba797f','#626f66','#58816b','#446b60','#e2a789'],
+ aisle:['#f1d8d0','#aa8297','#786382','#806989','#655978','#d3a9a8'],
+ party:['#eec7b8','#d0907d','#837079','#897267','#755c68','#e6ac8a'],
+ night:['#9a82aa','#6f628a','#4a506e','#4c5572','#41425f','#b594a9']
+};
+function backdrop(skin){
+ const [sky,hill,trees,floor,low,sun]=palette[skin];
+ let image='<rect width="640" height="350" fill="'+sky+'"/><circle cx="504" cy="72" r="36" fill="'+sun+'" opacity=".8"/><path d="M0 183Q123 78 222 154T432 141 640 152V350H0Z" fill="'+hill+'"/>';
+ image+='<path d="M0 211Q145 166 248 209T640 196V350H0Z" fill="'+trees+'"/><path d="M0 232Q340 224 640 235V350H0Z" fill="'+floor+'"/><path d="M0 292Q335 272 640 288V350H0Z" fill="'+low+'"/>';
+ if(skin==='garden'||skin==='aisle'){
+  image+='<path d="M234 240v-88a86 86 0 0 1 172 0v88" fill="none" stroke="#fff1d2" stroke-width="9"/><path d="M234 153q14-62 76-73m85 49q-18-26-57-40" fill="none" stroke="#4e7a65" stroke-width="13" stroke-linecap="round"/>';
+  for(const [x,y] of [[238,130],[254,107],[278,91],[299,85],[345,88],[367,97],[388,116],[405,144]])image+='<circle cx="'+x+'" cy="'+y+'" r="7" fill="'+(x%2?'#ee8b9b':'#ffdba2')+'"/>';
+ }else{
+  image+='<path d="M0 57q170 96 320 22 155 68 320-12" fill="none" stroke="#4e3b58" stroke-width="2"/>';
+  for(const [x,y] of [[18,68],[65,87],[116,100],[169,109],[223,107],[273,97],[323,83],[381,100],[438,108],[492,108],[553,95],[613,76]])image+='<path d="M'+x+' '+y+'v8" stroke="#4e3b58" stroke-width="2"/><circle cx="'+x+'" cy="'+(y+11)+'" r="5" fill="#fff1a7"/>';
+ }
+ return image+'<path d="M0 327H640" stroke="#ffffff" opacity=".16" stroke-width="2"/>';
+}
+function pose(scene,ms){
+ const q=((ms+scene.period*(scene.start??.19))%scene.period)/scene.period*Math.PI*2;
+ return scene.actors.map(o=>({...o,x:o.x+Math.sin(q+o.phase)*o.dx,y:o.y+Math.cos(q+o.phase)*o.dy}));
+}
+function evaluate(actors,lane,radius){
+ const visible=[], erased=[];
+ actors.forEach(o=>((o.x-LANES[lane])**2+(o.y-RING_Y)**2<=radius**2?erased:visible).push(o));
+ const missed=visible.filter(o=>o.bad), lost=erased.filter(o=>!o.bad);
+ return {visible,missed,lost,perfect:!missed.length&&!lost.length,quality:20-lost.length*6-missed.length*2};
+}
+function sprite(o,faded=false){
+ return '<g transform="translate('+o.x.toFixed(1)+' '+o.y.toFixed(1)+')"'+(faded?' opacity=".34"':'')+'>'+art[o.kind]+'</g>';
+}
+const el=id=>document.getElementById(id);
+const laneButtons=Array.from(document.querySelectorAll('[data-lane]'));
+const frameMarks='<path d="M30 46V27h20m540 0h20v19M30 302v21h20m540 0h20v-21" fill="none" stroke="#fff5df" stroke-width="2.5" opacity=".75"/>';
+let index=0, lane=1, mode='intro', sceneStart=0, raf=0, best=null, photo=null, pictures=[], lastPaint=0;
+function chooseLane(n){
+ if(mode!=='aim')return;
+ lane=Math.max(0,Math.min(2,n));
+ laneButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===lane)));
+ paint(performance.now());
+}
+function paint(now){
+ if(mode!=='aim')return;
+ const scene=scenes[index],elapsed=Math.max(0,now-sceneStart);
+ const actors=pose(scene,elapsed),ev=evaluate(actors,lane,scene.ring),x=LANES[lane],r=scene.ring;
+ el('actors').innerHTML=actors.map(o=>sprite(o,!ev.visible.includes(o))).join('');
+ const stroke=ev.perfect?'#b9ffdf':'#fff0c1';
+ el('overlay').innerHTML=frameMarks+'<circle cx="'+x+'" cy="'+RING_Y+'" r="'+r+'" fill="none" stroke="#252037" stroke-opacity=".5" stroke-width="9"/><circle cx="'+x+'" cy="'+RING_Y+'" r="'+r+'" fill="none" stroke="'+stroke+'" stroke-width="4"/><circle cx="'+x+'" cy="'+RING_Y+'" r="'+(r+5)+'" fill="none" stroke="'+stroke+'" stroke-opacity=".56" stroke-width="1.5"/><path d="M'+(x-10)+' '+(RING_Y-r-7)+'l10-10 10 10-10 5Z" fill="'+stroke+'"/>'+actors.map(o=>'<circle cx="'+o.x.toFixed(1)+'" cy="'+o.y.toFixed(1)+'" r="3" fill="'+(o.bad?'#ffd17f':'#e5e3ff')+'" stroke="#2b2132" stroke-width="1"/>').join('');
+ const left=Math.max(0,Math.ceil((SHOT_MS-elapsed)/1000));
+ el('clock').textContent=left+'s';el('clock').classList.toggle('urgent',left<=10);
+ el('signal').classList.toggle('ready',ev.perfect);el('shutter').classList.toggle('armed',ev.perfect);
+ el('signal-text').textContent=ev.perfect?'Clear shot! Snap now.':ev.lost.length?'Careful: the ring would erase '+ev.lost.map(o=>names[o.kind]).join(' and ')+'.':'Get all '+actors.filter(o=>o.bad).length+' photobombers into the ring.';
+ const hint=el('hint');hint.hidden=elapsed<12000;
+ hint.textContent='Try the '+LANE_NAMES[scene.help]+' lane and watch for the green ring.';
+}
+function run(now){
+ if(mode!=='aim'&&mode!=='review')return;
+ if(now-sceneStart>=SHOT_MS){
+  if(mode==='aim')finishShot(best||takeFrame(now),true);
+  else if(mode==='review')finishShot(best||photo,true);
+  return;
+ }
+ if(now-lastPaint>=32){
+  lastPaint=now;
+  if(mode==='aim')paint(now);
+  else {const remaining=Math.max(0,Math.ceil((SHOT_MS-(now-sceneStart))/1000));el('clock').textContent=remaining+'s';el('clock').classList.toggle('urgent',remaining<=10);}
+ }
+ raf=requestAnimationFrame(run);
+}
+function startScene(n){
+ cancelAnimationFrame(raf);index=n;best=null;photo=null;lane=1;sceneStart=performance.now();lastPaint=0;
+ el('intro').hidden=true;el('album').hidden=true;el('game').hidden=false;
+ const scene=scenes[index];
+ el('shot-label').textContent='Photo '+(index+1)+' / '+scenes.length;
+ el('scene-title').textContent=scene.title;el('brief').textContent=scene.brief;
+ el('scenery').innerHTML=backdrop(scene.skin);
+ aim();el('scene-title').focus();
+}
+function aim(){
+ mode='aim';el('view').classList.remove('frozen');el('review').hidden=true;el('live-tools').hidden=false;
+ chooseLane(lane);cancelAnimationFrame(raf);raf=requestAnimationFrame(run);
+}
+function takeFrame(now){
+ const scene=scenes[index],shot=evaluate(pose(scene,Math.max(0,now-sceneStart)),lane,scene.ring);
+ return {...shot,skin:scene.skin,scene:scene.title};
+}
+function join(list){return new Intl.ListFormat('en').format(list.map(o=>names[o.kind]));}
+function caption(shot){
+ if(shot.perfect)return 'The couple stays. The photobombers are gone.';
+ const parts=[];
+ if(shot.lost.length)parts.push('Oops, you erased '+join(shot.lost)+'.');
+ if(shot.missed.length)parts.push('Still in frame: '+join(shot.missed)+'.');
+ return parts.join(' ');
+}
+function snap(){
+ if(mode!=='aim')return;
+ const now=performance.now();
+ if(now-sceneStart>=SHOT_MS){finishShot(best||takeFrame(now),true);return;}
+ const shot=takeFrame(now);
+ if(!best||shot.quality>best.quality)best=shot;
+ finishShot(shot,false);
+}
+function finishShot(shot,expired){
+ cancelAnimationFrame(raf);photo=shot;
+ mode=expired||shot.perfect?'locked':'review';
+ if(expired)el('clock').textContent='Time';
+ el('view').classList.add('frozen');el('actors').innerHTML=shot.visible.map(o=>sprite(o)).join('');el('overlay').innerHTML='';
+ el('live-tools').hidden=true;el('review').hidden=false;
+ el('review-title').textContent=shot.perfect?'Picture perfect.':expired?'That’s a wrap.':'A wedding outtake.';
+ el('review-copy').textContent=(expired&&!shot.perfect?'Time’s up. Here’s the best frame you caught. ':'')+caption(shot);
+ el('retry').hidden=mode==='locked';
+ el('keep').textContent=index===scenes.length-1?'Open the album':shot.perfect?'Keep & next photo':'Keep photo';
+ el('review-title').focus();
+ if(mode==='review')raf=requestAnimationFrame(run);
+}
+function keep(){
+ if(mode!=='locked'&&mode!=='review')return;
+ pictures.push(photo);
+ if(index+1<scenes.length)startScene(index+1);else album();
+}
+function album(){
+ cancelAnimationFrame(raf);mode='album';
+ el('game').hidden=true;el('album').hidden=false;
+ const clean=pictures.filter(p=>p.perfect).length;
+ el('album-line').textContent=clean===scenes.length?'Ten clean portraits. Even the goose couldn’t spoil this wedding.':clean+' of '+scenes.length+' clean portraits. The couple asked for a wedding album, not a documentary about geese.';
+ el('album-grid').innerHTML=pictures.map((p,i)=>'<figure><svg viewBox="0 0 640 350" aria-hidden="true">'+backdrop(p.skin)+p.visible.map(o=>sprite(o)).join('')+'</svg><figcaption>'+String(i+1).padStart(2,'0')+' · '+p.scene+'<span class="photo-note">'+caption(p)+'</span></figcaption></figure>').join('');
+ el('album-title').focus();
+}
+const coverScene=scenes[0];
+el('cover').innerHTML=backdrop('garden')+pose(coverScene,900).map(o=>sprite(o)).join('')+'<circle cx="320" cy="185" r="79" fill="none" stroke="#fff0c1" stroke-width="5"/><path d="M309 99l11-12 11 12-11 4Z" fill="#fff0c1"/>'+frameMarks;
+el('start').addEventListener('click',()=>{pictures=[];startScene(0)});
+el('replay').addEventListener('click',()=>{pictures=[];startScene(0)});
+el('shutter').addEventListener('click',snap);
+el('keep').addEventListener('click',keep);
+el('retry').addEventListener('click',()=>{if(mode==='review'){if(performance.now()-sceneStart>=SHOT_MS){finishShot(best||photo,true);return;}aim();el('shutter').focus();}});
+laneButtons.forEach(b=>b.addEventListener('click',()=>chooseLane(Number(b.dataset.lane))));
+el('view').addEventListener('pointerup',e=>{
+ if(mode!=='aim'||e.button>0)return;
+ const b=el('view').getBoundingClientRect();
+ const position=((e.clientX-b.left)/b.width)*640;
+ const closest=LANES.reduce((pick,x,i)=>Math.abs(x-position)<Math.abs(LANES[pick]-position)?i:pick,0);
+ chooseLane(closest);
+});
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+ if(mode==='aim'){
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();chooseLane(lane+(e.key==='ArrowLeft'?-1:1));}
+  else if(e.code==='Space'){e.preventDefault();snap();}
+ }else if((mode==='review'||mode==='locked')&&e.key==='Enter'&&e.target.tagName!=='BUTTON'){
+  e.preventDefault();keep();
+ }
+});
+</script></body></html>
