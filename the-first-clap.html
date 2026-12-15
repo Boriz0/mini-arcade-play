@@ -233,6 +233,7 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 'use strict';
 const el=id=>document.getElementById(id);
 const MUSIC_START=5650, END=41200, INTERRUPT_DELAY=3000, SAD_AT=END+5500, TEARS_AT=END+8500, SILENT_END=END+15700;
+const MASTER_GAIN=1.30;
 const MIN_CLAP_GAP=160, CLAP_WINDOW=3400, CROWD_BURST=3, OVATION_EXTRA=6;
 const scriptNotes=[
  [5650,60,.85],[6730,64,.55],[7510,67,.66],[8640,65,.58],[9390,64,.6],[10120,62,.7],[11600,60,.62],
@@ -258,7 +259,7 @@ const captions=[
 ];
 let ctx=null,master=null,clapBuffer=null,soundOn=true,rafId=null;
 let active=false,manualPaused=false,hiddenPaused=false,pausedAt=null,timeZero=0,lastClap=-Infinity,previous=-1,noteIndex=0;
-let firstClap=null,crowdAt=null,ovationAt=null,interruptedAt=null,crowdCount=0,clapCount=0,recentClaps=[],playedEarly=false;
+let firstClap=null,crowdAt=null,crowdReplyAt=null,ovationAt=null,interruptedAt=null,crowdCount=0,clapCount=0,recentClaps=[],playedEarly=false;
 let nervousUntil=-1,ringAt=-1,endingAt=null,epiloguePlayed=false,crowdIndex=0,ovationIndex=0,whistleIndex=0;
 let audioNoise=[],ovationNoise=[];
 const whistles=[[440,-.67,1],[1470,.66,1.14],[2830,-.28,.94],[4410,.49,1.08]];
@@ -270,7 +271,7 @@ function openAudio(){
   if(!ctx){
    const Audio=window.AudioContext||window.webkitAudioContext;ctx=new Audio();
    const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=7;
-   master=ctx.createGain();master.gain.value=soundOn?.65:0;master.connect(limiter);limiter.connect(ctx.destination);
+   master=ctx.createGain();master.gain.value=soundOn?MASTER_GAIN:0;master.connect(limiter);limiter.connect(ctx.destination);
    const length=Math.floor(ctx.sampleRate*.27);clapBuffer=ctx.createBuffer(1,length,ctx.sampleRate);
    const wave=clapBuffer.getChannelData(0);let prior=0;
    for(let i=0;i<length;i++){
@@ -360,7 +361,7 @@ function begin(){
  openAudio();
  if(rafId!==null)cancelAnimationFrame(rafId);
  active=true;manualPaused=false;hiddenPaused=Boolean(document.hidden);pausedAt=null;timeZero=performance.now();
- firstClap=null;crowdAt=null;ovationAt=null;interruptedAt=null;crowdCount=0;clapCount=0;recentClaps=[];playedEarly=false;
+ firstClap=null;crowdAt=null;crowdReplyAt=null;ovationAt=null;interruptedAt=null;crowdCount=0;clapCount=0;recentClaps=[];playedEarly=false;
  nervousUntil=-1;ringAt=-1;endingAt=null;epiloguePlayed=false;
  noteIndex=0;crowdIndex=0;ovationIndex=0;whistleIndex=0;previous=-1;lastClap=-Infinity;
  el('front').hidden=true;el('result').hidden=true;el('live').hidden=false;el('pause').disabled=false;
@@ -380,6 +381,9 @@ function inputClap(){
  recentClaps.push(t);
  if(crowdAt===null&&recentClaps.length>=CROWD_BURST){
   crowdAt=t;crowdCount=clapCount;
+  // Only a scheduled crowd clap at or after the last note can count as a reply.
+  const reply=audioNoise.find(([offset])=>t+offset>=END);
+  crowdReplyAt=reply?t+reply[0]:null;
   if(t>=END)endingAt=Math.max(endingAt,t+15700);
  }else if(crowdAt!==null&&ovationAt===null&&clapCount-crowdCount>=OVATION_EXTRA&&recentClaps.length>=4){
   ovationAt=t;
@@ -413,11 +417,12 @@ function setAudience(delta,ovation){
 function outcome(){
  if(interruptedAt!==null)return ['“When everyone stood up, I thought I was supposed to stop.”','“I looked for you in the second row. I bowed, but there was still a little more I wanted you to hear.”', 'When you got everyone on their feet, I felt brave enough to bow. I wish I’d felt brave enough to keep playing.'];
  if(ovationAt!==null)return ['“When everyone stood up, I thought I was supposed to leave.”','“Then I saw you still clapping. So I bowed again.”', firstClap===null?'It was easier to believe the room was cheering for me once I’d played the last note.':'I thought one wrong note had spoiled the whole thing. You were still clapping when I looked up.'];
- if(crowdAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”', firstClap===null?'They clapped before the end. I wish I knew what they thought of the part I was proudest of.':'I knew you’d come for me. I didn’t expect anyone else to clap, too.'];
+ if(crowdReplyAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”','I knew you’d come for me. I didn’t expect anyone else to clap, too.'];
  if(firstClap!==null&&firstClap>=TEARS_AT)return ['“I thought the silence meant I’d got everything wrong.”','“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”', 'For a second I thought even you wished I hadn’t played. I’m glad I heard you before I left.'];
  if(firstClap!==null&&firstClap>=SAD_AT)return ['“I thought I’d have to get up in all that silence.”','“Then I heard you. I stayed at the piano a second longer.”', 'The longer it stayed quiet, the worse I remembered playing. Your clap made me stop counting the mistakes.'];
  if(firstClap!==null&&playedEarly)return ['“When you clapped in the middle, I lost my place.”','“After the last note, I looked up. That time I could smile.”', 'The first clap made me lose my place. The one after the last note made me glad you came.'];
  if(firstClap!==null)return ['“I saw you in the second row.”','“I’d been looking at the keys so long, I forgot I could look up.”', 'I only heard one person clap. I was really glad it was you.'];
+ if(crowdAt!==null)return ['“For a minute I thought they liked it.”','“After the last note, nobody clapped. I couldn’t tell what had changed.”','They clapped before the end. I wish I knew what they thought of the part I was proudest of.'];
  if(playedEarly)return ['“I heard a clap when I was still trying to find my place.”','“After the last note I waited for another one. I wish I hadn’t looked at the floor.”', 'I kept waiting for you to clap again. I started to think I’d let you down.'];
  return ['“I kept looking at the floor so no one would see me cry.”','“I liked the ending when I played it at home. I think I’ll play it there again tonight.”', 'When even the second row stayed quiet, I thought I’d let everyone down.'];
 }
@@ -434,7 +439,10 @@ function frame(){
  if(interruptedAt===null&&ovationAt!==null&&ovationAt+INTERRUPT_DELAY<END&&t>=ovationAt+INTERRUPT_DELAY){
   interruptedAt=ovationAt+INTERRUPT_DELAY;endingAt=interruptedAt+11200;
  }
- if(interruptedAt===null&&t>=END&&firstClap===null&&crowdAt!==null){firstClap=END;endingAt=END+16800;}
+ if(interruptedAt===null&&firstClap===null&&t>=END){
+  const replyAt=ovationAt!==null?Math.max(END,ovationAt):crowdReplyAt;
+  if(replyAt!==null&&t>=replyAt){firstClap=replyAt;endingAt=replyAt+16800;}
+ }
  musicProgress(t);
  if(interruptedAt===null&&firstClap===null&&t>=SILENT_END){el('stage').dataset.emotion='cry';finish();return;}
  if(endingAt!==null&&t>=endingAt){finish();return;}
@@ -445,6 +453,7 @@ function frame(){
  if(previous<47450&&t>=47450&&firstClap===null&&interruptedAt===null)paper();
  const since=firstClap===null?-1:t-firstClap;
  const delta=crowdAt===null?-1:t-crowdAt;
+ const crowdActive=delta>=0&&delta<audioNoise[audioNoise.length-1][0]+220;
  const ovation=ovationAt===null?-1:t-ovationAt;
  if(delta>=0){
   while(crowdIndex<audioNoise.length&&audioNoise[crowdIndex][0]<=delta){
@@ -487,7 +496,7 @@ function frame(){
  }else if(t<END){
   let current=captions[0][1];for(const [stamp,words] of captions)if(t>=stamp)current=words;
   setText('moment','No. 7 · Mina');
-  setText('caption',ovation>=0?'A whistle, then people on their feet. Mina tries to keep playing.':delta>=0?'A few people mistake the clapping for the end of the piece.':emotion==='nervous'?'Mina flinches. Her hand hesitates over the keys.':current);
+  setText('caption',ovation>=0?'A whistle, then people on their feet. Mina tries to keep playing.':crowdActive?'A few people mistake the clapping for the end of the piece.':emotion==='nervous'?'Mina flinches. Her hand hesitates over the keys.':current);
  }else if(firstClap===null){
   setText('moment','No. 7 · The last note');
   setText('caption',emotion==='cry'?'Mina wipes her cheek with her sleeve.':emotion==='sad'?'Mina looks out at the rows of quiet faces, then down at her shoes.':'Her hands leave the keys.');
@@ -495,12 +504,13 @@ function frame(){
   setText('moment','No. 7 · Small Weather');
   const line=ovation>=0
    ?(ovation<5400?'A whistle cuts through the clapping. People stand.':'Mina is smiling so hard she almost forgets to bow.')
-   :delta>=0
+   :crowdActive
     ?(delta<3200?'Two people across the aisle take up your rhythm.':'More hands join in.')
+    :crowdReplyAt!==null&&delta>=0?'The last few claps fade. Mina takes a breath.'
     :since<3600?'Mina looks straight at you. A small smile.':'A few people are watching you now.';
   setText('caption',line);
  }
- setAudience(delta,ovation);
+ setAudience(crowdActive||ovation>=0?delta:-1,ovation);
  const ring=el('applauseRing'),sincePress=t-ringAt;
  if(motionOK&&sincePress>=0&&sincePress<650){ring.style.opacity=String((1-sincePress/650)*.68);ring.setAttribute('r',String(14+sincePress*.19));}
  else ring.style.opacity='0';
@@ -516,7 +526,7 @@ el('sound').addEventListener('click',()=>{
  soundOn=!soundOn;setText('sound',soundOn?'Sound on':'Sound off');
  el('sound').setAttribute('aria-pressed',String(soundOn));
  if(soundOn&&active&&pausedAt===null)openAudio();
- if(master&&ctx)master.gain.setTargetAtTime(soundOn?.65:0,ctx.currentTime,.025);
+ if(master&&ctx)master.gain.setTargetAtTime(soundOn?MASTER_GAIN:0,ctx.currentTime,.025);
 });
 document.addEventListener('visibilitychange',()=>{hiddenPaused=Boolean(document.hidden);setPause();});
 document.addEventListener('keydown',e=>{
