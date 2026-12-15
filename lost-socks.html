@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lost Socks · Mini Arcade</title>
+<style>
+:root{color-scheme:dark;--ink:#f6f2fd;--muted:#c0b9d1;--panel:#242039;--line:#4c4365;--pink:#ffa9d7;--mint:#9aefcf}
+*{box-sizing:border-box}body{margin:0;background:#171427;color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(44rem,100% - 1.5rem);margin:clamp(1rem,5vh,3rem) auto}
+a{color:var(--mint)}h1{font-size:clamp(2.1rem,8vw,3.8rem);line-height:1.04;margin:.13em 0;letter-spacing:-.04em}p{margin:.45rem 0;color:var(--muted)}
+.kicker{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--mint)}
+.panel{margin-top:1.2rem;padding:clamp(.65rem,3vw,1.25rem);background:var(--panel);border:1px solid var(--line);border-radius:1rem}
+.top,.controls{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}.top b{font-size:1.1rem}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,3vw,1.1rem);margin:.85rem 0}
+.board{aspect-ratio:1;display:grid;gap:3px;padding:4px;background:#120f20;border:1px solid var(--line);border-radius:.65rem}
+.label{font-size:.77rem;text-align:center;letter-spacing:.04em;margin:.3rem 0;text-transform:uppercase;font-weight:800}
+#left{--sock:var(--pink)}#right{--sock:var(--mint)}.tile{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border-radius:4px;background:#342e4d}
+.wall{background:repeating-linear-gradient(135deg,#594e70 0 4px,#443a5a 4px 8px)}
+.goal::before{content:"";position:absolute;inset:13%;border:2px dashed var(--sock);border-radius:22%}
+svg{display:block;width:70%;height:70%;z-index:1;overflow:visible}.sock{fill:var(--sock);stroke:#252039;stroke-width:1.5;stroke-linejoin:round}.stripe{fill:none;stroke:#252039;stroke-width:2;stroke-linecap:round}
+button{background:#39314f;border:1px solid #6c6089;color:var(--ink);border-radius:.6rem;min-width:44px;min-height:44px;padding:.45rem .7rem;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:hover{background:#4a4064}button[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.pad,.actions{display:flex;gap:.3rem;flex-wrap:wrap}.pad button{font-size:1.2rem}
+#status{min-height:1.6em;margin:.6rem 0;color:var(--mint)}.hint{font-size:.83rem;margin-top:.7rem}
+</style>
+</head>
+<body><main>
+<div class="kicker">A two-sock puzzle</div>
+<h1>Lost Socks</h1>
+<p>Two socks, two washing machines, one set of controls. Left and right are mirrored; up and down move both socks the same way. Get both onto their dashed squares at the same time.</p>
+<section class="panel" aria-label="Lost Socks puzzle">
+<div class="top"><b id="level"></b><span id="score"></span></div>
+<div class="boards">
+<div><div class="label">Pink sock</div><div class="board" id="left" role="img"></div></div>
+<div><div class="label">Mint sock · mirrored</div><div class="board" id="right" role="img"></div></div>
+</div>
+<p id="status" role="status"></p>
+<div class="controls">
+<div class="pad" aria-label="Movement controls">
+<button data-dx="-1" data-dy="0" aria-label="Move left">←</button>
+<button data-dx="0" data-dy="-1" aria-label="Move up">↑</button>
+<button data-dx="0" data-dy="1" aria-label="Move down">↓</button>
+<button data-dx="1" data-dy="0" aria-label="Move right">→</button>
+</div>
+<div class="actions">
+<button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="next" class="primary" type="button" hidden>Next load</button>
+</div>
+</div>
+<p class="hint">Use arrow keys or tap. A wall stops only the sock that hits it. Z undoes a move; R resets.</p>
+</section>
+</main>
+<script>
+'use strict';
+const levels = [{"name":"Spin cycle","goals":[[3,2],[0,3]],"start":[[0,0],[0,2]],"boards":[["..#.","....",".#..","...."],["..#.","..#.","....","...."]],"par":5},{"name":"Inside out","goals":[[3,1],[2,4]],"start":[[2,4],[4,1]],"boards":[[".##..","....#","...#.",".....","....#"],["..#..",".##..",".....","#.#..","....."]],"par":9},{"name":"The last load","goals":[[3,0],[4,4]],"start":[[0,4],[1,0]],"boards":[[".....","#....","...#.",".##.#",".##.."],["....#","....#",".....","####.","...#."]],"par":16}];
+function move(board, p, dx, dy) {
+  const x = p[0] + dx, y = p[1] + dy;
+  return board[y]?.[x] && board[y][x] !== '#' ? [x,y] : p;
+}
+function step(level, pair, dx, dy) {
+  return [move(level.boards[0],pair[0],dx,dy),move(level.boards[1],pair[1],-dx,dy)];
+}
+function won(level, pair) {
+  return pair.every(([x,y],i) => level.goals[i][0]===x && level.goals[i][1]===y);
+}
+const el = id => document.getElementById(id);
+const boards = [el('left'),el('right')];
+const icon = '<svg aria-hidden="true" viewBox="0 0 30 30"><path class="sock" d="M12 3h12v17c0 3-2 6-5 7H8c-5 0-7-6-3-9l7-4z"/><path class="stripe" d="M13 8h10m-10 4h10"/></svg>';
+let levelIndex=0, pair, history;
+function reset() { pair=levels[levelIndex].start; history=[]; render(); }
+function render() {
+  const level=levels[levelIndex], done=won(level,pair), last=levelIndex===levels.length-1;
+  el('level').textContent=(levelIndex+1)+' / '+levels.length+' · '+level.name;
+  el('score').textContent=history.length+' moves · Par '+level.par;
+  boards.forEach((board,i)=>{
+    const grid=level.boards[i], [sx,sy]=pair[i], [gx,gy]=level.goals[i];
+    board.style.gridTemplateColumns='repeat('+grid[0].length+',minmax(0,1fr))';
+    board.setAttribute('aria-label',(i?'Mint':'Pink')+' sock row '+(sy+1)+', column '+(sx+1)+'. Goal row '+(gy+1)+', column '+(gx+1)+'.');
+    board.innerHTML=grid.flatMap((row,y)=>Array.from(row,(cell,x)=>{
+      const classes='tile'+(cell==='#'?' wall':'')+(x===gx&&y===gy?' goal':'');
+      return '<div class="'+classes+'">'+(x===sx&&y===sy?icon:'')+'</div>';
+    })).join('');
+  });
+  const parked=pair.filter(([x,y],i)=>x===level.goals[i][0]&&y===level.goals[i][1]).length;
+  el('status').textContent=done?(last?'All three loads sorted!':history.length===level.par?'Matched in the fewest moves!':'Both socks matched!'):parked?'One sock home. Both need to reach their squares together.':'';
+  el('undo').disabled=history.length===0;
+  el('next').hidden=!done;
+  el('next').textContent=last?'Play again':'Next load';
+}
+function play(dx,dy) {
+  const level=levels[levelIndex];
+  if(won(level,pair))return;
+  const next=step(level,pair,dx,dy);
+  if(String(next)===String(pair))return;
+  history.push(pair);pair=next;render();
+}
+function undo(){if(history.length){pair=history.pop();render()}}
+document.querySelectorAll('[data-dx]').forEach(button=>button.addEventListener('click',()=>play(+button.dataset.dx,+button.dataset.dy)));
+el('undo').addEventListener('click',undo);
+el('reset').addEventListener('click',reset);
+el('next').addEventListener('click',()=>{if(won(levels[levelIndex],pair)){levelIndex=(levelIndex+1)%levels.length;reset();el('reset').focus()}});
+const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  if(Object.hasOwn(keys,e.key)){e.preventDefault();play(...keys[e.key])}
+  else if(e.key.toLowerCase()==='z')undo();
+  else if(e.key.toLowerCase()==='r')reset();
+});
+reset();
+</script>
+</body></html>
