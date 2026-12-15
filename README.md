@@ -2,7 +2,7 @@
 
 ## The First Clap
 
-[![PLAY THE FIRST CLAP](play-the-first-clap.svg)](https://boriz0.github.io/mini-arcade-play/the-first-clap.html)
+[![PLAY THE FIRST CLAP](play-the-first-clap-wide.svg)](https://boriz0.github.io/mini-arcade-play/the-first-clap.html)
 
 A short interactive story about a school recital and the silence after the last note. Click, tap, or use Space to clap. Sound recommended.
 
