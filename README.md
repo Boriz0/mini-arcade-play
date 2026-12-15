@@ -18,4 +18,10 @@ A short interactive story about a school recital and the silence after the last 
 
 Photograph a wedding with a ring that makes photobombers disappear. Keep the couple in the frame and make a ten-photo album.
 
+## One More Place Setting
+
+[![PLAY ONE MORE PLACE SETTING](play-one-more-place-setting.svg)](https://boriz0.github.io/mini-arcade-play/one-more-place-setting.html)
+
+Set the table for a family dinner on the first winter without Dad. One plate is still in the cupboard.
+
 [Browse the arcade](https://boriz0.github.io/mini-arcade-play/)

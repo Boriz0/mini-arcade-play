@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Set the table for dinner, the first winter without Dad. A short interactive story."><title>One More Place Setting · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ffefdb;background:#191e22;font:1rem/1.55 system-ui,sans-serif}main{width:min(100% - 1.5rem,47rem);margin:1rem auto 3rem}a{color:#e8c88b}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.04;letter-spacing:-.03em}h1{font-size:clamp(2rem,7vw,4.2rem);margin:.13em 0 .23em}h2{font-size:clamp(1.6rem,6vw,2.4rem);margin:.15em 0 .37em}.kicker{color:#f3c98d;text-transform:uppercase;letter-spacing:.14em;font-size:.73rem;font-weight:700}.lede{margin:0 0 1rem;color:#ebd9c4}.set{position:relative;overflow:hidden;border:1px solid #5b5146;border-radius:20px;background:#29353a}.room{display:block;width:100%;height:auto}.cover{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 24%,#181b2585 100%)}.seats{position:absolute;inset:auto 10% 12%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7%}.seat{display:grid;justify-items:center;gap:.22rem;padding:.3rem 0;color:#211b16;text-align:center;border-radius:12px;font-size:clamp(.65rem,2.2vw,.9rem);font-weight:750}.plate{width:min(70%,65px);aspect-ratio:1;border-radius:50%;border:1px dashed #fff3bb;display:grid;place-items:center;transition:opacity .4s,transform .4s}.set-dish .plate{background:radial-gradient(circle,#fff6e2 0 49%,#cfab7f 50% 54%,#eedbc2 56% 65%,#fdf1cf 66%);box-shadow:0 4px 8px #2c130e8c;border:0;transform:translateY(-3px)}.set-dish .plate::before{content:'';width:14%;aspect-ratio:1;background:#b8543e;border-radius:45%;box-shadow:2px 6px 0 -3px #935c3f}.seat[data-seat="2"] .plate::before{background:#789680}.seat>span:last-child{padding:.02rem .45rem;border-radius:20px;background:#ffe8b8}.panel{padding:clamp(.85rem,3vw,1.35rem);margin-top:.7rem;background:#262a2d;border:1px solid #514a43;border-radius:16px;min-height:14rem}p{margin:.5em 0 1em}.actions,.objects{display:flex;flex-wrap:wrap;gap:.55rem}button{font:inherit;font-weight:700;color:#fff4df;background:#44423e;border:1px solid #918679;padding:.55rem .85rem;min-height:46px;border-radius:.55rem;cursor:pointer;touch-action:manipulation}button:hover{background:#55504b}button.primary{color:#271c17;background:#f2c98f;border-color:#f2c98f}button[aria-pressed=true]{border-color:#f2c98f;background:#674930}a:focus-visible,button:focus-visible,h2:focus-visible{outline:3px solid #ffdd9e;outline-offset:3px}.memory{padding:.65rem .8rem;margin:.75rem 0;border-left:3px solid #e6b486;background:#332e2b;color:#fff0d9}.memory:empty{display:none}.hint{font-size:.9rem;color:#ecceaa}.arrival{opacity:0;transition:opacity .9s}.with-sam .arrival{opacity:1}.rain line{animation:drift 2.4s linear infinite}.rain line:nth-child(odd){animation-delay:-.8s}@keyframes drift{from{transform:translateY(-24px)}to{transform:translate(-18px,80px)}}[hidden]{display:none!important}@media(max-width:390px){.seats{inset:auto 7% 9%}.objects button{padding-inline:.5rem}.panel{min-height:0}}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head>
+<body><main><nav><a href="./">← Mini Arcade</a></nav><header><span class="kicker">Saturday · 6:12 p.m.</span><h1>One More Place Setting</h1><p class="lede">The first winter without Dad. Your sister Sam is coming for dinner.</p></header>
+<div class="set" id="scene">
+<svg class="room" viewBox="0 0 700 340" aria-hidden="true"><defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#293b43"/><stop offset="1" stop-color="#171c23"/></linearGradient><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#b17b56"/><stop offset="1" stop-color="#875136"/></linearGradient><radialGradient id="bulb"><stop stop-color="#ffc377" stop-opacity=".85"/><stop offset="1" stop-color="#d89a64" stop-opacity="0"/></radialGradient><clipPath id="w"><rect x="53" y="34" width="147" height="130" rx="4"/></clipPath></defs>
+<path fill="url(#wall)" d="M0 0h700v340H0z"/><path fill="#343a3b" d="M0 155h700v185H0z"/><path stroke="#181a1d" stroke-width="5" d="M0 155h700"/><rect x="48" y="29" width="157" height="143" rx="7" fill="#806b56"/><rect x="53" y="34" width="147" height="130" rx="4" fill="#466078"/><g clip-path="url(#w)" class="rain" stroke="#90a5bb" opacity=".56" stroke-width="2"><line x1="88" y1="35" x2="77" y2="69"/><line x1="124" y1="19" x2="114" y2="55"/><line x1="155" y1="42" x2="146" y2="80"/><line x1="193" y1="45" x2="181" y2="81"/><line x1="111" y1="88" x2="100" y2="123"/><line x1="183" y1="99" x2="171" y2="131"/></g><path stroke="#806b56" stroke-width="5" d="M126 34v132M53 98h147"/><path d="M41 169h171v11H41z" fill="#a68865"/><path d="M519 33h108v176H519z" fill="#1b262a" stroke="#636050" stroke-width="7"/><path d="M528 42h91v165h-91z" fill="#323f42"/><g class="arrival"><path fill="#de9d64" d="M528 42h91v165h-91z"/><circle cx="570" cy="96" r="15" fill="#3c3540"/><path fill="#3c3540" d="M546 171v-38q3-23 23-22 20 1 25 22l1 38z"/><path d="M550 129q-10 12-15 33m56-32q11 17 18 23" stroke="#3c3540" stroke-width="9" stroke-linecap="round"/></g><ellipse cx="350" cy="164" rx="209" ry="155" fill="url(#bulb)"/><path d="M348 0h4v24h-4zM316 68l24-43h20l24 43z" fill="#4a3733"/><ellipse cx="350" cy="68" rx="34" ry="7" fill="#ffda94"/><path d="M151 331l11-90h13l-12 99m374-99 12 99h-13l-11-99" fill="#5f3e34"/><path d="M93 216l47-48h420l47 48 10 101H83z" fill="#573e32"/><path d="M93 208l50-47h414l50 47 10 97H83z" fill="url(#wood)"/><path d="M104 237q130-16 252 5t239-4M103 265q90-2 188 2t190-1q62-8 124 0M115 214q68-6 132 1m125-1q78 9 166 4" fill="none" stroke="#663e34" opacity=".4" stroke-width="2"/><path d="M289 163h122l43 141H246z" fill="#9b493a" opacity=".55"/><path d="M295 166h111m-153 131h194" stroke="#ef9b6b" opacity=".46" stroke-dasharray="3 5"/>
+</svg><div class="cover"></div><div class="seats" role="group" aria-label="Place settings"><div class="seat" data-seat="0"><span class="plate" aria-hidden="true"></span><span id="you">You · empty</span></div><div class="seat" data-seat="1"><span class="plate" aria-hidden="true"></span><span id="sam">Sam · empty</span></div><div class="seat" data-seat="2"><span class="plate" aria-hidden="true"></span><span id="dad">Dad · empty</span></div></div></div>
+<section class="panel" aria-labelledby="heading"><span id="chapter" class="kicker"></span><h2 id="heading" tabindex="-1"></h2><p id="story"></p><div id="objects" class="objects" aria-label="Things from the kitchen" hidden></div><p id="memory" class="memory" role="status" aria-live="polite"></p><div id="actions" class="actions"></div></section>
+</main><script>
+'use strict';
+const get=id=>document.getElementById(id);
+const pieces=[
+ {name:'The blue cup',memory:'He took his tea outside every morning, even in rain. You used to know it was time to get up when the back door clicked twice.',tell:'“I still wake up when I think I hear the back door.”',reply:'“Twice,” Sam says. “It always clicked twice.”'},
+ {name:'The crooked fork',memory:'He straightened this fork against the counter. He insisted it was perfect. It wobbled so much you couldn’t put it down quietly.',tell:'“I found the fork he said he fixed.”',reply:'Sam sets it down and it rocks once. “Still perfect,” she says.'},
+ {name:'The recipe card',memory:'The card says to add one onion. Underneath, in his handwriting: “Two, if nobody’s watching.” You always watched.',tell:'“I put two onions in tonight.”',reply:'“I know,” Sam says. “I could smell it from outside.”'}
+];
+let step=0,selected=0,keep=false,arrival=false;
+function button(parent,label,fn,primary=false){let b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',fn);parent.append(b);return b;}
+function advance(to){step=to;render(true);}
+function plate(i,on,name){const node=document.querySelector('[data-seat="'+i+'"]');node.classList.toggle('set-dish',on);get(['you','sam','dad'][i]).textContent=name+' · '+(on?'set':'empty');}
+function render(focus){
+ plate(0,step>0,'You');plate(1,step>1,'Sam');plate(2,step>=4&&keep,'Dad');
+ get('scene').classList.toggle('with-sam',arrival);
+ const stages=[
+  ['Set the table','Your plate','You’ve made enough stew for two. Set your place first.'],
+  ['Set the table','Sam’s plate','She used to sit near the stove. She said it was warmer there. You both knew she just wanted first dibs on the bread.'],
+  ['The third chair','Dad’s side of the table','The drawer still has his things in it. Pick one to remember with Sam. You can look at all three before choosing.'],
+  ['Before the knock','One more plate?','You’ve set this table so many times that your hand still reaches for a third plate. It’s up to you what goes in front of his chair tonight.'],
+  ['Dinner','Sam is at the door',keep?'She looks at the extra plate. “Can I sit next to him?” she asks.':'Sam’s hand pauses on the empty chair. She moves her own chair a little closer to yours.'],
+  ['Later','You leave the light on','']
+ ];
+ const [ch,h,p]=stages[step];get('chapter').textContent=ch;get('heading').textContent=h;get('story').textContent=p;
+ const actions=get('actions'),objects=get('objects'),mem=get('memory');
+ actions.replaceChildren();objects.replaceChildren();objects.hidden=step!==2;mem.textContent='';
+ if(step===0)button(actions,'Set my plate',()=>advance(1),true);
+ if(step===1)button(actions,'Set Sam’s plate',()=>advance(2),true);
+ if(step===2){
+  const next=button(actions,'Use this memory',()=>advance(3),true);next.disabled=selected===-1;
+  const itemButtons=pieces.map((o,i)=>button(objects,o.name,()=>{selected=i;next.disabled=false;mem.textContent=o.memory;itemButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));}));
+  itemButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===selected)));
+  if(selected>=0)mem.textContent=pieces[selected].memory;
+ }
+ if(step===3){button(actions,'Set Dad’s plate',()=>{keep=true;arrival=true;advance(4);},true);button(actions,'Leave his place empty',()=>{keep=false;arrival=true;advance(4);});}
+ if(step===4)button(actions,'Tell Sam what you remembered',()=>advance(5),true);
+ if(step===5){
+  const o=pieces[selected];get('story').textContent=o.tell;mem.textContent=o.reply;
+  const end=document.createElement('p');end.className='hint';end.textContent=keep?'When you clear the table, his plate is the one you don’t have to wash.':'You pass Sam the bread. She tears it in half and gives you the bigger piece.';actions.before(end);end.id='epilogue';
+  button(actions,'Set the table again',()=>{get('epilogue')?.remove();reset();});
+ }
+ if(focus)get('heading').focus({preventScroll:true});
+}
+function reset(){step=0;selected=-1;keep=false;arrival=false;render(true);}
+selected=-1;render(false);
+</script></body></html>
