@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The First Clap · Mini Arcade</title>
+<meta name="description" content="A quiet interactive story about a school recital and one clap that changes the room.">
+<style>
+:root{color-scheme:dark;--bg:#181622;--ink:#fff5e0;--soft:#dfcbb5;--muted:#bea9ac;--amber:#ffd292;--border:#5b4856;--panel:#24202e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 20%,#2d2332 0,#181622 58%);font:1rem/1.5 system-ui,sans-serif}
+main{width:min(48rem,100% - 1.5rem);margin:clamp(.65rem,3vw,2rem) auto 2.5rem}a{color:var(--amber)}
+.eyebrow,.tag,.nav{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+.topbar,.actions,.subhead{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}
+.nav{letter-spacing:.08em;padding:.6rem 0}.eyebrow{color:var(--amber);display:block}.tag{color:var(--muted)}
+h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.04}
+h1{font-size:clamp(2.4rem,9vw,5.25rem);letter-spacing:-.05em;margin:.07em 0 .11em}
+h2{font-size:clamp(1.7rem,5.5vw,3rem);letter-spacing:-.035em}
+.title{padding:.52rem .1rem .2rem}.lede,.small{color:var(--soft)}.small{font-size:.84rem}
+.frame{margin:.65rem 0;overflow:hidden;border:1px solid var(--border);border-radius:1rem;background:#171423;box-shadow:0 12px 35px #0e0a1670}
+#stage{display:block;width:100%;height:auto}.mask,.warm,.pulses{pointer-events:none}
+#kid,#kidHead,#arms,#keyGlow,#warm,#audienceWake,#lidGlow{transition:opacity .55s ease, transform .65s cubic-bezier(.2,.8,.2,1)}
+#kid{transform-box:view-box;transform-origin:427px 262px}#kidHead{transform-box:view-box;transform-origin:427px 188px}
+#keyGlow{opacity:0}#arms{transform-box:view-box;transform-origin:425px 210px}
+#stage[data-phase="playing"] #keyGlow.active{opacity:.9;transition:opacity .09s}
+#stage[data-phase="waiting"] #kidHead{transform:rotate(8deg) translate(2px,2px)}
+#stage[data-phase="first"] #kidHead,#kidHead.look{transform:rotate(-9deg) translate(-2px,-3px)}
+#stage[data-phase="after"] #kidHead{transform:rotate(-7deg) translate(-3px,-2px)}
+#stage[data-phase="standing"] #kid,#stage[data-phase="bow"] #kid,#stage[data-phase="second-bow"] #kid,#stage[data-phase="after"] #kid{transform:translate(-87px,-5px)}
+#stage[data-phase="bow"] #kid{transform:translate(-87px,-5px) rotate(17deg)}
+#stage[data-phase="second-bow"] #kid{transform:translate(-87px,-5px) rotate(24deg)}
+#standingLegs{display:none}
+#stage:is([data-phase="standing"],[data-phase="bow"],[data-phase="second-bow"],[data-phase="after"]) #standingLegs{display:block}
+#stage:is([data-phase="standing"],[data-phase="bow"],[data-phase="second-bow"],[data-phase="after"]) #seatedLegs{display:none}
+#stage[data-phase="standing"] #arms,#stage[data-phase="bow"] #arms,#stage[data-phase="second-bow"] #arms,#stage[data-phase="after"] #arms{transform:rotate(57deg) translate(8px,2px)}
+#applauseRing,.audience-hand{fill:none;stroke:#ffcf9c;stroke-linecap:round;opacity:0;pointer-events:none}
+#afterNote{display:block;position:relative;background:#eed7ad;color:#372934;border-radius:.25rem;padding:clamp(1rem,3vw,1.65rem);max-width:35rem;margin:.75rem auto .3rem;box-shadow:0 8px 18px #120e1980}
+#afterNote .eyebrow{color:#78513c}#afterNote p{font:clamp(1.03rem,3.8vw,1.37rem)/1.4 Georgia,serif;margin:.4rem 0}
+#afterNote p:nth-of-type(2){color:#5d4351}.signed{font-style:italic;color:#6b4c40;font-size:.88rem;margin-top:.38rem}
+#front,.live,.result{background:var(--panel);border:1px solid var(--border);padding:clamp(.75rem,2.7vw,1.05rem);border-radius:.85rem}
+#front p{margin:.38rem 0 .65rem}
+.readout{min-height:4.7rem;padding:.04rem .1rem .4rem}.readout p{line-height:1.4;font:clamp(1.02rem,3.8vw,1.32rem)/1.35 Georgia,serif;margin:.2rem 0 0}
+button{color:var(--ink);background:#372c3d;border:1px solid #6f5c69;border-radius:.57rem;min-height:46px;min-width:44px;padding:.52rem .86rem;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
+button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
+.primary{background:#ffd293;color:#34232e;border-color:#ffd293}.primary:hover{background:#ffe0ad}
+#clap{min-width:9.25rem;background:#eac18a;color:#32222c;border-color:#f8cc93}
+#clap:active{scale:.98}
+:focus-visible{outline:2px solid #ffe3b4;outline-offset:3px}
+#sound,#pause{font-size:.82rem}#sound{min-height:44px}.actions .small{max-width:20rem}
+#pauseState{color:#ffd49f;margin:0 0 .3rem}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:440px){main{width:calc(100% - 1rem)}.frame{border-radius:.65rem}.readout{min-height:4.85rem}.actions{gap:.52rem}.actions .small{flex:1;min-width:8rem}}
+@media(prefers-reduced-motion:reduce){#kid,#kidHead,#arms,#keyGlow,#warm,#audienceWake,#lidGlow{transition:none}#clap:active{scale:1}}
+</style></head>
+<body><main>
+<div class="topbar"><a class="nav" href="./">← Mini Arcade</a><button type="button" id="sound" aria-pressed="true">Sound on</button></div>
+<header class="title"><span class="eyebrow">A school recital · Row two</span><h1>The First Clap</h1></header>
+<div class="frame"><svg id="stage" data-phase="intro" viewBox="0 0 720 380" role="img" aria-label="A small school stage, seen from the second row, with a child at an upright piano." xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="backWall" x2="0" y2="1"><stop stop-color="#1b1730"/><stop offset="1" stop-color="#372240"/></linearGradient>
+ <linearGradient id="floorPaint" x2="0" y2="1"><stop stop-color="#574053"/><stop offset="1" stop-color="#261c32"/></linearGradient>
+ <linearGradient id="curtain" x2="1" y2=".2"><stop stop-color="#321c34"/><stop offset=".48" stop-color="#5a2a45"/><stop offset="1" stop-color="#381d37"/></linearGradient>
+ <radialGradient id="pool"><stop stop-color="#ffd395" stop-opacity=".85"/><stop offset=".62" stop-color="#eaa370" stop-opacity=".34"/><stop offset="1" stop-color="#c88179" stop-opacity="0"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="#f6b87d" stop-opacity=".37"/><stop offset="1" stop-color="#e9a47e" stop-opacity="0"/></radialGradient>
+ <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#ffe4ae" stop-opacity=".35"/><stop offset="1" stop-color="#f4b27e" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#634153"/><stop offset=".45" stop-color="#3c2a43"/><stop offset="1" stop-color="#281e35"/></linearGradient>
+ <linearGradient id="aud" x2="0" y2="1"><stop stop-color="#32283a"/><stop offset="1" stop-color="#141320"/></linearGradient>
+ <linearGradient id="cardigan" x2="0" y2="1"><stop stop-color="#e1a37e"/><stop offset="1" stop-color="#ad6170"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="720" height="380" fill="#14111f"/>
+<rect x="39" y="12" width="640" height="278" rx="8" fill="url(#backWall)"/>
+<path d="M92 88Q362 48 635 88M93 93Q362 53 634 93" fill="none" stroke="#674153" stroke-width="1" opacity=".8"/>
+<path d="M94 111h533M93 128h535" stroke="#70485c" stroke-width="1" opacity=".35"/>
+<path d="M155 84v116m84-137v137m83-150v150m83-150v150m83-135v135m83-119v119" stroke="#754d61" stroke-opacity=".2"/>
+<ellipse cx="371" cy="149" rx="251" ry="138" fill="url(#halo)"/>
+<path d="M0 254h720v78H0Z" fill="url(#floorPaint)"/>
+<path d="M7 282h705m-710 17h716m-720 18h720M226 254l-80 69m157-69-30 69m107-69 23 69m53-69 74 69" stroke="#a77c72" stroke-opacity=".24" fill="none"/>
+<ellipse cx="397" cy="266" rx="254" ry="56" fill="url(#pool)" opacity=".55"/>
+<g id="warm" opacity=".03"><ellipse cx="376" cy="204" rx="350" ry="173" fill="url(#halo)"/><ellipse cx="372" cy="266" rx="299" ry="67" fill="url(#pool)"/></g>
+<path d="M324 20h82l130 255H195Z" fill="url(#beam)"/>
+<path d="M0 0h720v47q-96-1-144-12-114 29-220 9Q237 62 148 34 68 51 0 45Z" fill="#2b1d33"/>
+<path d="M0 22Q75 40 122 25q-23 89-62 180l-17 68H0ZM720 22q-75 18-122 3 23 89 62 180l17 68h43Z" fill="url(#curtain)"/>
+<path d="M16 31q31 27 3 230M51 33q18 33-22 158M86 34Q77 93 47 151M704 31q-31 27-3 230m-32-228q-18 33 22 158m-57-157q9 59 39 117" fill="none" stroke="#b16775" stroke-width="2" opacity=".28"/>
+<path d="M35 177l25 9m626-9-24 9" stroke="#b47e67" stroke-width="5" stroke-linecap="round"/>
+<path d="M334 11h58v13h-58Z" fill="#211c30"/><ellipse cx="363" cy="23" rx="27" ry="5" fill="#ffe0a2" filter="url(#soft)"/><ellipse cx="363" cy="23" rx="23" ry="3" fill="#fff1ba"/>
+<g opacity=".34" fill="#ffe1a3"><circle cx="310" cy="102" r="1.5"/><circle cx="413" cy="126" r="1"/><circle cx="327" cy="196" r="1.4"/><circle cx="443" cy="176" r="1"/><circle cx="288" cy="221" r="1"/></g>
+<g id="piano">
+ <ellipse cx="521" cy="278" rx="115" ry="12" fill="#211a2d" opacity=".45"/>
+ <path d="M474 155h108q6 0 6 7v109h-15v-25l-94 1v25h-15v-29h-10v-59l12-10v-11q0-8 8-8Z" fill="url(#wood)" stroke="#21182c" stroke-width="3"/>
+ <path d="M470 174h113m-109-18h109m-105 83h96" stroke="#946477" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M488 180h79v25h-79Z" fill="#4a334d" stroke="#795265" stroke-width="2"/>
+ <path id="lidGlow" d="M489 184h76v14h-76Z" fill="#422e47"/>
+ <path d="M455 211h113v8H455Z" fill="#eee2c5"/>
+ <path d="M462 212v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7m9-7v7" stroke="#675565"/>
+ <path d="M465 212v4m13-4v4m7-4v4m13-4v4m9-4v4m14-4v4m8-4v4m14-4v4m8-4v4" stroke="#413047" stroke-width="2.5"/>
+ <path d="M499 261l-5 5h11l5-5m0 0-5 5h10l4-5" fill="#cc996b"/>
+ <path d="M504 147l-5 28 26-2 2-23Z" fill="#ead0a5" stroke="#5d4152" stroke-width="1.5"/>
+ <path d="M508 155l14 1m-15 4 14 1m-15 4 12 1" stroke="#9e766b" stroke-width=".8"/>
+ <path id="keyGlow" d="M456 215h42" stroke="#ffdfa1" stroke-width="2.5" opacity="0"/>
+</g>
+<g id="bench"><path d="M396 241h53v8h-53Z" fill="#493245" stroke="#302335" stroke-width="2"/><path d="M400 249v19m43-19v19" stroke="#302335" stroke-width="5" stroke-linecap="round"/></g>
+<g id="kid">
+ <ellipse cx="429" cy="273" rx="34" ry="5" fill="#251a30" opacity=".38"/>
+ <g id="seatedLegs"><path d="M415 224q16-4 22 10l10 15-7 12-8-3 3-10-15-13Z" fill="#4b435d"/>
+ <path d="M419 236l9 12-7 13-9-2 5-11-8-10" fill="#5b4a63"/>
+ <path d="M411 257l11 1-3 8h-17q0-4 9-9m21 0 9 3 5 5h-17Z" fill="#32263a"/>
+ </g><g id="standingLegs"><path d="M413 228h25l-1 35h-9l-3-24-2 24h-8Z" fill="#51465f"/><path d="M415 261h8v6h-15q0-4 7-6Zm12 0h9l5 6h-14Z" fill="#32263a"/></g>
+ <path d="M417 199q13-8 23 3l2 27q-14 8-30 1l2-22Z" fill="url(#cardigan)" stroke="#72485c" stroke-width="2"/>
+ <path d="M423 197l2 11 8-6" fill="none" stroke="#ffcb95" stroke-width="2"/>
+ <g id="arms"><path d="M430 204q10 3 11 14l17-4" fill="none" stroke="#ad6071" stroke-width="7" stroke-linecap="round"/><path d="M453 214h11" stroke="#c48666" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="kidHead">
+  <circle cx="425" cy="183" r="15" fill="#c78668"/>
+  <path d="M413 190q-11-12 0-21 8-7 24-1l6 10-12-3-7 9-2 12-8 2Z" fill="#423043"/>
+  <path d="M412 182q-14 2-8 14l-7 9q21 4 24-15" fill="#423043"/>
+  <path d="M418 189l-8 1" stroke="#e1a56d" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="436" cy="183" r="1.5" fill="#2b2332"/><path d="M439 190q-3 1-5 0" fill="none" stroke="#5e3a45" stroke-width="1" stroke-linecap="round"/>
+ </g>
+</g>
+<g id="audienceWake" opacity="0"><path d="M0 304q99-28 195 7t180 16q167-38 345-31v84H0Z" fill="#f3a784" opacity=".24"/></g>
+<g fill="url(#aud)" stroke="#100f1d" stroke-width="2">
+ <path d="M-20 380v-46q13-23 46-22l35 2q24 1 36 66Z"/><circle cx="41" cy="306" r="24"/>
+ <path d="M63 380q3-49 31-48h45q35 0 45 48Z"/><circle cx="119" cy="328" r="19"/>
+ <path d="M142 380q6-38 31-44l40-2q28-1 35 46Z"/><circle cx="197" cy="321" r="19"/>
+ <path d="M228 380q7-32 19-33l33-6q38-2 48 39Z"/><circle cx="273" cy="332" r="16"/>
+ <path d="M405 380q7-37 33-42h37q33-2 43 42Z"/><circle cx="452" cy="326" r="19"/>
+ <path d="M497 380q9-36 33-38h26q33-4 47 38Z"/><circle cx="547" cy="332" r="17"/>
+ <path d="M581 380q9-46 36-49h43q25 4 35 49Z"/><circle cx="640" cy="321" r="22"/>
+ <path d="M670 380q3-47 27-55l43-4v59Z"/><circle cx="716" cy="312" r="22"/>
+</g>
+<path d="M117 317q-14 13-10 26m90-31q-13 6-14 19m455-17q-16 9-14 26" stroke="#735163" stroke-width="2" opacity=".48" fill="none"/>
+<g id="crowdHands" stroke="#e6a980"><path class="audience-hand" d="M71 337l7-21m14 21-7-21"/><path class="audience-hand" d="M151 354l5-19m14 19-7-19"/><path class="audience-hand" d="M231 350l10-25m13 24-7-22"/><path class="audience-hand" d="M304 364l8-21m11 21-8-21"/><path class="audience-hand" d="M405 365l8-21m13 21-7-21"/><path class="audience-hand" d="M486 349l8-20m13 20-7-20"/><path class="audience-hand" d="M574 354l9-24m15 26-8-25"/><path class="audience-hand" d="M669 344l8-26m16 27-9-26"/></g>
+<path d="M0 372h720v8H0Z" fill="#131220"/>
+<circle id="applauseRing" cx="360" cy="373" r="14" stroke-width="2"/>
+</svg></div>
+<section id="front" aria-labelledby="front-title">
+ <span class="eyebrow">Tonight’s program · No. 7</span><h2 id="front-title">Small Weather</h2>
+ <p class="lede">Mina wrote this one herself. It’s the first time she’s played it for anyone outside her house.</p>
+ <div class="actions"><button type="button" class="primary" id="start">Take your seat</button><span class="small">About a minute and a half. Sound is on by default.</span></div>
+</section>
+<section class="live" id="live" aria-label="The recital" hidden>
+ <div class="readout"><span class="tag" id="moment"></span><p id="caption" role="status" aria-live="polite"></p></div>
+ <p id="pauseState" class="small" hidden>Paused. Resume when you’re ready.</p>
+ <div class="actions"><button type="button" id="clap" aria-keyshortcuts="Space">Clap</button><span class="small">Tap or press Space. Or just listen.</span><button type="button" id="pause" aria-keyshortcuts="Escape">Pause</button></div>
+</section>
+<section class="result" id="result" aria-labelledby="codaTitle" hidden>
+ <span class="eyebrow">After the recital</span><h2 id="codaTitle" tabindex="-1">By the stage door</h2>
+ <div id="afterNote"><span class="eyebrow">Mina</span><p id="lineOne"></p><p id="lineTwo"></p><div class="signed">On the program, she writes: <strong>Small Weather (again)</strong>.</div></div>
+ <div class="actions"><span class="small">The First Clap · End</span><button type="button" class="primary" id="replay">Back to the recital</button></div>
+</section>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const END=41200, OTHER=52700, MIN_CLAP_GAP=160;
+const scriptNotes=[
+ [5650,60,.85],[6730,64,.55],[7510,67,.66],[8640,65,.58],[9390,64,.6],[10120,62,.7],[11600,60,.62],
+ [13080,55,.52],[13550,60,.68],[14620,64,.61],[15450,67,.63],[16850,68,.44],[17210,71,.34],
+ [19850,64,.47],[20750,67,.57],[22130,65,.55],[23110,64,.57],[24040,62,.61],[25000,60,.67],
+ [26850,55,.47],[27740,60,.65],[28900,64,.61],[29660,67,.64],[30840,69,.65],[31810,67,.56],
+ [32760,65,.60],[34120,64,.61],[35230,62,.56],[36150,60,.69],[37200,55,.50],[37840,60,.72],
+ [39000,64,.53],[40200,60,.62]
+];
+const captions=[
+ [0,'She straightens the program on the piano.'],
+ [2850,'Her shoes don’t quite reach the pedals.'],
+ [5550,'The room settles.'],
+ [10600,''],
+ [16850,'A note lands wrong. She stops.'],
+ [19840,'She goes back two notes.'],
+ [25200,''],
+ [30500,'This time, she keeps going.'],
+ [36000,''],
+ [END,'Her hands leave the keys.'],
+ [44500,''],
+ [47600,'The woman beside you folds her program.']
+];
+let ctx=null,master=null,clapBuffer=null,soundOn=true,rafId=null;
+let active=false,manualPaused=false,hiddenPaused=false,pausedAt=null,timeZero=0,lastClap=-Infinity,previous=-1,noteIndex=0;
+let leader=null,leadAt=null,playedEarly=false,joined=false,earlyLookUntil=-1,ringAt=-1,endingAt=null,epiloguePlayed=false,crowdIndex=0;
+let audioNoise=[];
+const canAudio=typeof window.AudioContext==='function'||typeof window.webkitAudioContext==='function';
+const motionOK=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+function openAudio(){
+ if(!canAudio)return;
+ try{
+  if(!ctx){
+   const Audio=window.AudioContext||window.webkitAudioContext;ctx=new Audio();
+   const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-16;limiter.ratio.value=7;
+   master=ctx.createGain();master.gain.value=soundOn?.65:0;master.connect(limiter);limiter.connect(ctx.destination);
+   const length=Math.floor(ctx.sampleRate*.27);clapBuffer=ctx.createBuffer(1,length,ctx.sampleRate);
+   const wave=clapBuffer.getChannelData(0);let prior=0;
+   for(let i=0;i<length;i++){
+    const t=i/ctx.sampleRate,n=Math.random()*2-1;
+    const pulse=(at,decay)=>t>=at?Math.exp(-(t-at)*decay):0;
+    wave[i]=(n-prior*.54)*(.46*pulse(.001,146)+.31*pulse(.011,119)+.37*pulse(.023,138)+.12*pulse(.055,44)+.05*pulse(.089,36));
+    prior=n;
+   }
+  }
+  if(ctx.state!=='running')ctx.resume().catch(()=>{});
+ }catch{}
+}
+function route(volume,pan=0){
+ const gain=ctx.createGain();gain.gain.value=volume;
+ if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;gain.connect(p);p.connect(master);}
+ else gain.connect(master);
+ return gain;
+}
+function note(pitch,strength){
+ if(!ctx||ctx.state!=='running'||!soundOn)return;
+ const t=ctx.currentTime,f=440*2**((pitch-69)/12),chan=route(.59,-.12);
+ for(const [partial,amp,decay] of [[1,.13,1.23],[2.001,.05,.60],[3.006,.026,.29],[4.015,.009,.12]]){
+  const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=f*partial;
+  gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(amp*strength,t+.008);
+  gain.gain.exponentialRampToValueAtTime(.0001,t+decay);osc.connect(gain);gain.connect(chan);osc.start(t);osc.stop(t+decay+.02);
+ }
+}
+function clapSound(volume,pan=0,distance=0){
+ if(!ctx||ctx.state!=='running'||!soundOn||!clapBuffer)return;
+ const at=ctx.currentTime;
+ const chan=route(volume,pan),filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=5900-distance*3600;filter.Q.value=.5;
+ filter.connect(chan);
+ for(const [offset,g] of [[0,1],[.044,.24],[.084,.13]]){
+  const source=ctx.createBufferSource(),tap=ctx.createGain();
+  tap.gain.value=g;source.buffer=clapBuffer;source.playbackRate.value=.87+Math.random()*.25;
+  source.connect(tap);tap.connect(filter);source.start(at+offset);
+ }
+}
+function paper(){
+ if(!ctx||ctx.state!=='running'||!soundOn||!clapBuffer)return;
+ const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter();
+ source.buffer=clapBuffer;source.playbackRate.value=.51;filter.type='bandpass';filter.frequency.value=1650;
+ source.connect(filter);filter.connect(route(.031,.37));source.start();
+}
+function generateCrowd(){
+ const hits=[];
+ // Sparse replies, then an uneven roomful of individual hands.
+ for(const hit of [[920,.096,-.72,.59],[1230,.088,-.67,.56],[1770,.069,.51,.73],[2070,.085,.54,.67],[2400,.092,.13,.61]])hits.push(hit);
+ const seats=[[-.78,.65],[-.54,.56],[-.21,.42],[.12,.52],[.33,.68],[.57,.61],[.80,.77]];
+ seats.forEach(([pan,dist],i)=>{
+  let t=2300+i*260;let seed=71+19*i;
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
+  while(t<10500){
+   const fade=t<7300?1:Math.max(.15,(10500-t)/3200);
+   hits.push([t,(.045+rand()*.044)*fade,pan,dist]);
+   t+=260+rand()*245;
+  }
+ });
+ return hits.sort((a,b)=>a[0]-b[0]);
+}
+audioNoise=generateCrowd();
+function elapsed(){return (pausedAt??performance.now())-timeZero;}
+function setText(id,text){const node=el(id);if(node.textContent!==text)node.textContent=text;}
+function setPhase(value){if(el('stage').dataset.phase!==value)el('stage').dataset.phase=value;}
+function setPause(){
+ const shouldPause=manualPaused||hiddenPaused;
+ if(!active)return;
+ if(shouldPause&&pausedAt===null){pausedAt=performance.now();ctx?.suspend().catch(()=>{});}
+ else if(!shouldPause&&pausedAt!==null){timeZero+=performance.now()-pausedAt;pausedAt=null;ctx?.resume().catch(()=>{});}
+ el('pauseState').hidden=!manualPaused;
+ el('clap').disabled=shouldPause;
+ setText('pause',manualPaused?'Resume':'Pause');
+}
+function begin(){
+ openAudio();
+ if(rafId!==null)cancelAnimationFrame(rafId);
+ active=true;manualPaused=false;hiddenPaused=Boolean(document.hidden);pausedAt=null;timeZero=performance.now();
+ leader=null;leadAt=null;playedEarly=false;joined=false;earlyLookUntil=-1;ringAt=-1;endingAt=null;epiloguePlayed=false;
+ noteIndex=0;crowdIndex=0;previous=-1;lastClap=-Infinity;
+ el('front').hidden=true;el('result').hidden=true;el('live').hidden=false;el('pause').disabled=false;
+ el('kidHead').classList.remove('look');el('keyGlow').classList.remove('active');
+ el('clap').focus();setPause();frame();
+}
+function lead(by,t){
+ leader=by;leadAt=t;ringAt=by==='you'?t:ringAt;endingAt=t+22000;
+ if(by==='other')clapSound(.21,-.74,.65);
+}
+function inputClap(){
+ if(!active||pausedAt!==null)return;
+ const t=elapsed();
+ if(endingAt!==null&&t>=endingAt-2500)return;
+ if(t-lastClap<MIN_CLAP_GAP)return;
+ lastClap=t;ringAt=t;clapSound(.37,0,.03);
+ if(t<END){playedEarly=true;earlyLookUntil=t+850;return;}
+ if(leadAt===null){
+  if(t>=OTHER){lead('other',OTHER);joined=true;}
+  else lead('you',t);
+ }else if(leader==='other'){joined=true;}
+}
+function setAudience(delta){
+ const up=delta<0?0:Math.min(1,delta/4300);
+ const fade=delta>9500?Math.max(0,1-(delta-9500)/4500):1;
+ el('warm').style.opacity=String(.03+.61*up);
+ el('audienceWake').style.opacity=String(.63*up);
+ el('lidGlow').style.opacity=String(.25+.69*up);
+ const hands=el('crowdHands').children;
+ for(let i=0;i<hands.length;i++){
+  const activeHand=delta>850+i*345;
+  hands[i].style.opacity=activeHand?String((motionOK?.26+.52*Math.max(0,Math.sin((delta+i*112)/87)):.65)*fade):'0';
+  if(activeHand&&motionOK)hands[i].setAttribute('transform','translate(0 '+(Math.sin((delta+i*81)/85)*3).toFixed(2)+')');
+ }
+}
+function outcome(){
+ if(leader==='you')return ['“Was that you?”','“I couldn’t see anybody past the light. But I heard you.”'];
+ if(playedEarly)return ['“I heard you when I stopped.”','“I was trying to find the first note again.”'];
+ if(joined)return ['“The middle went wrong.”','“But when I looked up, everyone was still there.”'];
+ return ['“Did you hear the clap from the back?”','“I thought it was the pedal, at first.”'];
+}
+function finish(){
+ active=false;rafId=null;setPhase('after');
+ const [lineOne,lineTwo]=outcome();setText('lineOne',lineOne);setText('lineTwo',lineTwo);
+ el('live').hidden=true;el('result').hidden=false;el('codaTitle').focus();
+}
+function frame(){
+ if(!active)return;
+ const t=elapsed();
+ if(pausedAt!==null){rafId=requestAnimationFrame(frame);return;}
+ if(leadAt===null&&t>=OTHER)lead('other',OTHER);
+ if(endingAt!==null&&t>=endingAt){finish();return;}
+ while(noteIndex<scriptNotes.length&&scriptNotes[noteIndex][0]<=t){
+  const [stamp,pitch,strength]=scriptNotes[noteIndex++];
+  if(t-stamp<220)note(pitch,strength);
+ }
+ if(previous<47450&&t>=47450&&leadAt===null)paper();
+ const delta=leadAt===null?-1:t-leadAt;
+ if(delta>=0){
+  while(crowdIndex<audioNoise.length&&audioNoise[crowdIndex][0]<=delta){
+   const [stamp,vol,pan,distance]=audioNoise[crowdIndex++];
+   if(delta-stamp<230)clapSound(vol,pan,distance);
+  }
+  if(delta>=17000&&!epiloguePlayed){epiloguePlayed=true;note(64,.26);note(72,.19);}
+ }
+ if(t<5500)setPhase('intro');
+ else if(t<END)setPhase('playing');
+ else if(delta<0)setPhase('waiting');
+ else if(delta<3900)setPhase('first');
+ else if(delta<6400)setPhase('standing');
+ else if(delta<7600)setPhase('bow');
+ else if(delta>=9700&&delta<11100)setPhase('second-bow');
+ else setPhase('after');
+ el('kidHead').classList.toggle('look',t<earlyLookUntil);
+ const lastNote=noteIndex?scriptNotes[noteIndex-1][0]:-1;
+ el('keyGlow').classList.toggle('active',motionOK&&t>=5550&&t<END&&t-lastNote<150);
+ if(motionOK&&t<END&&t>=5500){
+  const bend=lastNote>=0&&t-lastNote<250?Math.sin((t-lastNote)/250*Math.PI)*-5:0;
+  el('arms').style.transform='rotate('+bend.toFixed(2)+'deg)';
+ }else el('arms').style.removeProperty('transform');
+ if(leadAt===null){
+  let current=captions[0][1];for(const [stamp,words] of captions)if(t>=stamp)current=words;
+  setText('moment',t<END?'No. 7 · Mina':'No. 7 · The last note');
+  setText('caption',current);
+ }else{
+  setText('moment','No. 7 · Small Weather');
+  const line=delta<840?(leader==='you'?'Your clap sounds much louder than you meant it to.':'One clap from the back row.')
+   :delta<3500?'Someone across the aisle joins in.'
+   :delta<5900?'Mina looks up.'
+   :delta<8300?'She bows very quickly.'
+   :delta<9700?'She straightens and sees the room for the first time.'
+   :delta<13700?'Then she bows again, a little slower.'
+   :delta<17600?'The emcee has to wait to read the next name.'
+   :'The program is creased where you’ve been holding it.';
+  setText('caption',line);
+ }
+ setAudience(delta);
+ const ring=el('applauseRing'),since=t-ringAt;
+ if(motionOK&&since>=0&&since<650){ring.style.opacity=String((1-since/650)*.68);ring.setAttribute('r',String(14+since*.19));}
+ else ring.style.opacity='0';
+ previous=t;rafId=requestAnimationFrame(frame);
+}
+el('clap').addEventListener('click',inputClap);
+el('start').addEventListener('click',begin);
+el('replay').addEventListener('click',begin);
+el('pause').addEventListener('click',()=>{manualPaused=!manualPaused;setPause();});
+el('sound').disabled=!canAudio;
+if(!canAudio)setText('sound','Sound unavailable');
+el('sound').addEventListener('click',()=>{
+ soundOn=!soundOn;setText('sound',soundOn?'Sound on':'Sound off');
+ el('sound').setAttribute('aria-pressed',String(soundOn));
+ if(soundOn&&active&&pausedAt===null)openAudio();
+ if(master&&ctx)master.gain.setTargetAtTime(soundOn?.65:0,ctx.currentTime,.025);
+});
+document.addEventListener('visibilitychange',()=>{hiddenPaused=Boolean(document.hidden);setPause();});
+document.addEventListener('keydown',e=>{
+ if(!active||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Escape'&&!e.repeat){e.preventDefault();manualPaused=!manualPaused;setPause();return;}
+ if(e.code==='Space'&&(e.target===el('clap')||e.target.tagName!=='BUTTON'&&e.target.tagName!=='A')){
+  e.preventDefault();if(!e.repeat)inputClap();
+ }
+});
+</script></body></html>

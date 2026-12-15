@@ -12,4 +12,10 @@
 
 Photograph a wedding with a ring that makes photobombers disappear. Keep the couple in the frame and make a ten-photo album.
 
+## The First Clap
+
+[![PLAY THE FIRST CLAP](play-the-first-clap.svg)](https://boriz0.github.io/mini-arcade-play/the-first-clap.html)
+
+A short interactive story about a school recital and the silence after the last note. Click, tap, or use Space to clap. Sound recommended.
+
 [Browse the arcade](https://boriz0.github.io/mini-arcade-play/)
