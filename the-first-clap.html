@@ -225,7 +225,7 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 </section>
 <section class="result" id="result" aria-labelledby="codaTitle" hidden>
  <span class="eyebrow">After the recital</span><h2 id="codaTitle" tabindex="-1">By the stage door</h2>
- <div id="afterNote"><span class="eyebrow">Mina</span><p id="lineOne"></p><p id="lineTwo"></p><div class="signed"><span id="program-note">On her program, Mina writes a note to herself: <strong>Play “Small Weather” again.</strong></span></div></div>
+ <div id="afterNote"><span class="eyebrow">Mina</span><p id="lineOne"></p><p id="lineTwo"></p><div class="signed"><span>In the margin of her program, Mina writes:</span> <strong id="program-note"></strong></div></div>
  <div class="actions"><span class="small">The First Clap · End</span><button type="button" class="primary" id="replay">Back to the recital</button></div>
 </section>
 </main>
@@ -411,19 +411,20 @@ function setAudience(delta,ovation){
  }
 }
 function outcome(){
- if(interruptedAt!==null)return ['“When everyone stood up, I thought I was supposed to stop.”','“I looked for you in the second row. I bowed, but there was still a little more I wanted you to hear.”'];
- if(ovationAt!==null)return ['“When everyone stood up, I thought I was supposed to leave.”','“Then I saw you still clapping. So I bowed again.”'];
- if(crowdAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”'];
- if(firstClap!==null&&firstClap>=TEARS_AT)return ['“I thought the silence meant I’d got everything wrong.”','“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”'];
- if(firstClap!==null&&playedEarly)return ['“When you clapped in the middle, I lost my place.”','“After the last note, I looked up. That time I could smile.”'];
- if(firstClap!==null)return ['“I saw you in the second row.”','“I’d been looking at the keys so long, I forgot I could look up.”'];
- if(playedEarly)return ['“I heard a clap when I was still trying to find my place.”','“After the last note I waited for another one. I wish I hadn’t looked at the floor.”'];
- return ['“I kept looking at the floor so no one would see me cry.”','“I liked the ending when I played it at home. I think I’ll play it there again tonight.”'];
+ if(interruptedAt!==null)return ['“When everyone stood up, I thought I was supposed to stop.”','“I looked for you in the second row. I bowed, but there was still a little more I wanted you to hear.”', 'When you got everyone on their feet, I felt brave enough to bow. I wish I’d felt brave enough to keep playing.'];
+ if(ovationAt!==null)return ['“When everyone stood up, I thought I was supposed to leave.”','“Then I saw you still clapping. So I bowed again.”', firstClap===null?'It was easier to believe the room was cheering for me once I’d played the last note.':'I thought one wrong note had spoiled the whole thing. You were still clapping when I looked up.'];
+ if(crowdAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”', firstClap===null?'They clapped before the end. I wish I knew what they thought of the part I was proudest of.':'I knew you’d come for me. I didn’t expect anyone else to clap, too.'];
+ if(firstClap!==null&&firstClap>=TEARS_AT)return ['“I thought the silence meant I’d got everything wrong.”','“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”', 'For a second I thought even you wished I hadn’t played. I’m glad I heard you before I left.'];
+ if(firstClap!==null&&firstClap>=SAD_AT)return ['“I thought I’d have to get up in all that silence.”','“Then I heard you. I stayed at the piano a second longer.”', 'The longer it stayed quiet, the worse I remembered playing. Your clap made me stop counting the mistakes.'];
+ if(firstClap!==null&&playedEarly)return ['“When you clapped in the middle, I lost my place.”','“After the last note, I looked up. That time I could smile.”', 'The first clap made me lose my place. The one after the last note made me glad you came.'];
+ if(firstClap!==null)return ['“I saw you in the second row.”','“I’d been looking at the keys so long, I forgot I could look up.”', 'I only heard one person clap. I was really glad it was you.'];
+ if(playedEarly)return ['“I heard a clap when I was still trying to find my place.”','“After the last note I waited for another one. I wish I hadn’t looked at the floor.”', 'I kept waiting for you to clap again. I started to think I’d let you down.'];
+ return ['“I kept looking at the floor so no one would see me cry.”','“I liked the ending when I played it at home. I think I’ll play it there again tonight.”', 'When even the second row stayed quiet, I thought I’d let everyone down.'];
 }
 function finish(){
  active=false;rafId=null;setPhase(firstClap===null&&interruptedAt===null?'waiting':'after');
- const [lineOne,lineTwo]=outcome();setText('lineOne',lineOne);setText('lineTwo',lineTwo);
- el('program-note').textContent=interruptedAt!==null?'On her program, Mina writes: “Play the ending for my friend.”':'On her program, Mina writes a note to herself: “Play Small Weather again.”';
+ const [lineOne,lineTwo,programNote]=outcome();setText('lineOne',lineOne);setText('lineTwo',lineTwo);
+ setText('program-note','“'+programNote+'”');
  el('live').hidden=true;el('result').hidden=false;el('codaTitle').focus();
 }
 function frame(){
