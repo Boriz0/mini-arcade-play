@@ -67,6 +67,30 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 #stage[data-crowd="standing"] #crowdHands{transform:translateY(-26px)}
 @media(prefers-reduced-motion:no-preference){#stage[data-emotion="cry"] .tear{animation:run-tear 1.65s ease-in infinite}#stage[data-emotion="cry"] .tear:nth-of-type(even){animation-delay:.45s}@keyframes run-tear{0%{transform:translateY(-1px);opacity:.2}35%{opacity:1}90%,100%{transform:translateY(12px);opacity:0}}}
 @media(prefers-reduced-motion:reduce){.seat,#crowdHands{transition:none}}
+
+.music-status{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.22rem .6rem;margin:.05rem .1rem .7rem;color:var(--soft);font-size:.77rem}
+.music-status cite{font-family:Georgia,serif;font-size:.97rem;color:var(--amber)}
+#music-time{font-variant-numeric:tabular-nums}
+#music-progress{grid-column:1/-1;width:100%;height:.37rem;accent-color:#e6ad76;overflow:hidden;border:0;border-radius:20px;background:#47394a;color:#e6ad76}
+#music-progress::-webkit-progress-bar{background:#47394a;border-radius:20px}
+#music-progress::-webkit-progress-value{background:#e6ad76;border-radius:20px}
+#music-progress::-moz-progress-bar{background:#e6ad76;border-radius:20px}
+#mina-standing,.mina-seated-face,.mina-smile,.mina-sad,.mina-cheer,.mina-sweat,.mina-tear{display:none}
+#stage:is([data-phase="standing"],[data-phase="bow"],[data-phase="second-bow"],[data-phase="after"]) #mina-seated{display:none}
+#stage:is([data-phase="standing"],[data-phase="bow"],[data-phase="second-bow"],[data-phase="after"]) #mina-standing{display:block}
+#stage:is([data-emotion="smile"],[data-emotion="sad"],[data-emotion="cry"],[data-emotion="cheer"]) .mina-profile{display:none}
+#stage:is([data-emotion="smile"],[data-emotion="sad"],[data-emotion="cry"],[data-emotion="cheer"]) .mina-seated-face{display:block}
+#stage:is([data-emotion="smile"],[data-emotion="sad"],[data-emotion="cry"],[data-emotion="cheer"]) .mina-calm{display:none}
+#stage[data-emotion="smile"] .mina-smile,#stage:is([data-emotion="sad"],[data-emotion="cry"]) .mina-sad,#stage[data-emotion="cry"] .mina-tear,#stage[data-emotion="cheer"] .mina-cheer,#stage[data-emotion="nervous"] .mina-sweat{display:block}
+.mina-tear{fill:#b5eff6;stroke:#e6ffff;stroke-width:.35}
+#mina-standing-upper{transform-box:view-box;transform-origin:360px 229px;transition:transform .65s cubic-bezier(.15,.83,.3,1)}
+#stage[data-phase="bow"] #mina-standing-upper{transform:rotate(15deg)}
+#stage[data-phase="second-bow"] #mina-standing-upper{transform:rotate(23deg)}
+@media(prefers-reduced-motion:no-preference){#stage[data-emotion="cry"] .mina-tear{animation:run-tear 1.65s ease-in infinite}#stage[data-emotion="cry"] .mina-tear:nth-of-type(even){animation-delay:.45s}}
+@media(prefers-reduced-motion:reduce){#mina-standing-upper{transition:none}}
+#wipe-arm{display:none}
+#stage[data-emotion="cry"] #arms{display:none}
+#stage[data-emotion="cry"] #wipe-arm{display:block}
 </style></head>
 <body><main>
 <div class="topbar"><a class="nav" href="./">← Mini Arcade</a><button type="button" id="sound" aria-pressed="true">Sound on</button></div>
@@ -116,32 +140,59 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
  <path id="keyGlow" d="M456 215h42" stroke="#ffdfa1" stroke-width="2.5" opacity="0"/>
 </g>
 <g id="bench"><path d="M396 241h53v8h-53Z" fill="#493245" stroke="#302335" stroke-width="2"/><path d="M400 249v19m43-19v19" stroke="#302335" stroke-width="5" stroke-linecap="round"/></g>
-<g id="kid">
- <ellipse cx="429" cy="273" rx="34" ry="5" fill="#251a30" opacity=".38"/>
- <g id="seatedLegs"><path d="M415 224q16-4 22 10l10 15-7 12-8-3 3-10-15-13Z" fill="#4b435d"/>
- <path d="M419 236l9 12-7 13-9-2 5-11-8-10" fill="#5b4a63"/>
- <path d="M411 257l11 1-3 8h-17q0-4 9-9m21 0 9 3 5 5h-17Z" fill="#32263a"/>
- </g><g id="standingLegs"><path d="M413 228h25l-1 35h-9l-3-24-2 24h-8Z" fill="#51465f"/><path d="M415 261h8v6h-15q0-4 7-6Zm12 0h9l5 6h-14Z" fill="#32263a"/></g>
- <path d="M417 199q13-8 23 3l2 27q-14 8-30 1l2-22Z" fill="url(#cardigan)" stroke="#72485c" stroke-width="2"/>
- <path d="M423 197l2 11 8-6" fill="none" stroke="#ffcb95" stroke-width="2"/>
- <g id="arms"><path d="M430 204q10 3 11 14l17-4" fill="none" stroke="#ad6071" stroke-width="7" stroke-linecap="round"/><path d="M453 214h11" stroke="#c48666" stroke-width="5" stroke-linecap="round"/></g>
- <g id="kidHead">
-  <g class="profileface"><circle cx="425" cy="183" r="15" fill="#c78668"/>
-  <path d="M413 190q-11-12 0-21 8-7 24-1l6 10-12-3-7 9-2 12-8 2Z" fill="#423043"/>
-  <path d="M412 182q-14 2-8 14l-7 9q21 4 24-15" fill="#423043"/>
-  <path d="M418 189l-8 1" stroke="#e1a56d" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="436" cy="183" r="1.5" fill="#2b2332"/><path d="M439 190q-3 1-5 0" fill="none" stroke="#5e3a45" stroke-width="1" stroke-linecap="round"/></g>
-  <g class="frontface">
-   <path d="M412 189q-15-1-12 13-4 5-7 6 22 4 25-18" fill="#423043"/>
-   <circle cx="426" cy="183" r="15" fill="#c78668"/>
-   <path d="M411 185q-5-21 12-22 16-2 19 15l-6-4-10-4q-5 8-11 10l-1 8Z" fill="#423043"/>
-   <path d="M407 189l10-2" stroke="#e1a56d" stroke-width="1.8" stroke-linecap="round"/>
-   <g class="face-smile"><circle cx="420" cy="183" r="1.4" fill="#2b2332"/><circle cx="432" cy="183" r="1.4" fill="#2b2332"/><path d="M422 190q4 5 8 0" fill="none" stroke="#673b49" stroke-width="1.4" stroke-linecap="round"/></g>
-   <g class="face-sad"><path d="M417 180l5-2m8 0 5 2m-18 5 4 1m10 0 4-1m-13 8q4-5 8-1" fill="none" stroke="#523344" stroke-width="1.3" stroke-linecap="round"/></g>
-   <g class="face-cheer"><path d="M417 184q3-4 6 0m7 0q3-4 6 0" fill="none" stroke="#342435" stroke-width="1.3" stroke-linecap="round"/><path d="M420 190q6 3 12 0-5 9-12 0Z" fill="#7d4754"/><path d="M422 191l8 .3-2 2-4-.2Z" fill="#fff1d2"/></g>
-   <ellipse class="tear" cx="419" cy="190" rx="1.5" ry="3.3"/><ellipse class="tear" cx="434" cy="190" rx="1.5" ry="3.5"/>
-  </g>
-  <path class="drop" d="M446 164q-8 9-5 13 3 5 7 0 3-4-2-13Z"/>
+<g id="mina-seated">
+ <ellipse cx="434" cy="269" rx="38" ry="5" fill="#251a30" opacity=".42"/>
+ <!-- Bent legs are drawn for this pose; shoes stay attached as she plays. -->
+ <path d="M421 229h9l20 7-10 20-8-3 5-13-17-1Z" fill="#453e58"/>
+ <path d="M431 251l10 4-2 6h-15q0-5 7-10Z" fill="#31273c"/>
+ <path d="M411 229h12l21 8-10 20-9-3 5-13h-14q-7-1-5-12Z" fill="#62536e"/>
+ <path d="M425 252l10 4-3 7h-16q2-6 9-11Z" fill="#372b43"/>
+ <path d="M422 261h9" stroke="#a58179" stroke-width="1" stroke-linecap="round"/>
+ <path d="M418 197q10-6 23 2l1 31q-13 9-29 1l2-24Z" fill="url(#cardigan)" stroke="#75485c" stroke-width="1.5"/>
+ <path d="M422 197l2 11 8-7" fill="none" stroke="#ffcb95" stroke-width="2"/>
+ <g id="arms"><path d="M432 204q10 3 11 13l16-3" fill="none" stroke="#af6775" stroke-width="7" stroke-linecap="round"/><path d="M455 214h11" stroke="#ce9272" stroke-width="5" stroke-linecap="round"/></g>
+ <g class="mina-profile" transform="translate(427 181)">
+  <path d="M-15 1q-16 0-13 13l-8 9q20 2 25-11" fill="#443044"/>
+  <path d="M-11 8q-8-12-1-19 12-10 23 0l1 7 5 7-5 1-2 8q-3 5-11 2Z" fill="#d79c7a"/>
+  <path d="M-15 4q-5-18 6-22 13-6 20 7l2 4Q5-9 0-13q-4 8-12 9l1 9Z" fill="#443044"/>
+  <path d="M-19 10l9-2" stroke="#f1bc75" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="9" cy="0" r="1.55" fill="#2b2332"/><path d="M9 10h3" stroke="#754051" stroke-width="1.1" stroke-linecap="round"/>
+  <path class="mina-sweat" d="M22-12c-5 5-7 9-4 12 3 3 7 0 7-4 0-2-2-5-3-8Z" fill="#b5eff6" stroke="#80c8de" stroke-width=".8"/>
+ </g>
+ <g class="mina-seated-face" transform="translate(427 181)"><path d="M-15-2q-14 3-10 15l-6 7q12 4 20-6Z" fill="#463044"/>
+ <ellipse cx="-15" cy="3" rx="3" ry="4" fill="#ce9272"/><ellipse cx="15" cy="3" rx="3" ry="4" fill="#d79c7a"/>
+ <ellipse cx="0" cy="0" rx="15.5" ry="17" fill="#d79c7a"/>
+ <path d="M-15 2c-5-7-3-15 2-19 6-5 17-5 24-1 6 4 8 10 5 17l-2-9c-9 1-13-2-16-5-3 5-7 8-11 9Z" fill="#443044"/>
+ <path d="M-20 9l8-2" stroke="#f1bc75" stroke-width="2" stroke-linecap="round"/>
+ <path d="M0 4l-1 3h2" stroke="#a56860" fill="none" stroke-width="1" stroke-linejoin="round"/>
+ <g class="mina-calm"><circle cx="-6" cy="1" r="1.7" fill="#2c2333"/><circle cx="6" cy="1" r="1.7" fill="#2c2333"/><path d="M-3 11h6" stroke="#754051" stroke-width="1.4" stroke-linecap="round"/></g>
+ <g class="mina-smile"><circle cx="-6" cy="1" r="1.8" fill="#2c2333"/><circle cx="6" cy="1" r="1.8" fill="#2c2333"/><path d="M-5 10q5 5 10 0" fill="none" stroke="#754051" stroke-width="1.9" stroke-linecap="round"/></g>
+ <g class="mina-sad"><path d="M-10-4l6-3m8 0 6 3M-9 2l5 2m8 0 5-2M-4 12q4-5 8 0" fill="none" stroke="#533449" stroke-width="1.65" stroke-linecap="round"/></g>
+ <g class="mina-cheer"><path d="M-10 1q4-4 8 0m4 0q4-4 8 0" fill="none" stroke="#362437" stroke-width="1.8" stroke-linecap="round"/><path d="M-7 8q7 3 14 0-5 11-14 0Z" fill="#804757"/><path d="M-4 9.5h8l-1.6 2h-4.8Z" fill="#fff1d2"/></g>
+ <path class="mina-tear" d="M-6 4c-3.4 4.1-3.1 7 0 7s3.4-2.9 0-7Z"/><path class="mina-tear" d="M6 4c-3.4 4.1-3.1 7 0 7s3.4-2.9 0-7Z"/></g>
+ <g id="wipe-arm"><path d="M429 204q-11 0-13-7l3-7" fill="none" stroke="#ad6575" stroke-width="6.5" stroke-linecap="round"/><circle cx="419" cy="189" r="3" fill="#d79c7a"/></g>
+</g>
+<g id="mina-standing">
+ <ellipse cx="360" cy="273" rx="31" ry="5" fill="#251a30" opacity=".4"/>
+ <path d="M348 224h24l-.8 39h-9l-2-27-2 27h-9Z" fill="#5b4b66"/>
+ <path d="M352 234l1 27m14-27-1 27" stroke="#765c78" stroke-width="1" fill="none"/>
+ <path d="M349 260h10v9h-18q1-5 8-9Zm13 0h9l7 9h-16Z" fill="#34273e"/>
+ <g id="mina-standing-upper">
+  <path d="M348 193q12-8 24 0l7 30q-5 10-19 10t-19-10Z" fill="url(#cardigan)" stroke="#75485c" stroke-width="1.5"/>
+  <path d="M347 198l-7 12-3 16m36-28 7 12 3 16" stroke="#bf7a7a" fill="none" stroke-width="7" stroke-linecap="round"/>
+  <path d="M337 223v6m46-6v6" stroke="#d79c7a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M353 191l7 12 7-12m-7 12v24" fill="none" stroke="#f4ba90" stroke-width="1.6"/>
+  <g transform="translate(360 174)"><path d="M-15-2q-14 3-10 15l-6 7q12 4 20-6Z" fill="#463044"/>
+ <ellipse cx="-15" cy="3" rx="3" ry="4" fill="#ce9272"/><ellipse cx="15" cy="3" rx="3" ry="4" fill="#d79c7a"/>
+ <ellipse cx="0" cy="0" rx="15.5" ry="17" fill="#d79c7a"/>
+ <path d="M-15 2c-5-7-3-15 2-19 6-5 17-5 24-1 6 4 8 10 5 17l-2-9c-9 1-13-2-16-5-3 5-7 8-11 9Z" fill="#443044"/>
+ <path d="M-20 9l8-2" stroke="#f1bc75" stroke-width="2" stroke-linecap="round"/>
+ <path d="M0 4l-1 3h2" stroke="#a56860" fill="none" stroke-width="1" stroke-linejoin="round"/>
+ <g class="mina-calm"><circle cx="-6" cy="1" r="1.7" fill="#2c2333"/><circle cx="6" cy="1" r="1.7" fill="#2c2333"/><path d="M-3 11h6" stroke="#754051" stroke-width="1.4" stroke-linecap="round"/></g>
+ <g class="mina-smile"><circle cx="-6" cy="1" r="1.8" fill="#2c2333"/><circle cx="6" cy="1" r="1.8" fill="#2c2333"/><path d="M-5 10q5 5 10 0" fill="none" stroke="#754051" stroke-width="1.9" stroke-linecap="round"/></g>
+ <g class="mina-sad"><path d="M-10-4l6-3m8 0 6 3M-9 2l5 2m8 0 5-2M-4 12q4-5 8 0" fill="none" stroke="#533449" stroke-width="1.65" stroke-linecap="round"/></g>
+ <g class="mina-cheer"><path d="M-10 1q4-4 8 0m4 0q4-4 8 0" fill="none" stroke="#362437" stroke-width="1.8" stroke-linecap="round"/><path d="M-7 8q7 3 14 0-5 11-14 0Z" fill="#804757"/><path d="M-4 9.5h8l-1.6 2h-4.8Z" fill="#fff1d2"/></g>
+ <path class="mina-tear" d="M-6 4c-3.4 4.1-3.1 7 0 7s3.4-2.9 0-7Z"/><path class="mina-tear" d="M6 4c-3.4 4.1-3.1 7 0 7s3.4-2.9 0-7Z"/></g>
  </g>
 </g>
 <g id="audienceWake" opacity="0"><path d="M0 304q99-28 195 7t180 16q167-38 345-31v84H0Z" fill="#f3a784" opacity=".24"/></g>
@@ -162,24 +213,26 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 </svg></div>
 <section id="front" aria-labelledby="front-title">
  <span class="eyebrow">Tonight’s program · No. 7</span><h2 id="front-title">Small Weather</h2>
- <p class="lede">Mina wrote this one herself. It’s the first time she’s played it for anyone outside her house.</p>
+ <p class="lede">Your friend Mina wrote this piece. You promised to sit in the second row, where she could find you if she looked up.</p>
  <div class="actions"><button type="button" class="primary" id="start">Take your seat</button><span class="small">About a minute and a half. Sound is on by default.</span></div>
 </section>
 <section class="live" id="live" aria-label="The recital" hidden>
+ <div class="music-status"><label for="music-progress"><cite>Small Weather</cite></label><span id="music-time">About to begin</span>
+ <progress id="music-progress" max="100" value="0" aria-describedby="music-time"></progress></div>
  <div class="readout"><span class="tag" id="moment"></span><p id="caption" role="status" aria-live="polite"></p></div>
  <p id="pauseState" class="small" hidden>Paused. Resume when you’re ready.</p>
  <div class="actions"><button type="button" id="clap" aria-keyshortcuts="Space">Clap</button><span class="small">Tap or press Space to clap. One clap, many, or none.</span><button type="button" id="pause" aria-keyshortcuts="Escape">Pause</button></div>
 </section>
 <section class="result" id="result" aria-labelledby="codaTitle" hidden>
  <span class="eyebrow">After the recital</span><h2 id="codaTitle" tabindex="-1">By the stage door</h2>
- <div id="afterNote"><span class="eyebrow">Mina</span><p id="lineOne"></p><p id="lineTwo"></p><div class="signed">On the program, she writes: <strong>Small Weather (again)</strong>.</div></div>
+ <div id="afterNote"><span class="eyebrow">Mina</span><p id="lineOne"></p><p id="lineTwo"></p><div class="signed"><span id="program-note">On her program, Mina writes a note to herself: <strong>Play “Small Weather” again.</strong></span></div></div>
  <div class="actions"><span class="small">The First Clap · End</span><button type="button" class="primary" id="replay">Back to the recital</button></div>
 </section>
 </main>
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-const END=41200, SAD_AT=END+5500, TEARS_AT=END+8500, SILENT_END=END+15700;
+const MUSIC_START=5650, END=41200, INTERRUPT_DELAY=3000, SAD_AT=END+5500, TEARS_AT=END+8500, SILENT_END=END+15700;
 const MIN_CLAP_GAP=160, CLAP_WINDOW=3400, CROWD_BURST=3, OVATION_EXTRA=6;
 const scriptNotes=[
  [5650,60,.85],[6730,64,.55],[7510,67,.66],[8640,65,.58],[9390,64,.6],[10120,62,.7],[11600,60,.62],
@@ -205,7 +258,7 @@ const captions=[
 ];
 let ctx=null,master=null,clapBuffer=null,soundOn=true,rafId=null;
 let active=false,manualPaused=false,hiddenPaused=false,pausedAt=null,timeZero=0,lastClap=-Infinity,previous=-1,noteIndex=0;
-let firstClap=null,crowdAt=null,ovationAt=null,crowdCount=0,postCount=0,recentClaps=[],playedEarly=false;
+let firstClap=null,crowdAt=null,ovationAt=null,interruptedAt=null,crowdCount=0,clapCount=0,recentClaps=[],playedEarly=false;
 let nervousUntil=-1,ringAt=-1,endingAt=null,epiloguePlayed=false,crowdIndex=0,ovationIndex=0,whistleIndex=0;
 let audioNoise=[],ovationNoise=[];
 const whistles=[[440,-.67,1],[1470,.66,1.14],[2830,-.28,.94],[4410,.49,1.08]];
@@ -307,11 +360,11 @@ function begin(){
  openAudio();
  if(rafId!==null)cancelAnimationFrame(rafId);
  active=true;manualPaused=false;hiddenPaused=Boolean(document.hidden);pausedAt=null;timeZero=performance.now();
- firstClap=null;crowdAt=null;ovationAt=null;crowdCount=0;postCount=0;recentClaps=[];playedEarly=false;
+ firstClap=null;crowdAt=null;ovationAt=null;interruptedAt=null;crowdCount=0;clapCount=0;recentClaps=[];playedEarly=false;
  nervousUntil=-1;ringAt=-1;endingAt=null;epiloguePlayed=false;
  noteIndex=0;crowdIndex=0;ovationIndex=0;whistleIndex=0;previous=-1;lastClap=-Infinity;
  el('front').hidden=true;el('result').hidden=true;el('live').hidden=false;el('pause').disabled=false;
- el('kidHead').classList.remove('look');el('keyGlow').classList.remove('active');
+ el('keyGlow').classList.remove('active');
  el('clap').focus();setPause();frame();
 }
 function inputClap(){
@@ -319,16 +372,27 @@ function inputClap(){
  const t=elapsed();
  if(t-lastClap<MIN_CLAP_GAP)return;
  lastClap=t;ringAt=t;clapSound(.37,0,.03);
- if(t<END){playedEarly=true;nervousUntil=Math.max(nervousUntil,t+3200);return;}
- if(firstClap===null){firstClap=t;endingAt=t+16800;}
- postCount++;
+ if(interruptedAt!==null)return;
+ if(t<END){playedEarly=true;nervousUntil=Math.max(nervousUntil,t+3200);if(t<MUSIC_START)return;}
+ else if(firstClap===null){firstClap=t;endingAt=t+16800;}
+ clapCount++;
  recentClaps=recentClaps.filter(stamp=>t-stamp<=CLAP_WINDOW);
  recentClaps.push(t);
  if(crowdAt===null&&recentClaps.length>=CROWD_BURST){
-  crowdAt=t;crowdCount=postCount;endingAt=Math.max(endingAt,t+15700);
- }else if(crowdAt!==null&&ovationAt===null&&postCount-crowdCount>=OVATION_EXTRA&&recentClaps.length>=4){
-  ovationAt=t;endingAt=Math.max(endingAt,t+13000);
+  crowdAt=t;crowdCount=clapCount;
+  if(t>=END)endingAt=Math.max(endingAt,t+15700);
+ }else if(crowdAt!==null&&ovationAt===null&&clapCount-crowdCount>=OVATION_EXTRA&&recentClaps.length>=4){
+  ovationAt=t;
+  if(t>=END)endingAt=Math.max(endingAt,t+13000);
  }
+}
+function musicProgress(t){
+ const end=interruptedAt??END, passed=Math.max(0,Math.min(end,t)-MUSIC_START), duration=END-MUSIC_START;
+ const progress=el('music-progress');progress.value=Math.min(100,100*passed/duration);
+ if(interruptedAt!==null)setText('music-time','Ended early');
+ else if(t>=END)setText('music-time','Piece finished');
+ else if(t<MUSIC_START)setText('music-time','About to begin');
+ else setText('music-time',Math.ceil((END-t)/1000)+'s left');
 }
 function setAudience(delta,ovation){
  const up=delta<0?0:Math.min(1,delta/4300);
@@ -347,6 +411,7 @@ function setAudience(delta,ovation){
  }
 }
 function outcome(){
+ if(interruptedAt!==null)return ['“When everyone stood up, I thought I was supposed to stop.”','“I looked for you in the second row. I bowed, but there was still a little more I wanted you to hear.”'];
  if(ovationAt!==null)return ['“When everyone stood up, I thought I was supposed to leave.”','“Then I saw you still clapping. So I bowed again.”'];
  if(crowdAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”'];
  if(firstClap!==null&&firstClap>=TEARS_AT)return ['“I thought the silence meant I’d got everything wrong.”','“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”'];
@@ -356,21 +421,27 @@ function outcome(){
  return ['“I kept looking at the floor so no one would see me cry.”','“I liked the ending when I played it at home. I think I’ll play it there again tonight.”'];
 }
 function finish(){
- active=false;rafId=null;setPhase('after');
+ active=false;rafId=null;setPhase(firstClap===null&&interruptedAt===null?'waiting':'after');
  const [lineOne,lineTwo]=outcome();setText('lineOne',lineOne);setText('lineTwo',lineTwo);
+ el('program-note').textContent=interruptedAt!==null?'On her program, Mina writes: “Play the ending for my friend.”':'On her program, Mina writes a note to herself: “Play Small Weather again.”';
  el('live').hidden=true;el('result').hidden=false;el('codaTitle').focus();
 }
 function frame(){
  if(!active)return;
  const t=elapsed();
  if(pausedAt!==null){rafId=requestAnimationFrame(frame);return;}
- if(firstClap===null&&t>=SILENT_END){el('stage').dataset.emotion='cry';finish();return;}
+ if(interruptedAt===null&&ovationAt!==null&&ovationAt+INTERRUPT_DELAY<END&&t>=ovationAt+INTERRUPT_DELAY){
+  interruptedAt=ovationAt+INTERRUPT_DELAY;endingAt=interruptedAt+11200;
+ }
+ if(interruptedAt===null&&t>=END&&firstClap===null&&crowdAt!==null){firstClap=END;endingAt=END+16800;}
+ musicProgress(t);
+ if(interruptedAt===null&&firstClap===null&&t>=SILENT_END){el('stage').dataset.emotion='cry';finish();return;}
  if(endingAt!==null&&t>=endingAt){finish();return;}
- while(noteIndex<scriptNotes.length&&scriptNotes[noteIndex][0]<=t){
+ while(interruptedAt===null&&noteIndex<scriptNotes.length&&scriptNotes[noteIndex][0]<=t){
   const [stamp,pitch,strength]=scriptNotes[noteIndex++];
   if(t-stamp<220)note(pitch,strength);
  }
- if(previous<47450&&t>=47450&&firstClap===null)paper();
+ if(previous<47450&&t>=47450&&firstClap===null&&interruptedAt===null)paper();
  const since=firstClap===null?-1:t-firstClap;
  const delta=crowdAt===null?-1:t-crowdAt;
  const ovation=ovationAt===null?-1:t-ovationAt;
@@ -389,10 +460,12 @@ function frame(){
    const [stamp,pan,scale]=whistles[whistleIndex++];if(ovation-stamp<230)whistle(pan,scale);
   }
  }
- if(endingAt!==null&&endingAt-t<=2720&&!epiloguePlayed){epiloguePlayed=true;note(64,.26);note(72,.19);}
- const emotion=t<END?(t<nervousUntil?'nervous':'neutral'):ovation>=0?'cheer':since>=0?'smile':t>=TEARS_AT?'cry':t>=SAD_AT?'sad':'neutral';
+ if(interruptedAt===null&&endingAt!==null&&endingAt-t<=2720&&!epiloguePlayed){epiloguePlayed=true;note(64,.26);note(72,.19);}
+ const sinceInterrupted=interruptedAt===null?-1:t-interruptedAt;
+ const emotion=sinceInterrupted>=0?'smile':t<END?(t<nervousUntil?'nervous':'neutral'):ovation>=0?'cheer':since>=0?'smile':t>=TEARS_AT?'cry':t>=SAD_AT?'sad':'neutral';
  if(el('stage').dataset.emotion!==emotion)el('stage').dataset.emotion=emotion;
- if(t<5500)setPhase('intro');
+ if(sinceInterrupted>=0)setPhase(sinceInterrupted<1050?'standing':sinceInterrupted<3600?'bow':'after');
+ else if(t<5500)setPhase('intro');
  else if(t<END)setPhase('playing');
  else if(since<0)setPhase('waiting');
  else if(ovation>=450&&ovation<2380)setPhase('standing');
@@ -402,15 +475,18 @@ function frame(){
  else if(since<5650)setPhase('bow');
  else setPhase('after');
  const lastNote=noteIndex?scriptNotes[noteIndex-1][0]:-1;
- el('keyGlow').classList.toggle('active',motionOK&&t>=5550&&t<END&&t-lastNote<150);
- if(motionOK&&t<END&&t>=5500){
+ el('keyGlow').classList.toggle('active',motionOK&&sinceInterrupted<0&&t>=5550&&t<END&&t-lastNote<150);
+ if(motionOK&&sinceInterrupted<0&&t<END&&t>=5500){
   const bend=lastNote>=0&&t-lastNote<250?Math.sin((t-lastNote)/250*Math.PI)*-5:0;
   el('arms').style.transform='rotate('+bend.toFixed(2)+'deg)';
  }else el('arms').style.removeProperty('transform');
- if(t<END){
+ if(sinceInterrupted>=0){
+  setText('moment','No. 7 · An early bow');
+  setText('caption',sinceInterrupted<1050?'Mina takes her hands off the keys.':sinceInterrupted<4300?'She stands and bows, with the last lines still on the music stand.':'The applause rolls into the space where the ending should have been.');
+ }else if(t<END){
   let current=captions[0][1];for(const [stamp,words] of captions)if(t>=stamp)current=words;
   setText('moment','No. 7 · Mina');
-  setText('caption',emotion==='nervous'?'Mina flinches. Her hand hesitates over the keys.':current);
+  setText('caption',ovation>=0?'A whistle, then people on their feet. Mina tries to keep playing.':delta>=0?'A few people mistake the clapping for the end of the piece.':emotion==='nervous'?'Mina flinches. Her hand hesitates over the keys.':current);
  }else if(firstClap===null){
   setText('moment','No. 7 · The last note');
   setText('caption',emotion==='cry'?'Mina wipes her cheek with her sleeve.':emotion==='sad'?'Mina looks out at the rows of quiet faces, then down at her shoes.':'Her hands leave the keys.');
