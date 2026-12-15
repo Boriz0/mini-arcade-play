@@ -18,7 +18,7 @@ a{color:var(--mint)}h1{font-size:clamp(2.1rem,8vw,3.8rem);line-height:1.04;margi
 #left{--sock:var(--pink)}#right{--sock:var(--mint)}.tile{position:relative;display:grid;place-items:center;min-width:0;min-height:0;border-radius:4px;background:#342e4d}
 .wall{background:repeating-linear-gradient(135deg,#594e70 0 4px,#443a5a 4px 8px)}
 .goal::before{content:"";position:absolute;inset:13%;border:2px dashed var(--sock);border-radius:22%}
-svg{display:block;width:70%;height:70%;z-index:1;overflow:visible}.sock{fill:var(--sock);stroke:#252039;stroke-width:1.5;stroke-linejoin:round}.stripe{fill:none;stroke:#252039;stroke-width:2;stroke-linecap:round}
+.tile>svg{position:absolute;inset:15%;display:block;width:70%;height:70%;z-index:1;overflow:visible;pointer-events:none}.sock{fill:var(--sock);stroke:#252039;stroke-width:1.5;stroke-linejoin:round}.stripe{fill:none;stroke:#252039;stroke-width:2;stroke-linecap:round}
 button{background:#39314f;border:1px solid #6c6089;color:var(--ink);border-radius:.6rem;min-width:44px;min-height:44px;padding:.45rem .7rem;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}
 button:hover{background:#4a4064}button[hidden]{display:none}button:disabled{opacity:.55;cursor:default}
 button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
@@ -206,6 +206,8 @@ function render() {
   boards.forEach((board,i)=>{
     const grid=level.boards[i], [sx,sy]=pair[i], [gx,gy]=level.goals[i];
     board.style.gridTemplateColumns='repeat('+grid[0].length+',minmax(0,1fr))';
+    // Equal row tracks keep a sock's graphic out of the grid's size calculation.
+    board.style.gridTemplateRows='repeat('+grid.length+',minmax(0,1fr))';
     board.setAttribute('aria-label',(i?'Mint':'Pink')+' sock row '+(sy+1)+', column '+(sx+1)+'. Goal row '+(gy+1)+', column '+(gx+1)+'.');
     board.innerHTML=grid.flatMap((row,y)=>Array.from(row,(cell,x)=>{
       const classes='tile'+(cell==='#'?' wall':'')+(x===gx&&y===gy?' goal':'');
