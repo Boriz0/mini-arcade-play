@@ -47,6 +47,26 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 #pauseState{color:#ffd49f;margin:0 0 .3rem}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:440px){main{width:calc(100% - 1rem)}.frame{border-radius:.65rem}.readout{min-height:4.85rem}.actions{gap:.52rem}.actions .small{flex:1;min-width:8rem}}
 @media(prefers-reduced-motion:reduce){#kid,#kidHead,#arms,#keyGlow,#warm,#audienceWake,#lidGlow{transition:none}#clap:active{scale:1}}
+
+.frontface,.drop,.tear,.face-smile,.face-sad,.face-cheer{display:none}
+#stage:is([data-emotion="smile"],[data-emotion="sad"],[data-emotion="cry"],[data-emotion="cheer"]) .profileface{display:none}
+#stage:is([data-emotion="smile"],[data-emotion="sad"],[data-emotion="cry"],[data-emotion="cheer"]) .frontface{display:block}
+#stage[data-emotion="nervous"] .drop,#stage[data-emotion="cry"] .tear,#stage[data-emotion="smile"] .face-smile,#stage:is([data-emotion="sad"],[data-emotion="cry"]) .face-sad,#stage[data-emotion="cheer"] .face-cheer{display:block}
+#stage[data-emotion="nervous"] #kidHead{transform:rotate(5deg) translate(0,1px)}
+#stage[data-emotion="smile"] #kidHead{transform:rotate(-6deg) translate(-2px,-2px)}
+#stage:is([data-emotion="sad"],[data-emotion="cry"]) #kidHead{transform:rotate(11deg) translate(0,4px)}
+#stage[data-emotion="cheer"] #kidHead{transform:rotate(-7deg) translate(-3px,-3px)}
+#stage[data-emotion="cry"] #arms{transform:rotate(-42deg) translate(-6px,-2px)}
+#stage[data-emotion="sad"] #warm,#stage[data-emotion="cry"] #warm{opacity:0!important}
+.drop{fill:#b5eff6;stroke:#80c8de;stroke-width:1}
+.tear{fill:#b5eff6;opacity:.85}
+.seat,#crowdHands{transform-box:view-box;transition:transform .68s cubic-bezier(.15,.83,.3,1)}
+.seat:nth-of-type(even){transition-delay:.19s}.seat:nth-of-type(3n){transition-delay:.35s}
+#stage[data-crowd="standing"] .seat{transform:translateY(-28px)}
+#stage[data-crowd="standing"] .seat:nth-of-type(3n){transform:translateY(-36px)}
+#stage[data-crowd="standing"] #crowdHands{transform:translateY(-26px)}
+@media(prefers-reduced-motion:no-preference){#stage[data-emotion="cry"] .tear{animation:run-tear 1.65s ease-in infinite}#stage[data-emotion="cry"] .tear:nth-of-type(even){animation-delay:.45s}@keyframes run-tear{0%{transform:translateY(-1px);opacity:.2}35%{opacity:1}90%,100%{transform:translateY(12px);opacity:0}}}
+@media(prefers-reduced-motion:reduce){.seat,#crowdHands{transition:none}}
 </style></head>
 <body><main>
 <div class="topbar"><a class="nav" href="./">← Mini Arcade</a><button type="button" id="sound" aria-pressed="true">Sound on</button></div>
@@ -106,23 +126,34 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
  <path d="M423 197l2 11 8-6" fill="none" stroke="#ffcb95" stroke-width="2"/>
  <g id="arms"><path d="M430 204q10 3 11 14l17-4" fill="none" stroke="#ad6071" stroke-width="7" stroke-linecap="round"/><path d="M453 214h11" stroke="#c48666" stroke-width="5" stroke-linecap="round"/></g>
  <g id="kidHead">
-  <circle cx="425" cy="183" r="15" fill="#c78668"/>
+  <g class="profileface"><circle cx="425" cy="183" r="15" fill="#c78668"/>
   <path d="M413 190q-11-12 0-21 8-7 24-1l6 10-12-3-7 9-2 12-8 2Z" fill="#423043"/>
   <path d="M412 182q-14 2-8 14l-7 9q21 4 24-15" fill="#423043"/>
   <path d="M418 189l-8 1" stroke="#e1a56d" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="436" cy="183" r="1.5" fill="#2b2332"/><path d="M439 190q-3 1-5 0" fill="none" stroke="#5e3a45" stroke-width="1" stroke-linecap="round"/>
+  <circle cx="436" cy="183" r="1.5" fill="#2b2332"/><path d="M439 190q-3 1-5 0" fill="none" stroke="#5e3a45" stroke-width="1" stroke-linecap="round"/></g>
+  <g class="frontface">
+   <path d="M412 189q-15-1-12 13-4 5-7 6 22 4 25-18" fill="#423043"/>
+   <circle cx="426" cy="183" r="15" fill="#c78668"/>
+   <path d="M411 185q-5-21 12-22 16-2 19 15l-6-4-10-4q-5 8-11 10l-1 8Z" fill="#423043"/>
+   <path d="M407 189l10-2" stroke="#e1a56d" stroke-width="1.8" stroke-linecap="round"/>
+   <g class="face-smile"><circle cx="420" cy="183" r="1.4" fill="#2b2332"/><circle cx="432" cy="183" r="1.4" fill="#2b2332"/><path d="M422 190q4 5 8 0" fill="none" stroke="#673b49" stroke-width="1.4" stroke-linecap="round"/></g>
+   <g class="face-sad"><path d="M417 180l5-2m8 0 5 2m-18 5 4 1m10 0 4-1m-13 8q4-5 8-1" fill="none" stroke="#523344" stroke-width="1.3" stroke-linecap="round"/></g>
+   <g class="face-cheer"><path d="M417 184q3-4 6 0m7 0q3-4 6 0" fill="none" stroke="#342435" stroke-width="1.3" stroke-linecap="round"/><path d="M420 190q6 3 12 0-5 9-12 0Z" fill="#7d4754"/><path d="M422 191l8 .3-2 2-4-.2Z" fill="#fff1d2"/></g>
+   <ellipse class="tear" cx="419" cy="190" rx="1.5" ry="3.3"/><ellipse class="tear" cx="434" cy="190" rx="1.5" ry="3.5"/>
+  </g>
+  <path class="drop" d="M446 164q-8 9-5 13 3 5 7 0 3-4-2-13Z"/>
  </g>
 </g>
 <g id="audienceWake" opacity="0"><path d="M0 304q99-28 195 7t180 16q167-38 345-31v84H0Z" fill="#f3a784" opacity=".24"/></g>
 <g fill="url(#aud)" stroke="#100f1d" stroke-width="2">
- <path d="M-20 380v-46q13-23 46-22l35 2q24 1 36 66Z"/><circle cx="41" cy="306" r="24"/>
- <path d="M63 380q3-49 31-48h45q35 0 45 48Z"/><circle cx="119" cy="328" r="19"/>
- <path d="M142 380q6-38 31-44l40-2q28-1 35 46Z"/><circle cx="197" cy="321" r="19"/>
- <path d="M228 380q7-32 19-33l33-6q38-2 48 39Z"/><circle cx="273" cy="332" r="16"/>
- <path d="M405 380q7-37 33-42h37q33-2 43 42Z"/><circle cx="452" cy="326" r="19"/>
- <path d="M497 380q9-36 33-38h26q33-4 47 38Z"/><circle cx="547" cy="332" r="17"/>
- <path d="M581 380q9-46 36-49h43q25 4 35 49Z"/><circle cx="640" cy="321" r="22"/>
- <path d="M670 380q3-47 27-55l43-4v59Z"/><circle cx="716" cy="312" r="22"/>
+ <g class="seat"><path d="M-20 380v-46q13-23 46-22l35 2q24 1 36 66Z"/><circle cx="41" cy="306" r="24"/></g>
+ <g class="seat"><path d="M63 380q3-49 31-48h45q35 0 45 48Z"/><circle cx="119" cy="328" r="19"/></g>
+ <g class="seat"><path d="M142 380q6-38 31-44l40-2q28-1 35 46Z"/><circle cx="197" cy="321" r="19"/></g>
+ <g class="seat"><path d="M228 380q7-32 19-33l33-6q38-2 48 39Z"/><circle cx="273" cy="332" r="16"/></g>
+ <g class="seat"><path d="M405 380q7-37 33-42h37q33-2 43 42Z"/><circle cx="452" cy="326" r="19"/></g>
+ <g class="seat"><path d="M497 380q9-36 33-38h26q33-4 47 38Z"/><circle cx="547" cy="332" r="17"/></g>
+ <g class="seat"><path d="M581 380q9-46 36-49h43q25 4 35 49Z"/><circle cx="640" cy="321" r="22"/></g>
+ <g class="seat"><path d="M670 380q3-47 27-55l43-4v59Z"/><circle cx="716" cy="312" r="22"/></g>
 </g>
 <path d="M117 317q-14 13-10 26m90-31q-13 6-14 19m455-17q-16 9-14 26" stroke="#735163" stroke-width="2" opacity=".48" fill="none"/>
 <g id="crowdHands" stroke="#e6a980"><path class="audience-hand" d="M71 337l7-21m14 21-7-21"/><path class="audience-hand" d="M151 354l5-19m14 19-7-19"/><path class="audience-hand" d="M231 350l10-25m13 24-7-22"/><path class="audience-hand" d="M304 364l8-21m11 21-8-21"/><path class="audience-hand" d="M405 365l8-21m13 21-7-21"/><path class="audience-hand" d="M486 349l8-20m13 20-7-20"/><path class="audience-hand" d="M574 354l9-24m15 26-8-25"/><path class="audience-hand" d="M669 344l8-26m16 27-9-26"/></g>
@@ -137,7 +168,7 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 <section class="live" id="live" aria-label="The recital" hidden>
  <div class="readout"><span class="tag" id="moment"></span><p id="caption" role="status" aria-live="polite"></p></div>
  <p id="pauseState" class="small" hidden>Paused. Resume when you’re ready.</p>
- <div class="actions"><button type="button" id="clap" aria-keyshortcuts="Space">Clap</button><span class="small">Tap or press Space. Or just listen.</span><button type="button" id="pause" aria-keyshortcuts="Escape">Pause</button></div>
+ <div class="actions"><button type="button" id="clap" aria-keyshortcuts="Space">Clap</button><span class="small">Tap or press Space to clap. One clap, many, or none.</span><button type="button" id="pause" aria-keyshortcuts="Escape">Pause</button></div>
 </section>
 <section class="result" id="result" aria-labelledby="codaTitle" hidden>
  <span class="eyebrow">After the recital</span><h2 id="codaTitle" tabindex="-1">By the stage door</h2>
@@ -148,7 +179,8 @@ button:hover{background:#463449}button:disabled{opacity:.48;cursor:default}
 <script>
 'use strict';
 const el=id=>document.getElementById(id);
-const END=41200, OTHER=52700, MIN_CLAP_GAP=160;
+const END=41200, SAD_AT=END+5500, TEARS_AT=END+8500, SILENT_END=END+15700;
+const MIN_CLAP_GAP=160, CLAP_WINDOW=3400, CROWD_BURST=3, OVATION_EXTRA=6;
 const scriptNotes=[
  [5650,60,.85],[6730,64,.55],[7510,67,.66],[8640,65,.58],[9390,64,.6],[10120,62,.7],[11600,60,.62],
  [13080,55,.52],[13550,60,.68],[14620,64,.61],[15450,67,.63],[16850,68,.44],[17210,71,.34],
@@ -173,8 +205,10 @@ const captions=[
 ];
 let ctx=null,master=null,clapBuffer=null,soundOn=true,rafId=null;
 let active=false,manualPaused=false,hiddenPaused=false,pausedAt=null,timeZero=0,lastClap=-Infinity,previous=-1,noteIndex=0;
-let leader=null,leadAt=null,playedEarly=false,joined=false,earlyLookUntil=-1,ringAt=-1,endingAt=null,epiloguePlayed=false,crowdIndex=0;
-let audioNoise=[];
+let firstClap=null,crowdAt=null,ovationAt=null,crowdCount=0,postCount=0,recentClaps=[],playedEarly=false;
+let nervousUntil=-1,ringAt=-1,endingAt=null,epiloguePlayed=false,crowdIndex=0,ovationIndex=0,whistleIndex=0;
+let audioNoise=[],ovationNoise=[];
+const whistles=[[440,-.67,1],[1470,.66,1.14],[2830,-.28,.94],[4410,.49,1.08]];
 const canAudio=typeof window.AudioContext==='function'||typeof window.webkitAudioContext==='function';
 const motionOK=!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 function openAudio(){
@@ -245,6 +279,18 @@ function generateCrowd(){
  return hits.sort((a,b)=>a[0]-b[0]);
 }
 audioNoise=generateCrowd();
+ovationNoise=generateCrowd().map(([t,v,pan,distance])=>[t*.67,v*1.12,-pan,distance]);
+function whistle(pan,scale){
+ if(!ctx||ctx.state!=='running'||!soundOn)return;
+ const t=ctx.currentTime,osc=ctx.createOscillator(),breath=ctx.createGain(),chan=route(.085,pan);
+ osc.type='sine';osc.frequency.setValueAtTime(1160*scale,t);
+ osc.frequency.linearRampToValueAtTime(1760*scale,t+.085);
+ osc.frequency.linearRampToValueAtTime(1550*scale,t+.27);
+ osc.frequency.linearRampToValueAtTime(1790*scale,t+.37);
+ breath.gain.setValueAtTime(.0001,t);breath.gain.linearRampToValueAtTime(.29,t+.055);
+ breath.gain.exponentialRampToValueAtTime(.0001,t+.49);
+ osc.connect(breath);breath.connect(chan);osc.start(t);osc.stop(t+.5);
+}
 function elapsed(){return (pausedAt??performance.now())-timeZero;}
 function setText(id,text){const node=el(id);if(node.textContent!==text)node.textContent=text;}
 function setPhase(value){if(el('stage').dataset.phase!==value)el('stage').dataset.phase=value;}
@@ -261,46 +307,53 @@ function begin(){
  openAudio();
  if(rafId!==null)cancelAnimationFrame(rafId);
  active=true;manualPaused=false;hiddenPaused=Boolean(document.hidden);pausedAt=null;timeZero=performance.now();
- leader=null;leadAt=null;playedEarly=false;joined=false;earlyLookUntil=-1;ringAt=-1;endingAt=null;epiloguePlayed=false;
- noteIndex=0;crowdIndex=0;previous=-1;lastClap=-Infinity;
+ firstClap=null;crowdAt=null;ovationAt=null;crowdCount=0;postCount=0;recentClaps=[];playedEarly=false;
+ nervousUntil=-1;ringAt=-1;endingAt=null;epiloguePlayed=false;
+ noteIndex=0;crowdIndex=0;ovationIndex=0;whistleIndex=0;previous=-1;lastClap=-Infinity;
  el('front').hidden=true;el('result').hidden=true;el('live').hidden=false;el('pause').disabled=false;
  el('kidHead').classList.remove('look');el('keyGlow').classList.remove('active');
  el('clap').focus();setPause();frame();
 }
-function lead(by,t){
- leader=by;leadAt=t;ringAt=by==='you'?t:ringAt;endingAt=t+22000;
- if(by==='other')clapSound(.21,-.74,.65);
-}
 function inputClap(){
  if(!active||pausedAt!==null)return;
  const t=elapsed();
- if(endingAt!==null&&t>=endingAt-2500)return;
  if(t-lastClap<MIN_CLAP_GAP)return;
  lastClap=t;ringAt=t;clapSound(.37,0,.03);
- if(t<END){playedEarly=true;earlyLookUntil=t+850;return;}
- if(leadAt===null){
-  if(t>=OTHER){lead('other',OTHER);joined=true;}
-  else lead('you',t);
- }else if(leader==='other'){joined=true;}
+ if(t<END){playedEarly=true;nervousUntil=Math.max(nervousUntil,t+3200);return;}
+ if(firstClap===null){firstClap=t;endingAt=t+16800;}
+ postCount++;
+ recentClaps=recentClaps.filter(stamp=>t-stamp<=CLAP_WINDOW);
+ recentClaps.push(t);
+ if(crowdAt===null&&recentClaps.length>=CROWD_BURST){
+  crowdAt=t;crowdCount=postCount;endingAt=Math.max(endingAt,t+15700);
+ }else if(crowdAt!==null&&ovationAt===null&&postCount-crowdCount>=OVATION_EXTRA&&recentClaps.length>=4){
+  ovationAt=t;endingAt=Math.max(endingAt,t+13000);
+ }
 }
-function setAudience(delta){
+function setAudience(delta,ovation){
  const up=delta<0?0:Math.min(1,delta/4300);
- const fade=delta>9500?Math.max(0,1-(delta-9500)/4500):1;
- el('warm').style.opacity=String(.03+.61*up);
- el('audienceWake').style.opacity=String(.63*up);
- el('lidGlow').style.opacity=String(.25+.69*up);
+ const standing=ovation>=0,fade=standing?Math.max(.22,1-ovation/15500):(delta>9500?Math.max(0,1-(delta-9500)/4500):1);
+ const crowd=standing?'standing':delta>=0?'joining':'seated';
+ if(el('stage').dataset.crowd!==crowd)el('stage').dataset.crowd=crowd;
+ const fill=standing?Math.min(1,.70+ovation/4900):up;
+ el('warm').style.opacity=String(.03+.76*fill);
+ el('audienceWake').style.opacity=String(.66*fill);
+ el('lidGlow').style.opacity=String(.25+.69*fill);
  const hands=el('crowdHands').children;
  for(let i=0;i<hands.length;i++){
-  const activeHand=delta>850+i*345;
-  hands[i].style.opacity=activeHand?String((motionOK?.26+.52*Math.max(0,Math.sin((delta+i*112)/87)):.65)*fade):'0';
-  if(activeHand&&motionOK)hands[i].setAttribute('transform','translate(0 '+(Math.sin((delta+i*81)/85)*3).toFixed(2)+')');
+  const moving=standing||delta>850+i*345;
+  hands[i].style.opacity=moving?String((motionOK?.26+.52*Math.max(0,Math.sin((delta+i*112)/87)):.65)*fade):'0';
+  if(moving&&motionOK)hands[i].setAttribute('transform','translate(0 '+(Math.sin((delta+i*81)/85)*3).toFixed(2)+')');
  }
 }
 function outcome(){
- if(leader==='you')return ['“Was that you?”','“I couldn’t see anybody past the light. But I heard you.”'];
- if(playedEarly)return ['“I heard you when I stopped.”','“I was trying to find the first note again.”'];
- if(joined)return ['“The middle went wrong.”','“But when I looked up, everyone was still there.”'];
- return ['“Did you hear the clap from the back?”','“I thought it was the pedal, at first.”'];
+ if(ovationAt!==null)return ['“When everyone stood up, I thought I was supposed to leave.”','“Then I saw you still clapping. So I bowed again.”'];
+ if(crowdAt!==null)return ['“I could hear you first. Then somebody on the other side.”','“I hadn’t realized the whole room was listening.”'];
+ if(firstClap!==null&&firstClap>=TEARS_AT)return ['“I thought the silence meant I’d got everything wrong.”','“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”'];
+ if(firstClap!==null&&playedEarly)return ['“When you clapped in the middle, I lost my place.”','“After the last note, I looked up. That time I could smile.”'];
+ if(firstClap!==null)return ['“I saw you in the second row.”','“I’d been looking at the keys so long, I forgot I could look up.”'];
+ if(playedEarly)return ['“I heard a clap when I was still trying to find my place.”','“After the last note I waited for another one. I wish I hadn’t looked at the floor.”'];
+ return ['“I kept looking at the floor so no one would see me cry.”','“I liked the ending when I played it at home. I think I’ll play it there again tonight.”'];
 }
 function finish(){
  active=false;rafId=null;setPhase('after');
@@ -311,55 +364,68 @@ function frame(){
  if(!active)return;
  const t=elapsed();
  if(pausedAt!==null){rafId=requestAnimationFrame(frame);return;}
- if(leadAt===null&&t>=OTHER)lead('other',OTHER);
+ if(firstClap===null&&t>=SILENT_END){el('stage').dataset.emotion='cry';finish();return;}
  if(endingAt!==null&&t>=endingAt){finish();return;}
  while(noteIndex<scriptNotes.length&&scriptNotes[noteIndex][0]<=t){
   const [stamp,pitch,strength]=scriptNotes[noteIndex++];
   if(t-stamp<220)note(pitch,strength);
  }
- if(previous<47450&&t>=47450&&leadAt===null)paper();
- const delta=leadAt===null?-1:t-leadAt;
+ if(previous<47450&&t>=47450&&firstClap===null)paper();
+ const since=firstClap===null?-1:t-firstClap;
+ const delta=crowdAt===null?-1:t-crowdAt;
+ const ovation=ovationAt===null?-1:t-ovationAt;
  if(delta>=0){
   while(crowdIndex<audioNoise.length&&audioNoise[crowdIndex][0]<=delta){
    const [stamp,vol,pan,distance]=audioNoise[crowdIndex++];
    if(delta-stamp<230)clapSound(vol,pan,distance);
   }
-  if(delta>=17000&&!epiloguePlayed){epiloguePlayed=true;note(64,.26);note(72,.19);}
  }
+ if(ovation>=0){
+  while(ovationIndex<ovationNoise.length&&ovationNoise[ovationIndex][0]<=ovation){
+   const [stamp,vol,pan,distance]=ovationNoise[ovationIndex++];
+   if(ovation-stamp<230)clapSound(vol,pan,distance);
+  }
+  while(whistleIndex<whistles.length&&whistles[whistleIndex][0]<=ovation){
+   const [stamp,pan,scale]=whistles[whistleIndex++];if(ovation-stamp<230)whistle(pan,scale);
+  }
+ }
+ if(endingAt!==null&&endingAt-t<=2720&&!epiloguePlayed){epiloguePlayed=true;note(64,.26);note(72,.19);}
+ const emotion=t<END?(t<nervousUntil?'nervous':'neutral'):ovation>=0?'cheer':since>=0?'smile':t>=TEARS_AT?'cry':t>=SAD_AT?'sad':'neutral';
+ if(el('stage').dataset.emotion!==emotion)el('stage').dataset.emotion=emotion;
  if(t<5500)setPhase('intro');
  else if(t<END)setPhase('playing');
- else if(delta<0)setPhase('waiting');
- else if(delta<3900)setPhase('first');
- else if(delta<6400)setPhase('standing');
- else if(delta<7600)setPhase('bow');
- else if(delta>=9700&&delta<11100)setPhase('second-bow');
+ else if(since<0)setPhase('waiting');
+ else if(ovation>=450&&ovation<2380)setPhase('standing');
+ else if(ovation>=2380&&ovation<3920)setPhase('second-bow');
+ else if(since<2600)setPhase('first');
+ else if(since<4400)setPhase('standing');
+ else if(since<5650)setPhase('bow');
  else setPhase('after');
- el('kidHead').classList.toggle('look',t<earlyLookUntil);
  const lastNote=noteIndex?scriptNotes[noteIndex-1][0]:-1;
  el('keyGlow').classList.toggle('active',motionOK&&t>=5550&&t<END&&t-lastNote<150);
  if(motionOK&&t<END&&t>=5500){
   const bend=lastNote>=0&&t-lastNote<250?Math.sin((t-lastNote)/250*Math.PI)*-5:0;
   el('arms').style.transform='rotate('+bend.toFixed(2)+'deg)';
  }else el('arms').style.removeProperty('transform');
- if(leadAt===null){
+ if(t<END){
   let current=captions[0][1];for(const [stamp,words] of captions)if(t>=stamp)current=words;
-  setText('moment',t<END?'No. 7 · Mina':'No. 7 · The last note');
-  setText('caption',current);
+  setText('moment','No. 7 · Mina');
+  setText('caption',emotion==='nervous'?'Mina flinches. Her hand hesitates over the keys.':current);
+ }else if(firstClap===null){
+  setText('moment','No. 7 · The last note');
+  setText('caption',emotion==='cry'?'Mina wipes her cheek with her sleeve.':emotion==='sad'?'Mina looks out at the rows of quiet faces, then down at her shoes.':'Her hands leave the keys.');
  }else{
   setText('moment','No. 7 · Small Weather');
-  const line=delta<840?(leader==='you'?'Your clap sounds much louder than you meant it to.':'One clap from the back row.')
-   :delta<3500?'Someone across the aisle joins in.'
-   :delta<5900?'Mina looks up.'
-   :delta<8300?'She bows very quickly.'
-   :delta<9700?'She straightens and sees the room for the first time.'
-   :delta<13700?'Then she bows again, a little slower.'
-   :delta<17600?'The emcee has to wait to read the next name.'
-   :'The program is creased where you’ve been holding it.';
+  const line=ovation>=0
+   ?(ovation<5400?'A whistle cuts through the clapping. People stand.':'Mina is smiling so hard she almost forgets to bow.')
+   :delta>=0
+    ?(delta<3200?'Two people across the aisle take up your rhythm.':'More hands join in.')
+    :since<3600?'Mina looks straight at you. A small smile.':'A few people are watching you now.';
   setText('caption',line);
  }
- setAudience(delta);
- const ring=el('applauseRing'),since=t-ringAt;
- if(motionOK&&since>=0&&since<650){ring.style.opacity=String((1-since/650)*.68);ring.setAttribute('r',String(14+since*.19));}
+ setAudience(delta,ovation);
+ const ring=el('applauseRing'),sincePress=t-ringAt;
+ if(motionOK&&sincePress>=0&&sincePress<650){ring.style.opacity=String((1-sincePress/650)*.68);ring.setAttribute('r',String(14+sincePress*.19));}
  else ring.style.opacity='0';
  previous=t;rafId=requestAnimationFrame(frame);
 }
