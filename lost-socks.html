@@ -38,6 +38,16 @@ button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:fo
 @keyframes spark{0%{transform:scale(.1);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes confetti{0%{transform:translate(0,0);opacity:0}30%{opacity:1}75%{transform:translate(var(--dx),var(--dy)) rotate(var(--tilt));opacity:1}100%{transform:translate(var(--dx),calc(var(--dy) + 35px)) rotate(var(--tilt));opacity:0}}
 @media(prefers-reduced-motion:reduce){.reunion-pink,.reunion-mint,.spark,.confetti i{animation:none}}
+
+.board{touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button{min-width:48px;min-height:48px}
+.solution-track{margin:.65rem 0 1rem;padding:.7rem;border:1px solid var(--line);border-radius:.65rem;background:#1a162b}
+.solution-track p{margin:0 0 .45rem;font-size:.86rem}
+.steps{display:flex;flex-wrap:wrap;gap:.32rem;padding:0;margin:0;list-style:none}
+.steps li{display:grid;place-items:center;min-width:1.75rem;min-height:1.75rem;border-radius:.3rem;color:var(--muted);background:#352e4b;font-weight:800;font-size:1.08rem}
+.steps li.done{background:#29483b;color:var(--mint)}
+.steps li[aria-current="step"]{background:var(--mint);outline:2px solid #fff;outline-offset:1px;color:#182a26}
+@media(max-width:440px){.controls{align-items:flex-start;flex-direction:column;gap:.65rem}.pad,.actions{gap:.42rem}}
 </style>
 </head>
 <body><main>
@@ -52,6 +62,7 @@ button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:fo
 <div><div class="label">Mint sock · mirrored</div><div class="board" id="right" role="img"></div></div>
 </div>
 <p id="status" role="status"></p>
+<div id="solution-track" class="solution-track" hidden><p id="solution-label"></p><ol id="solution-steps" class="steps" aria-label="Solution inputs"></ol></div>
 <div class="controls">
 <div class="pad" aria-label="Movement controls">
 <button data-dx="-1" data-dy="0" aria-label="Move left">←</button>
@@ -60,10 +71,10 @@ button.primary{background:var(--mint);color:#182a26;border-color:var(--mint)}:fo
 <button data-dx="1" data-dy="0" aria-label="Move right">→</button>
 </div>
 <div class="actions">
-<button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="next" class="primary" type="button" hidden>Next load</button>
+<button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="solution" type="button" aria-controls="solution-track">Solution</button><button id="next" class="primary" type="button" hidden>Next load</button>
 </div>
 </div>
-<p class="hint">Use arrow keys or tap. A wall stops only the sock that hits it. Z undoes a move; R resets.</p>
+<p class="hint">Use arrow keys, tap the arrows, or swipe on either board. Swiping starts on the board; scroll outside it. A wall stops only the sock that hits it. Z undoes a move; R resets.</p>
 </section>
 <section id="ending" class="panel finale" aria-labelledby="ending-title" hidden>
 <div class="kicker">10 / 10 loads sorted</div>
@@ -105,22 +116,80 @@ function won(level, pair) {
 }
 const el = id => document.getElementById(id);
 const boards = [el('left'),el('right')];
+const moveButtons = [...document.querySelectorAll('[data-dx]')];
+const directions = [
+  {dx:1,dy:0,name:'Right',symbol:'→'}, {dx:-1,dy:0,name:'Left',symbol:'←'},
+  {dx:0,dy:1,name:'Down',symbol:'↓'}, {dx:0,dy:-1,name:'Up',symbol:'↑'}
+];
+function findSolution(level) {
+  const queue=[{pair:level.start,route:[]}], seen=new Set([String(level.start)]);
+  for(let i=0;i<queue.length;i++){
+    const {pair,route}=queue[i];
+    if(won(level,pair))return route;
+    for(const direction of directions){
+      const next=step(level,pair,direction.dx,direction.dy), key=String(next);
+      if(!seen.has(key)){seen.add(key);queue.push({pair:next,route:[...route,direction]})}
+    }
+  }
+  return null;
+}
 const icon = '<svg aria-hidden="true" viewBox="0 0 30 30"><path class="sock" d="M12 3h12v17c0 3-2 6-5 7H8c-5 0-7-6-3-9l7-4z"/><path class="stripe" d="M13 8h10m-10 4h10"/></svg>';
 const saveKey='mini-arcade:lost-socks:ten-loads';
 function loadProgress(){
   try {
     const data=JSON.parse(localStorage.getItem(saveKey));
-    if(Array.isArray(data)&&data.length<=levels.length&&data.every(n=>Number.isSafeInteger(n)&&n>=1))return data;
+    if(!Array.isArray(data)||data.length>levels.length)return [];
+    const saves=data.map(n=>typeof n==='number'?{moves:n,assisted:false}:n);
+    if(saves.every(entry=>entry&&Number.isSafeInteger(entry.moves)&&entry.moves>=1&&typeof entry.assisted==='boolean'))return saves;
   } catch {}
   return [];
 }
 let completed=loadProgress(), levelIndex=Math.min(completed.length,levels.length-1), pair, history, ended=false;
+let demo=null, assisted=false, timer=null;
+function reset(){
+  if(timer!==null)clearTimeout(timer);
+  timer=null;demo=null;assisted=false;pair=levels[levelIndex].start;history=[];render();
+}
+function renderSolution(){
+  el('solution-track').hidden=!demo;
+  if(!demo){el('solution-steps').replaceChildren();return;}
+  const {route,cursor,playing}=demo;
+  const active=cursor>0?cursor-1:-1;
+  el('solution-label').textContent=playing
+    ? (cursor===0 ? 'Starting from the beginning…' : 'Move '+cursor+' of '+route.length+': '+route[active].name)
+    : (demo.finished ? 'Solution complete · '+route.length+' moves' : 'Replay stopped · '+cursor+' of '+route.length+' moves');
+  el('solution-steps').innerHTML=route.map((dir,i)=>{
+    const current=i===active && (playing||demo.finished);
+    return '<li class="'+(i<cursor?'done':'')+'"'+(current?' aria-current="step"':'')+' aria-label="'+dir.name+'">'+dir.symbol+'</li>';
+  }).join('');
+}
+function stopSolution(){
+  if(timer!==null)clearTimeout(timer);
+  timer=null;
+  if(demo){demo.playing=false;render();}
+}
+function startSolution(){
+  if(demo?.playing){stopSolution();return;}
+  const level=levels[levelIndex], route=findSolution(level);
+  if(!route?.length){el('status').textContent='No solution found for this level.';return;}
+  reset();demo={route,cursor:0,playing:true,finished:false};render();
+  function tick(){
+    if(!demo?.playing)return;
+    const direction=route[demo.cursor++];
+    assisted=true;
+    applyMove(direction.dx,direction.dy);
+    if(demo.cursor===route.length){demo.finished=true;demo.playing=false;timer=null;render();return;}
+    timer=setTimeout(tick,430);
+  }
+  timer=setTimeout(tick,360);
+}
 function saveProgress(){try{localStorage.setItem(saveKey,JSON.stringify(completed))}catch{}}
 function finish(){
   ended=true;
-  const total=completed.reduce((sum,n)=>sum+n,0);
-  const onPar=completed.filter((n,i)=>n===levels[i].par).length;
-  el('final-score').textContent=total+' moves total · '+onPar+' of '+levels.length+' loads solved on par';
+  const total=completed.reduce((sum,entry)=>sum+entry.moves,0);
+  const onPar=completed.filter((entry,i)=>!entry.assisted&&entry.moves===levels[i].par).length;
+  const helped=completed.filter(entry=>entry.assisted).length;
+  el('final-score').textContent=total+' moves total · '+onPar+' of '+levels.length+' loads solved on par'+(helped?' · '+helped+' with Solution':'');
   el('puzzle').hidden=true;
   el('ending').hidden=false;
   el('ending-title').focus();
@@ -130,11 +199,10 @@ function replay(){
   el('ending').hidden=true;el('puzzle').hidden=false;
   reset();el('reset').focus();
 }
-function reset() { pair=levels[levelIndex].start; history=[]; render(); }
 function render() {
   const level=levels[levelIndex], done=won(level,pair), last=levelIndex===levels.length-1;
   el('level').textContent=(levelIndex+1)+' / '+levels.length+' · '+level.name;
-  el('score').textContent=history.length+' moves · Par '+level.par;
+  el('score').textContent=history.length+' moves · Par '+level.par+(assisted?' · With Solution':'');
   boards.forEach((board,i)=>{
     const grid=level.boards[i], [sx,sy]=pair[i], [gx,gy]=level.goals[i];
     board.style.gridTemplateColumns='repeat('+grid[0].length+',minmax(0,1fr))';
@@ -145,26 +213,52 @@ function render() {
     })).join('');
   });
   const parked=pair.filter(([x,y],i)=>x===level.goals[i][0]&&y===level.goals[i][1]).length;
-  el('status').textContent=done?(last?'The final load is sorted. There’s one drawer left to open.':history.length===level.par?'Matched in the fewest moves!':'Both socks matched!'):parked?'One sock home. Both need to reach their squares together.':'';
+  const playing=Boolean(demo?.playing);
+  el('status').textContent=playing?'Demo in progress. Stop to take over.':done?(assisted?'Solution used. Continue or reset to try it yourself.':last?'The final load is sorted. There’s one drawer left to open.':history.length===level.par?'Matched in the fewest moves!':'Both socks matched!'):parked?'One sock home. Both need to reach their squares together.':'';
+  el('solution').textContent=playing?'Stop demo':'Solution';
+  el('reset').disabled=playing;
+  moveButtons.forEach(button=>{button.disabled=playing;});
+  renderSolution();
   el('progress').value=levelIndex+(done?1:0);
-  el('undo').disabled=history.length===0;
-  el('next').hidden=!done;
+  el('undo').disabled=playing||history.length===0;
+  el('next').hidden=playing||!done;
   el('next').textContent=last?'Open the drawer':'Next load';
 }
-function play(dx,dy) {
+function applyMove(dx,dy) {
   const level=levels[levelIndex];
   if(won(level,pair))return;
   const next=step(level,pair,dx,dy);
   if(String(next)===String(pair))return;
   history.push(pair);pair=next;render();
 }
-function undo(){if(history.length){pair=history.pop();render()}}
-document.querySelectorAll('[data-dx]').forEach(button=>button.addEventListener('click',()=>play(+button.dataset.dx,+button.dataset.dy)));
+function play(dx,dy){if(!ended&&!demo?.playing)applyMove(dx,dy);}
+function undo(){if(!demo?.playing&&history.length){pair=history.pop();render()}}
+moveButtons.forEach(button=>button.addEventListener('click',()=>play(+button.dataset.dx,+button.dataset.dy)));
+el('solution').addEventListener('click',startSolution);
+let swipe=null;
+boards.forEach(board=>{
+  board.addEventListener('pointerdown',e=>{
+    if((e.pointerType!=='touch'&&e.pointerType!=='pen')||e.isPrimary===false||swipe||demo?.playing||ended)return;
+    swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+    board.setPointerCapture?.(e.pointerId);
+  });
+  board.addEventListener('pointerup',e=>{
+    if(swipe?.id!==e.pointerId)return;
+    const anchor=swipe;swipe=null;
+    const dx=e.clientX-anchor.x, dy=e.clientY-anchor.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;
+    if(Math.abs(dx)>=Math.abs(dy))play(Math.sign(dx),0);
+    else play(0,Math.sign(dy));
+  });
+  const cancel=e=>{if(swipe?.id===e.pointerId)swipe=null;};
+  board.addEventListener('pointercancel',cancel);
+  board.addEventListener('lostpointercapture',cancel);
+});
 el('undo').addEventListener('click',undo);
 el('reset').addEventListener('click',reset);
 el('next').addEventListener('click',()=>{
-  if(ended||!won(levels[levelIndex],pair))return;
-  completed.push(history.length);saveProgress();
+  if(ended||demo?.playing||!won(levels[levelIndex],pair))return;
+  completed.push({moves:history.length,assisted});saveProgress();
   if(completed.length===levels.length){finish();return}
   levelIndex++;reset();el('reset').focus();
 });
@@ -172,6 +266,7 @@ el('replay').addEventListener('click',replay);
 const keys={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
 document.addEventListener('keydown',e=>{
   if(ended||e.ctrlKey||e.altKey||e.metaKey||e.shiftKey)return;
+  if(demo?.playing){if(e.key==='Escape')stopSolution();if(Object.hasOwn(keys,e.key))e.preventDefault();return;}
   if(Object.hasOwn(keys,e.key)){e.preventDefault();play(...keys[e.key])}
   else if(e.key.toLowerCase()==='z')undo();
   else if(e.key.toLowerCase()==='r')reset();
