@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172720"><title>The Step Back · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172720;color:#fff4d9;font:1rem/1.5 system-ui,sans-serif}main{max-width:710px;margin:auto;padding:16px clamp(12px,4vw,25px) 36px}a{color:#f8cc8d}h1{font:800 clamp(2.6rem,10vw,4.7rem)/.98 Georgia,serif;margin:8px 0 7px;letter-spacing:-.049em}.eyebrow{margin:25px 0 0;color:#ead69c;font-weight:800;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}.sub{color:#dce7cd;margin:10px 0 15px}.scene{width:100%;height:auto;display:block;border-radius:20px;background:#d6d8ad}.card{padding:clamp(13px,3vw,20px);background:#253a30;border:1px solid #64816b;border-radius:16px;margin-top:12px}.card h2{margin:2px 0;font:700 clamp(1.35rem,5vw,1.8rem)/1.2 Georgia,serif}.card p{margin:8px 0 14px;max-width:53ch}.chip{display:inline-block;border:1px solid #bad598;color:#e5efcc;border-radius:100px;padding:3px 9px;margin-bottom:8px;font-size:.78rem;font-weight:750}.ready{background:#e5edb3;color:#253a30}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}button{background:#f8cc8d;color:#292e23;border:2px solid transparent;border-radius:10px;font:800 1rem/1.2 system-ui,sans-serif;cursor:pointer;padding:12px 18px;min-height:48px}button:hover{background:#fdd9a5}button.secondary{color:#fff4d9;background:#3d5547;border-color:#789984}button:focus-visible,a:focus-visible{outline:3px solid #fff4d9;outline-offset:3px}button[disabled]{cursor:default;opacity:.65}.small{color:#d5ddc8;font-size:.88rem}.track{overflow:hidden;height:6px;border-radius:6px;background:#496653;margin:0 0 12px}.track div{width:0;height:100%;background:#c9e69b}.ground{stroke-linecap:round}.tone{fill:#fff0c8}[hidden]{display:none!important}.grain{opacity:.42}
+</style></head>
+<body><main><a href="./">‹ Mini Arcade</a><p class="eyebrow">One quiet lap around the courtyard</p><h1>The Step Back</h1><p class="sub">Your little sister, Lea, has decided today is the day.</p>
+<svg class="scene" id="scene" viewBox="0 0 660 265" role="img" aria-label="Lea on her bicycle in a sunlit courtyard, with you just behind her">
+<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#f8dfa2"/><stop offset="1" stop-color="#f2bc94"/></linearGradient><linearGradient id="road" x2="0%" y2="100%"><stop stop-color="#758b63"/><stop offset="1" stop-color="#9ca076"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h660v265H0z"/><circle fill="#fff2bb" cx="508" cy="49" r="37"/>
+<path fill="#9ea275" d="M0 118c66-26 105-45 153-40 45 4 25 36 96 33 65-3 99-41 153-39 62 3 82 44 131 44 42 0 65-35 127-21v98H0z"/>
+<path fill="#ded4a0" d="M50 104h121v88H50zm376 7h173v81H426z"/><path fill="#a16b57" d="m41 105 67-47 75 47zm376 4 82-62 111 62z"/><path fill="#98725e" d="M75 132h20v27H75zm44 0h20v27h-20zm333 0h23v26h-23zm62 0h25v26h-25zm48 0h24v26h-24z"/><path fill="#fff2ba" opacity=".8" d="M80 137h10v16H80zm44 0h10v16h-10zm334 0h12v17h-12zm62 0h13v17h-13zm49 0h12v17h-12z"/>
+<path fill="#627959" d="M0 183c108 5 129-26 199-22 98 7 162 19 251 4 102-17 138 8 210 2v69H0z"/><path fill="url(#road)" d="M0 211c159-22 351-7 660-22v76H0z"/>
+<g id="chalk"><path fill="none" stroke="#f4e3a8" stroke-width="4" stroke-dasharray="7 7" d="M601 194l-31 63"/><text x="597" y="244" fill="#fff4d0" font-family="system-ui,sans-serif" font-size="12">CHALK</text></g>
+<path class="ground grain" fill="none" stroke="#f3deb1" stroke-width="2" d="M13 230h20m42 18h14m14-26h33m172 24h48m-81-13h12m134 18h22m70-25h20m-132-13h13m-221 36h20"/>
+<g id="runner">
+ <ellipse cx="0" cy="220" rx="26" ry="5" fill="#334537" opacity=".52"/>
+ <path id="runnerLegs" d="M-5 178l-11 38h-13m30-38 12 38h13" fill="none" stroke="#273d37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M-11 138q10-8 22 3l2 41h-29z" fill="#81729a"/><circle cx="2" cy="125" r="12" fill="#cfa885"/><path d="M-11 126q-4-22 15-16 9 2 11 9l-10-2-4 5z" fill="#493f43"/>
+ <path id="hand" d="M6 148l17 11 29 1" fill="none" stroke="#cfa885" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="rider">
+ <ellipse cx="0" cy="222" rx="46" ry="6" fill="#334537" opacity=".48"/>
+ <g id="lean">
+ <g fill="#e1cba0" fill-opacity=".72" stroke="#343e38" stroke-width="4"><circle cx="-29" cy="204" r="16"/><circle cx="35" cy="204" r="16"/></g>
+ <g fill="none" stroke="#5d6871" stroke-width="1.8"><path id="spokeA" d="M-29 190v28m-14-14h28"/><path id="spokeB" d="M35 190v28m-14-14h28"/></g>
+ <path d="M-29 204l18-29 16 28-34 1m34-1 16-28 14 29m-46-29h32m0-1-2-11h14m-44 12-4-9h-10" fill="none" stroke="#d57164" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+ <path id="leaLeg" d="M-10 161l18 13-7 27 9 2" fill="none" stroke="#465b59" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M-15 141q9-10 16-5l7 25-22 7z" fill="#f3c375"/>
+ <path d="M-1 143l8 13 19 7" fill="none" stroke="#e0a57b" stroke-width="5" stroke-linecap="round"/>
+ <circle cx="1" cy="127" r="11" fill="#e0a57b"/><path d="M-12 126a13 13 0 0 1 27-1l-6 3H-9z" fill="#e98c75"/><circle cx="8" cy="129" r="1.4" fill="#423731"/>
+ </g></g>
+</svg>
+<section class="card" aria-labelledby="line">
+<div id="bar" class="track" hidden aria-hidden="true"><div id="fill"></div></div>
+<span id="chip" class="chip">Both feet on the ground</span>
+<div id="speech" aria-live="polite" aria-atomic="true"><h2 id="line" tabindex="-1">“Don’t let go yet.”</h2><p id="detail">Lea looks straight ahead. Put a hand on the back of her saddle and take the first few steps together.</p></div>
+<div class="controls"><button type="button" id="act">Start the ride</button><button type="button" id="retry" class="secondary" hidden>Ride again</button></div><p class="small" id="help">Click, tap, or press Space. No sound needed.</p>
+</section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const READY=11.4,FINISH=22.8,SOLO=4.2;
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const story={
+ start:["Both feet on the ground","“Don’t let go yet.”","Lea looks straight ahead. Put a hand on the back of her saddle and take the first few steps together."],
+ rolling:["You are holding on","“I’m looking at the front wheel.”","You can feel each wobble through the saddle. She is still finding her balance."],
+ steadier:["You are holding on","“There’s a crack in the pavement.”","She steers around it without looking back. Your hand gets a little lighter."],
+ ready:["Lea is ready · you are still holding","“Okay. I think you can let go.”","The bike goes straight. She’s looking at the chalk line, not at the wheel."],
+ solo:["Your hand is off the saddle","She doesn’t look back.","Your hand is still in the air. The space between you gets wider."],
+ early:["She puts a foot down","“Not yet.”","She catches herself, then pushes the pedal back up with her shoe. “Can we start at the gate again?”"],
+ free:["She rode on her own","“Were you even holding on?”","“At first.” Lea thinks about that all the way back to the gate. Then she starts without asking for your hand."],
+ held:["You ran all the way with her","“Did you let go?”","You’re still breathing hard when you say no. She looks at the little line she crossed. “I wanted to know which part was me.”"]
+};
+let mode="start",shown="",time=0,soloTime=0,last=null,raf=0,releasePos=0;
+function say(id){
+ if(shown===id)return;
+ shown=id;
+ const [chip,line,detail]=story[id];$("chip").textContent=chip;$("line").textContent=line;$("detail").textContent=detail;
+ $("chip").classList.toggle("ready",id==="ready"||id==="free"); 
+}
+function draw(){
+ const t=Math.min(time,FINISH);
+ const solo=mode==="solo"?soloTime:mode==="free"?SOLO:0;
+ const x=mode==="solo"||mode==="free"?releasePos+(564-releasePos)*Math.min(solo/SOLO,1):166+Math.min(t/FINISH,1)*378;
+ const w=(mode==="ride"&&t<READY&&!reduced?Math.sin(t*7)*4*(1-t/READY):0);
+ const rx=x-61-Math.min(solo*16,72);
+ const run=mode==="ride"||mode==="solo";
+ const bounce=run&&!reduced?Math.sin(t*10)*1.5:0;
+ $("rider").setAttribute("transform","translate("+x+" 0)");
+ $("lean").setAttribute("transform","rotate("+w+" 0 205)");
+ $("runner").setAttribute("transform","translate("+rx+" "+bounce+")");
+ const spin=run&&!reduced?t*315:0;
+ $("spokeA").setAttribute("transform","rotate("+spin+" -29 204)");
+ $("spokeB").setAttribute("transform","rotate("+spin+" 35 204)");
+ const lift=run&&!reduced?Math.sin(t*12)*6:0;
+ $("runnerLegs").setAttribute("d","M-5 178l"+(-11+lift)+" 38h-13m30-38 "+(12-lift)+" 38h13");
+ $("hand").setAttribute("d",mode==="solo"||mode==="free"||mode==="early"?"M6 148l14 20 1 13":"M6 148l17 11 22 4");
+ $("leaLeg").setAttribute("d",mode==="early"?"M-10 161l10 23 0 32 12 0":"M-10 161l18 "+(13+lift*.35)+" -7 "+(27-lift*.35)+" 9 2");
+ $("fill").style.width=(mode==="solo"||mode==="free"?Math.min(100,(releasePos-166)/378*100+(1-(releasePos-166)/378)*(solo/SOLO)*100):Math.min(100,t/FINISH*100))+"%";
+}
+function focusLine(){$("line").focus({preventScroll:true});}
+function end(which){
+ mode=which;raf=0;last=null;say(which);draw();
+ $("act").hidden=true;$("retry").hidden=false;$("bar").hidden=true;
+ $("help").textContent="Every ending is part of the lesson. You can try another ride.";
+ focusLine();
+}
+function frame(now){
+ if(mode!=="ride"&&mode!=="solo")return;
+ if(document.hidden){last=null;raf=requestAnimationFrame(frame);return}
+ const delta=last===null?0:Math.min((now-last)/1000,.10);last=now;
+ time+=delta;
+ if(mode==="ride"){
+  if(time>=FINISH){end("held");return}
+  if(time>=READY)say("ready");else if(time>=5.2)say("steadier");
+ }else{
+  soloTime+=delta;if(soloTime>=SOLO){end("free");return}
+ }
+ draw();raf=requestAnimationFrame(frame);
+}
+function interact(){
+ if(mode==="start"){
+  mode="ride";say("rolling");$("bar").hidden=false;
+  $("act").textContent="Let go of the saddle";$("help").textContent="You can let go any time. Watch the bike and see what Lea says.";
+  raf=requestAnimationFrame(frame);return;
+ }
+ if(mode!=="ride")return;
+ if(time<READY){cancelAnimationFrame(raf);end("early");return;}
+ releasePos=166+Math.min(time/FINISH,1)*378;soloTime=0;mode="solo";say("solo");
+ $("act").disabled=true;$("act").textContent="She’s riding";
+ $("help").textContent="Keep watching.";
+ focusLine();
+}
+function reset(){
+ cancelAnimationFrame(raf);mode="start";time=0;soloTime=0;last=null;releasePos=0;
+ $("act").hidden=false;$("act").disabled=false;$("act").textContent="Start the ride";$("retry").hidden=true;$("bar").hidden=true;
+ $("help").textContent="Click, tap, or press Space. No sound needed.";
+ say("start");draw();$("act").focus({preventScroll:true});
+}
+$("act").addEventListener("click",interact);$("retry").addEventListener("click",reset);
+document.addEventListener("keydown",ev=>{
+ if(ev.code!=="Space"||ev.repeat||ev.altKey||ev.ctrlKey||ev.metaKey||ev.target.closest("button,a"))return;
+ if(mode==="start"||mode==="ride"){ev.preventDefault();interact()}
+});
+document.addEventListener("visibilitychange",()=>{last=null});
+say("start");draw();
+</script></body></html>

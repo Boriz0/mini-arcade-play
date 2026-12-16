@@ -43,3 +43,9 @@ Pack up three things a friend left behind. A note on the back of an object might
 [![PLAY SIDEWALK BAND](play-sidewalk-band.svg)](https://boriz0.github.io/mini-arcade-play/sidewalk-band.html)
 
 Tap out a rhythm at a rainy crossing, then make room for the strangers who join in. Play with a keyboard, mouse, or touch; sound is optional.
+
+## The Step Back
+
+[![PLAY THE STEP BACK](play-the-step-back.svg)](https://boriz0.github.io/mini-arcade-play/the-step-back.html)
+
+Help Lea learn to ride her bicycle. Click, tap, or press Space to start and to let go. Three endings, all playable without sound.
