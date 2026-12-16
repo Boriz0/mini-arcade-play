@@ -67,3 +67,9 @@ Turn the shapes in your sister’s room into shadow puppets. She’ll remember t
 [![PLAY A PLACE TO SIT](play-a-place-to-sit.svg)](https://boriz0.github.io/mini-arcade-play/a-place-to-sit.html)
 
 Give an old station bench a new home, then come back to see who sits there. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## Please Do Not Shake
+
+[![PLAY PLEASE DO NOT SHAKE](play-please-do-not-shake.svg)](https://boriz0.github.io/mini-arcade-play/please-do-not-shake.html)
+
+Carry a birthday cake over three bumps and see what happens to the frosting portrait. Play in English or Slovak with a keyboard, mouse, or touchscreen.
