@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Pack up the things your friend left in your flat. A short browser game about a friendship that ended."><title>Return to Sender · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1b2228;color:#fff4e2;font:1rem/1.53 system-ui,sans-serif}main{width:min(calc(100% - 1.5rem),48rem);margin:1rem auto 3rem}a{color:#ffd799}h1,h2{font:400 2rem/1.06 Georgia,serif;margin:.17em 0 .3em}h1{font-size:clamp(2.5rem,9vw,4.7rem)}p{margin:.5em 0 .8em}.kicker{color:#ffd195;text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.74rem}.intro{color:#e4d7c6}.board{display:grid;grid-template-columns:1fr .8fr;gap:.7rem;align-items:start}.card,.ledger{padding:clamp(.85rem,3vw,1.35rem);border:1px solid #6f685c;border-radius:1rem;background:#2c3030}.card{background:radial-gradient(ellipse at 12% 0,#474139,#2c3030 76%)}.figure{height:94px;display:grid;place-items:center;margin-bottom:.6rem;background:linear-gradient(120deg,#5d4a3c,#80604a);border-radius:.5rem;border:1px solid #997a60}.figure svg{width:7.3rem;height:100%;filter:drop-shadow(0 6px 6px #21170d80)}.figure svg{transition:transform .28s ease}.figure.flipped svg{transform:rotate(-7deg) scale(.93)}@media(prefers-reduced-motion:reduce){.figure svg{transition:none}}.legend{font-size:.87rem;color:#efe0ca;min-height:1.55em}.back{border-left:3px solid #ffcc87;padding:.35rem .65rem;background:#42392e;color:#ffe5c0}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}button{font:inherit;font-weight:730;min-height:46px;color:#ffefdc;background:#435154;border:1px solid #aeb8b3;border-radius:.5rem;padding:.38rem .7rem;cursor:pointer;touch-action:manipulation}button:hover{background:#516769}button.primary,button[aria-pressed=true]{color:#241b19;background:#f6cb91;border-color:#ffe2ae}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,h2:focus-visible{outline:3px solid #92e8e3;outline-offset:3px}.rows{display:grid;gap:.45rem}.row{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:.4rem;font-size:.9rem}.row small{font-weight:550}.row[aria-current=true]{border-left:4px solid #ffd195}.tape{border-top:1px dashed #d1ab85;padding-top:.7rem;margin-top:.85rem}.choice-help{color:#efdbc1;font-size:.9rem}.receipt{background:#d7ad79;color:#221b16;border:1px dashed #503a25;padding:.8rem;border-radius:.35rem}.end{padding:clamp(.85rem,4vw,1.7rem);border-radius:1rem;background:#353333}[hidden]{display:none!important}@media(max-width:650px){.board{grid-template-columns:1fr}.ledger{padding:.75rem}.figure{height:75px}} 
+</style></head>
+<body><main><nav><a href="./">← Mini Arcade</a></nav><header><span class="kicker">Sunday · Packing tape and cardboard</span><h1>Return to Sender</h1><p class="intro">You and Jules haven’t spoken since the argument. Three things are still in your flat. The parcel is going out tomorrow.</p></header>
+<div id="board" class="board"><section class="card" aria-labelledby="item-title"><div class="figure" id="drawing" aria-hidden="true"></div><span class="kicker" id="number"></span><h2 id="item-title" tabindex="-1"></h2><p id="front"></p><button id="flip" type="button" aria-expanded="false">Turn it over</button><p class="back" id="back" role="status" hidden></p><div class="controls"><button id="box" type="button" aria-pressed="false">Put in the parcel</button><button id="keep" type="button" aria-pressed="false">Keep for now</button></div><p class="legend" id="status" role="status"></p><button id="next-item" type="button" class="primary" hidden>Next item</button></section>
+<section class="ledger" aria-labelledby="list-title"><span class="kicker">Packing list</span><h2 id="list-title">Before you seal it</h2><div class="rows" id="rows"></div><div class="tape"><p class="choice-help" id="check">Decide where each thing goes. You can change your mind until you seal the box.</p><div class="controls"><button class="primary" id="finish" type="button" disabled>Choose what to write</button></div></div></section></div>
+<section class="end" id="final" hidden aria-labelledby="heading"><span class="kicker" id="phase"></span><h2 id="heading" tabindex="-1"></h2><p id="epilogue"></p><div class="receipt" id="receipt"></div><div class="controls" id="actions"></div></section></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const items=[
+ {name:'Spare key',front:'Jules left it on your counter the night you fought. You heard it hit the tile after the front door slammed.',back:'The paper tag says “IN CASE YOU LOCK YOURSELF OUT AGAIN.” You’d forgotten the joke was on you, not on Jules.',art:'<circle cx="40" cy="33" r="13" fill="none" stroke="#f4cc83" stroke-width="8"/><path d="M53 39l34 19 9-12 8 4-10 15-12-5-7 9-7-5 5-9-24-13z" fill="#ecc278"/><path d="M31 49q-8 9-17 4l-7-12 16-9 12 11z" fill="#e1ae67"/>'},
+ {name:'Photo-booth strip',front:'In all four pictures, Jules is looking away. You used to think they were embarrassed to be there with you.',back:'On the back: “I was checking the curtain. You kept laughing so loud I thought they’d kick us out. I wanted another strip.”',art:'<g transform="rotate(-12 60 43)"><rect x="35" y="5" width="50" height="75" rx="3" fill="#f3ddb5"/><path d="M41 12h38v17H41zm0 22h38v17H41zm0 22h38v17H41z" fill="#3f625f"/><path d="M49 25q8-11 13 0m3 0q5-8 10-1m-21 22q6-10 12 0m-16 20q10-12 20 0" fill="none" stroke="#fbce8e" stroke-width="3"/></g>'},
+ {name:'Blue scarf',front:'You borrowed it one winter and never gave it back. You can still feel the snag where it caught on your coat button.',back:'The loose end has a very crooked repair. Jules must have sewn it up before leaving it on your peg, ready for the next cold morning.',art:'<path d="M43 14q38-15 54 7c19 29-20 23-45 19-17-4-10 22-6 28l-19 8c-13-37-4-58 16-62z" fill="#6ba0ae"/><path d="M35 42q24-18 59-10M25 67l16-7m-13 18 2 7m4-10 4 8m4-12 5 8" stroke="#afd8d4" fill="none" stroke-width="3"/>'}
+];
+let active=0,mode='sort',choices=[],seen=[];
+const rows=[];
+function text(id,line){el(id).textContent=line;}
+function button(label,fn,primary){const b=document.createElement('button');b.type='button';b.textContent=label;if(primary)b.className='primary';b.addEventListener('click',fn);el('actions').append(b);}
+function select(i){active=i;render();el('item-title').focus();}
+function pick(where){if(mode!=='sort')return;choices[active]=where;render();}
+function render(){
+ const o=items[active];text('number','Object '+(active+1)+' of '+items.length);text('item-title',o.name);text('front',o.front);text('back',o.back);
+ el('drawing').innerHTML='<svg viewBox="0 0 120 86">'+o.art+'</svg>';el('drawing').classList.toggle('flipped',seen[active]);el('back').hidden=!seen[active];el('flip').setAttribute('aria-expanded',String(seen[active]));text('flip',seen[active]?'Turn it back':'Turn it over');
+ for(const k of ['box','keep'])el(k).setAttribute('aria-pressed',String(choices[active]===k));
+ text('status',choices[active]==='box'?'In the parcel.':choices[active]==='keep'?'Stays with you for now.':'Not sorted yet.');
+ rows.forEach((b,i)=>{b.setAttribute('aria-current',String(i===active));b.replaceChildren(document.createTextNode(items[i].name),Object.assign(document.createElement('small'),{textContent:choices[i]==='box'?'In parcel':choices[i]==='keep'?'Kept':'Undecided'}));});
+ const pending=choices.some(v=>!v);el('finish').disabled=pending;el('next-item').hidden=!choices[active];text('next-item',pending?'Next undecided item':'Review the parcel');
+}
+function tally(){
+ const gone=choices.flatMap((c,i)=>c==='box'?[items[i].name.toLowerCase()]:[]);
+ return gone.length?'Inside the parcel: '+gone.join(', ')+'.':'No parcel tonight. All three things stay with you.';
+}
+function review(){
+ if(choices.some(v=>!v))return;mode='review';el('board').hidden=true;el('final').hidden=false;el('actions').replaceChildren();text('phase','One last thing');text('heading','What do you leave unsaid?');text('receipt',tally());
+ const any=choices.includes('box');text('epilogue',any?'There’s room for one line. The box is still open.':'There’s nothing to post, but you still have Jules’s number.');
+ button(any?'Add “I’m sorry about how we left it.”':'Text “I’m sorry about how we left it.”',()=>end(true),true);
+ button(any?'Seal it without a note':'Put the phone down',()=>end(false),false);
+ button('Back to the packing list',()=>{mode='sort';el('final').hidden=true;el('board').hidden=false;select(active);},false);
+ el('heading').focus();
+}
+function end(note){
+ mode='ended';el('actions').replaceChildren();text('phase','Monday · The next morning');text('receipt',tally());
+ const any=choices.includes('box');const kept=choices.indexOf('keep');
+ if(note){text('heading','The words are out of your hands');text('epilogue',any?'You pull the tape across the box. You don’t know whether Jules will answer. For the first time since the fight, that isn’t the only thing you’re thinking about.':'You set the phone down before you can stare at the typing dots. Outside, someone is shoveling the front step. You go put the kettle on.');}
+ else {text('heading',any?'The box leaves without a note':'Not today');text('epilogue',any?'At the counter you let the clerk take the box. '+(kept>=0?'Back upstairs, the '+items[kept].name.toLowerCase()+' is still where you put it. You leave it there.':'Back upstairs, you see three small gaps where the things used to be.'):'For a little while you sit beside the unsealed box. Then you put the three things back in the drawer, where you can find them tomorrow.');}
+ button('Pack again',()=>reset(true),false);el('heading').focus();
+}
+function reset(focus){active=0;mode='sort';choices=items.map(()=>null);seen=items.map(()=>false);el('board').hidden=false;el('final').hidden=true;render();if(focus)el('item-title').focus();}
+items.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='row';b.addEventListener('click',()=>select(i));rows.push(b);el('rows').append(b);});
+el('flip').addEventListener('click',()=>{seen[active]=!seen[active];render();});for(const k of ['box','keep'])el(k).addEventListener('click',()=>pick(k));el('finish').addEventListener('click',review);el('next-item').addEventListener('click',()=>{for(let n=1;n<items.length;n++){const i=(active+n)%items.length;if(!choices[i]){select(i);return;}}review();});reset(false);
+</script></body></html>

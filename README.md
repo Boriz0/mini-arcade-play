@@ -30,4 +30,10 @@ Set the table for a family dinner on the first winter without Dad. One plate is 
 
 Guide a neighbor upstairs in a blackout. The emergency circuit can light only one landing at a time.
 
+## Return to Sender
+
+[![PLAY RETURN TO SENDER](play-return-to-sender.svg)](https://boriz0.github.io/mini-arcade-play/return-to-sender.html)
+
+Pack up three things a friend left behind. A note on the back of an object might change what you put in the box.
+
 [Browse the arcade](https://boriz0.github.io/mini-arcade-play/)
