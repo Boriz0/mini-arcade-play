@@ -24,4 +24,10 @@ Photograph a wedding with a ring that makes photobombers disappear. Keep the cou
 
 Set the table for a family dinner on the first winter without Dad. One plate is still in the cupboard.
 
+## Leave the Hall Light On
+
+[![PLAY LEAVE THE HALL LIGHT ON](play-leave-the-hall-light-on.svg)](https://boriz0.github.io/mini-arcade-play/leave-the-hall-light-on.html)
+
+Guide a neighbor upstairs in a blackout. The emergency circuit can light only one landing at a time.
+
 [Browse the arcade](https://boriz0.github.io/mini-arcade-play/)

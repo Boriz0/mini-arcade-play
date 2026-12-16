@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Keep one stairwell lamp lit at a time and guide a neighbor through a blackout."><title>Leave the Hall Light On · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101523;color:#fff4d8;font:1rem/1.48 system-ui,sans-serif}main{width:min(calc(100% - 1.5rem),48rem);margin:1rem auto 3rem}a{color:#f4d493}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04;margin:.13em 0 .25em}h1{font-size:clamp(2rem,7vw,4.2rem)}h2{font-size:clamp(1.6rem,6vw,2.4rem)}p{margin:.4em 0 .8em}.kicker{color:#ffc980;text-transform:uppercase;letter-spacing:.14em;font-size:.74rem;font-weight:750}.intro{color:#e1dbd4}.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:.7rem;align-items:start}.tower,.panel{padding:clamp(.65rem,2.5vw,1.15rem);border:1px solid #67677a;border-radius:1rem;background:#1e273b}.tower{background:linear-gradient(150deg,#26314a,#191e31);display:grid;gap:.35rem}.landing{width:100%;border:1px solid #7e839b;border-radius:.55rem;background:#26334d;color:#eef3ff;display:grid;grid-template-columns:auto 1fr auto;align-items:center;text-align:left;gap:.65rem;min-height:53px;padding:.42rem .65rem;font:inherit;cursor:pointer;touch-action:manipulation}.landing:hover{background:#374968}.floor{font-size:.77rem;min-width:2.4ch;font-variant-numeric:tabular-nums;color:#c1cae0;font-weight:800}.name{font-weight:730}.bulb{width:1rem;height:1rem;background:#141a29;border:1px solid #aeb8d0;border-radius:50%}.landing.lit{background:linear-gradient(100deg,#50423f,#73503b);border-color:#f6cb86;color:#fff3d3}.lit .bulb{background:#ffeeb8;box-shadow:0 0 1rem #ffb242;border-color:#fff1b7}.lit .floor{color:#ffe7bd}.waiting .name::after{content:'';display:inline-block;margin-left:.48rem;width:.45rem;height:.45rem;border:1.5px solid #a8d7f0;border-radius:50%;vertical-align:.1em;background:#435474}.wide .name::after{content:none}.key{margin:0;color:#d9cdbf;font-size:.88rem}.panel{min-height:17rem}.meter{width:100%;height:.65rem;display:block;margin:.65rem 0 .25rem;accent-color:#ffc47d}.caption{font-size:.87rem;color:#f1d2ac}.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}.actions button{min-height:46px;color:#271c17;background:#facc8e;border:1px solid #facc8e;border-radius:.54rem;padding:.45rem .8rem;font:inherit;font-weight:750;cursor:pointer;touch-action:manipulation}.actions button.secondary{background:#354460;color:#fff2df;border-color:#9b9fb0}.landing:disabled{opacity:.68;cursor:default}.landing.lit:disabled{opacity:1}a:focus-visible,button:focus-visible,h2:focus-visible{outline:3px solid #9de1ff;outline-offset:3px}.message{color:#ffe1ad;min-height:1.5em;margin-top:.55rem}.rail{display:flex;justify-content:space-between;align-items:center;gap:.4rem;font-size:.75rem;color:#d8dced}.window{width:100%;height:4px;background:linear-gradient(90deg,transparent 9%,#f7b467 50%,transparent 93%);opacity:.2;transition:opacity .4s}.arrived .window{opacity:1}[hidden]{display:none!important}@media(max-width:620px){.layout{grid-template-columns:1fr}.tower{gap:.28rem}.landing{min-height:47px}.panel{min-height:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main><nav><a href="./">← Mini Arcade</a></nav><header><span class="kicker">Apartment 4B · 11:46 p.m.</span><h1>Leave the Hall Light On</h1><p class="intro">The power is out. Down by the entrance, someone calls up: “Is anybody there?”</p></header>
+<div class="layout"><section class="tower" id="tower" aria-label="Stairwell switchboard"><div class="rail"><span>Emergency circuit</span><span id="supply">One lamp at a time</span></div><div class="window" aria-hidden="true"></div><div id="floors" style="display:grid;gap:.32rem"></div><p class="key">Tap a landing or press 1–5. Keep the next landing lit until your neighbor reaches it.</p></section>
+<section class="panel" aria-labelledby="heading"><span id="chapter" class="kicker">Blackout</span><h2 id="heading" tabindex="-1">A voice downstairs</h2><p id="story">Your building’s emergency circuit can light one landing at a time. Start at the entrance. Leave each light on long enough for the footsteps to reach it.</p>
+<div id="travelling" hidden><label class="caption" id="meter-label" for="walk">Footsteps toward the next light</label><progress class="meter" id="walk" max="100" value="0"></progress></div><p class="message" id="message" role="status" aria-live="polite"></p><div class="actions" id="actions"></div></section></div></main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const names=['Street door','Mailboxes','The bend','Third-floor landing','Outside your door'];
+const takes=[1450,1900,2250,2600,2850];
+const beats=[
+ ['The door opens','A woman steps inside, water dripping off her sleeves. “There you are,” she says, though she can’t see you yet.'],
+ ['At the mailboxes','Her keys jingle against the rail. “Don’t run down for me. Just keep the lights coming.”'],
+ ['The bend in the stairs','Halfway up, she stops to catch her breath. “You’re the one in 4B, aren’t you?”'],
+ ['One flight left','“When you moved in, you left your door open so I could see past all your boxes. I never thanked you.”'],
+ ['At your door','She’s carrying two takeaway cups with the lids tucked under her scarf. “I got an extra before the power went. I was hoping you’d be in.”']
+];
+let reached=-1,lit=-1,previous=null,progress=0,mode='walk',raf=0;const controls=[];
+function set(id,t){el(id).textContent=t;}
+function option(label,fn,secondary=false){let b=document.createElement('button');b.type='button';b.textContent=label;if(secondary)b.className='secondary';b.addEventListener('click',fn);el('actions').append(b);}
+function switchLamp(i){
+ if(mode!=='walk'||lit===i)return;
+ lit=i;previous=null;
+ if(i!==reached+1)set('message',reached<0?'She’s by the street door. Try switch 1.':'The footsteps stop. Light '+names[reached+1].toLowerCase()+' next.');
+ else set('message','Footsteps on the stairs.');
+ draw();
+}
+function draw(){
+ controls.forEach((b,i)=>{b.classList.toggle('lit',i===lit);b.classList.toggle('waiting',mode==='walk'&&i===Math.max(0,reached));b.setAttribute('aria-pressed',String(i===lit));b.disabled=mode!=='walk';});
+ el('tower').classList.toggle('arrived',mode!=='walk');set('supply',lit<0?'One lamp at a time':'Lit: '+names[lit]);el('walk').value=mode==='walk'?Math.round(100*progress/(takes[reached+1]||1)):100;
+}
+function next(){
+ reached++;progress=0;previous=null;
+ set('chapter',reached===4?'Safe upstairs':'Landing '+(reached+1)+' of 5');
+ set('heading',beats[reached][0]);set('story',beats[reached][1]);set('message',reached===4?'':'Next: '+names[reached+1]+'.');
+ if(reached===4){
+  mode='visit';el('travelling').hidden=true;
+  option('Invite her to sit awhile',()=>end(true));
+  option('Take the tea and say goodnight',()=>end(false),true);
+  el('heading').focus({preventScroll:true});
+ }
+ draw();
+}
+function frame(t){
+ if(mode!=='walk')return;
+ if(previous!==null&&lit===reached+1){progress+=Math.min(70,Math.max(0,t-previous));if(progress>=takes[reached+1])next();}
+ previous=t;
+ if(mode==='walk'){el('walk').value=Math.round(100*progress/takes[reached+1]);raf=requestAnimationFrame(frame);}
+}
+function end(stay){
+ mode='ended';el('actions').replaceChildren();set('chapter','Later that night');
+ if(stay){set('heading','Two cups on the windowsill');set('story','She tells you which floor always smells of toast and who keeps leaving seed for the pigeons. By the time the lights come back, the building sounds different.');set('message','You leave the hall light on anyway.');}
+ else {lit=-1;set('heading','A knock from across the hall');set('story','A few minutes after you close your door, there’s a note on the mat: “4A. Knock twice. Any time.” You put it beside your keys.');set('message','The tea is still warm.');}
+ draw();option('Start again',()=>reset(true));el('heading').focus({preventScroll:true});
+}
+function reset(focus){
+ cancelAnimationFrame(raf);reached=-1;lit=-1;progress=0;previous=null;mode='walk';
+ set('chapter','Blackout');set('heading','A voice downstairs');set('story','Your building’s emergency circuit can light one landing at a time. Start at the entrance. Leave each light on long enough for the footsteps to reach it.');set('message','');
+ el('travelling').hidden=false;el('actions').replaceChildren();draw();raf=requestAnimationFrame(frame);
+ if(focus)controls[0].focus();
+}
+names.forEach((name,i)=>{
+ const b=document.createElement('button');b.type='button';b.className='landing';b.innerHTML='<span class="floor" aria-hidden="true">'+(i+1)+'</span><span class="name">'+name+'</span><span class="bulb" aria-hidden="true"></span>';
+ b.setAttribute('aria-keyshortcuts',String(i+1));b.addEventListener('click',()=>switchLamp(i));controls.push(b);el('floors').append(b);
+});
+document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||!/^[1-5]$/.test(e.key)||mode!=='walk')return;e.preventDefault();switchLamp(Number(e.key)-1);});
+document.addEventListener('visibilitychange',()=>{previous=null;});
+reset(false);
+</script></body></html>
