@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#2b222e"><title>The Last Cookie · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#2b222e;color:#fff4db;font:1rem/1.53 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:16px clamp(12px,4vw,25px) 36px}a{color:#ffd590}h1{font:800 clamp(2.6rem,10vw,4.7rem)/.98 Georgia,serif;margin:8px 0 7px;letter-spacing:-.05em}.eyebrow{margin:22px 0 0;color:#ffdc95;font-weight:800;font-size:.73rem;letter-spacing:.13em;text-transform:uppercase}.sub{color:#eddfd7;margin:10px 0 14px}.scene{width:100%;height:auto;display:block;border-radius:20px;background:#a25956}.card{padding:clamp(12px,3vw,19px);background:#403043;border:1px solid #816681;border-radius:16px;margin-top:12px}.card h2{margin:2px 0;font:700 clamp(1.37rem,5vw,1.9rem)/1.22 Georgia,serif}.card p{margin:8px 0 12px;max-width:55ch}.seams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}button{background:#5b425d;color:#fff4db;border:1px solid #ac8baa;border-radius:9px;min-height:44px;font:750 .94rem/1.25 system-ui,sans-serif;padding:9px clamp(7px,2.4vw,13px);cursor:pointer}button[aria-pressed=true],button.primary{background:#ffdb97;color:#382532;border-color:#ffdb97}button:focus-visible,a:focus-visible{outline:3px solid #fff4db;outline-offset:3px}.aside,#preview{color:#f1ddcf;font-size:.88rem}.choices{display:grid;grid-template-columns:1fr 1fr}.choices button{min-height:62px}.pieces{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pieces p{padding:7px;background:#503a52;border-radius:8px;margin:2px 0;overflow-wrap:anywhere}.piece,.onPlate,.exchange{transition:transform .45s cubic-bezier(.2,.8,.2,1)}.exchange{opacity:0}.exchange.visible{opacity:1}.crumb{fill:#764055}.crack{stroke-dasharray:6 5}.bite{fill:#532832}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.piece,.onPlate,.exchange{transition:none}}
+</style></head>
+<body><main><a href="./">‹ Mini Arcade</a><p class="eyebrow">The last night in the old flat</p><h1>The Last Cookie</h1><p class="sub">Nina moves out tomorrow. You’re sitting on a moving box, sharing tea from the mugs you forgot to pack.</p>
+<svg class="scene" viewBox="0 0 600 295" role="img" aria-label="Two plates on a table, with a large cookie between them">
+<defs>
+<linearGradient id="warm" x2="0%" y2="100%"><stop stop-color="#f8cb90"/><stop offset="1" stop-color="#c78079"/></linearGradient>
+<linearGradient id="biscuit" x2="0%" y2="100%"><stop stop-color="#ffe2a0"/><stop offset="1" stop-color="#d79256"/></linearGradient>
+<g id="baked"><path d="M197 138c-1-25 24-53 53-62 28-8 66-6 88 8 19 13 25 36 42 39 15 3 25-7 32-2 9 10 2 22-12 30-10 6-24 6-31 16-15 24-45 33-80 32-39 0-68-8-83-24-9-10-10-24-9-37Z" stroke="#925b4c" stroke-width="4" fill="url(#biscuit)"/>
+<path id="choc" d="M300 102l19-5 15 10-4 18-21 7-14-12Z" class="bite"/>
+<g fill="#b87551" opacity=".8"><circle cx="221" cy="147" r="3"/><circle cx="244" cy="108" r="4"/><circle cx="259" cy="154" r="4"/><circle cx="275" cy="92" r="2"/><circle cx="288" cy="177" r="3"/><circle cx="323" cy="157" r="4"/><circle cx="346" cy="134" r="3"/><circle cx="340" cy="173" r="2"/><circle cx="384" cy="140" r="3"/></g></g>
+<clipPath id="clip-left"><path id="path-left"/></clipPath><clipPath id="clip-right"><path id="path-right"/></clipPath>
+</defs>
+<path fill="url(#warm)" d="M0 0h600v295H0z"/><path fill="#925e6c" d="M0 105h600v190H0z"/><path fill="#ae7478" d="M0 112h600v15H0z"/><path stroke="#b37c80" opacity=".75" stroke-width="3" d="M3 170h140m-118 25h193m188-30h177M4 250h179m234 8h170M253 278h150"/>
+<path fill="#81616d" d="M0 42h90v64H0zm503 11h97v57h-97z"/><path fill="#ae826e" d="M6 48h78v57H6zm505 13h89v47h-89z"/><path stroke="#e1ae88" stroke-width="5" d="M15 49v56m513-43v45"/>
+<g><ellipse cx="145" cy="198" rx="120" ry="61" fill="#6b4c64"/><ellipse cx="145" cy="192" rx="116" ry="59" fill="#b5c3bb"/><ellipse cx="145" cy="192" rx="91" ry="41" fill="#e1e6ce" stroke="#899d93" stroke-width="2"/></g>
+<g><ellipse cx="456" cy="198" rx="120" ry="61" fill="#6b4c64"/><ellipse cx="456" cy="192" rx="116" ry="59" fill="#b4a1bf"/><ellipse cx="456" cy="192" rx="91" ry="41" fill="#e9d8e6" stroke="#9e829e" stroke-width="2"/></g>
+<g id="whole"><use href="#baked"/><path id="guide" class="crack" fill="none" stroke="#623c4d" stroke-width="3"/></g>
+<g id="halves" hidden><g class="piece" id="leftPiece"><g clip-path="url(#clip-left)"><use href="#baked"/></g></g><g class="piece" id="rightPiece"><g clip-path="url(#clip-right)"><use href="#baked"/></g></g></g>
+<g class="exchange" id="returned" aria-hidden="true"><path d="M162 203l11-5 8 5-2 8-12 3-6-4Z" class="bite"/></g>
+</svg>
+<section class="card" id="panel" aria-labelledby="heading">
+<p class="eyebrow" style="margin-top:0" id="chapter">One cookie left</p><h2 id="heading" tabindex="-1">Where do you break it?</h2>
+<p id="story">For two years, you’ve kept leaving the last one for each other. Tonight Nina pushes the plate toward you. “We can’t leave it for the next tenants.”</p>
+<div id="cut-panel"><div class="seams" role="group" aria-label="Where to snap the cookie"><button id="cut-left" type="button" aria-pressed="false">Left seam</button><button id="cut-middle" type="button" aria-pressed="true">Middle seam</button><button id="cut-right" type="button" aria-pressed="false">Right seam</button></div><p id="preview" aria-live="polite"></p><div class="actions"><button type="button" class="primary" id="break">Snap here</button></div></div>
+<div id="offer-panel" hidden><div class="pieces"><p id="piece-l"></p><p id="piece-r"></p></div><div class="seams choices" role="group" aria-label="Which piece to give Nina"><button type="button" id="give-left">Give Nina the left piece</button><button type="button" id="give-right">Give Nina the right piece</button></div><div class="actions"><button type="button" id="change">Change the break</button></div></div>
+<div id="result-panel" hidden><p id="echo"></p><button class="primary" type="button" id="again">Share it again</button></div>
+</section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const cuts=[
+ {x:244, left:"Small plain piece", right:"Big piece with chocolate", preview:"A small plain piece on the left. A big piece with chocolate on the right."},
+ {x:280, left:"Half without chocolate", right:"Half with chocolate", preview:"About the same size, but only the right half gets the chocolate."},
+ {x:350, left:"Big piece with chocolate", right:"Little curled tail", preview:"Almost all the cookie and the chocolate go left. The curled tail goes right."}
+];
+const ends=[
+ [
+ ["“The little one? That’s the crunchy bit.”","Nina dips her piece in the tea, the way she always tells you not to. It breaks off. You both fish for it with spoons.","In the morning, there are two spoons on your windowsill. Nina left hers there on purpose.",false],
+ ["“Hey. That’s nearly the whole thing.”","Nina pinches off a corner of the chocolate and nudges it across the table to your plate. You can actually hear it land.","She takes her mug tomorrow. You both leave one crumb on the windowsill, just for tonight.",true]
+ ],
+ [
+ ["“Even halves. Extremely professional.”","Nina lines the two broken edges up on the table. They fit exactly, even with the chocolate on your side. You get a photo before either of you takes a bite.","In the morning, she texts you the photo from the train. “If anyone asks, we measured.”",false],
+ ["“You left me the good bit.”","Nina splits the chocolate with the back of a spoon and slides half to you. Now the two halves really are even.","In the morning, she texts from the train: “Next time there’s a last one, I’m not waiting two years.”",true]
+ ],
+ [
+ ["“Well, that’s a terrible split.”","Nina gives you a corner of the chocolate anyway. She leans in to see the tiny tail on your plate. “Still. I think you got the better shape.”","Right before she leaves, she sticks a note on the empty tin: “Next batch at yours?”",true],
+ ["“Wait. It looks like a tiny dinosaur.”","Nina stands the curled tail upright against her mug and makes it take a bow. You laugh hard enough to spill your tea.","The next morning she sends a photo from the train. The little dinosaur is on her tray. She packed it for the trip.",false]
+ ]
+];
+let cut=1, mode="cut";
+const set=(id,txt)=>{$(id).textContent=txt};
+function shape(){
+ const x=cuts[cut].x;
+ const zig=[[x,55],[x-8,96],[x+5,126],[x-6,151],[x+4,176],[x,225]];
+ const points=zig.map(p=>p.join(" "));
+ $("path-left").setAttribute("d","M0 55L"+points.join("L")+"L0 225Z");
+ $("path-right").setAttribute("d","M600 55L"+points.join("L")+"L600 225Z");
+ $("guide").setAttribute("d","M"+points.join("L"));
+}
+function choose(i){cut=i;shape();set("preview",cuts[cut].preview);["left","middle","right"].forEach((side,n)=>$("cut-"+side).setAttribute("aria-pressed",n===cut));}
+function focusHeading(){$("heading").focus({preventScroll:true});}
+function split(){
+ if(mode!=="cut")return;
+ mode="offer";$("cut-panel").hidden=true;$("offer-panel").hidden=false;
+ $("whole").setAttribute("hidden","");$("halves").removeAttribute("hidden");
+ $("leftPiece").style.transform="translate(-18px,0)";$("rightPiece").style.transform="translate(18px,0)";
+ set("chapter","Two pieces");set("heading","Which piece does Nina get?");set("story","The other piece stays with you. Look before you choose.");
+ set("piece-l",cuts[cut].left);set("piece-r",cuts[cut].right);
+ focusHeading();
+}
+function give(side){
+ if(mode!=="offer")return;
+ mode="end";const [line,action,last,returned]=ends[cut][side];
+ $("offer-panel").hidden=true;$("result-panel").hidden=false;
+ const x=cuts[cut].x;
+ const lCenter=(197+x)/2, rCenter=(x+413)/2;
+ $("leftPiece").style.transform="translate("+((side===0?456:145)-lCenter)+"px,48px) scale(.93)";
+ $("rightPiece").style.transform="translate("+((side===1?456:145)-rCenter)+"px,48px) scale(.93)";
+ $("returned").classList.toggle("visible",returned);
+ if(returned)$("choc").setAttribute("d","M300 102l19-5 15 10-4 18-9 3-10-10-8 9-8-7Z");
+ set("chapter","Your plate is on the left · Nina’s is on the right");
+ set("heading",line);set("story",action);set("echo",last);focusHeading();
+}
+function back(reset=false){
+ mode="cut";$("cut-panel").hidden=false;$("offer-panel").hidden=true;$("result-panel").hidden=true;
+ $("whole").removeAttribute("hidden");$("halves").setAttribute("hidden","");$("returned").classList.remove("visible");$("choc").setAttribute("d","M300 102l19-5 15 10-4 18-21 7-14-12Z");
+ set("chapter","One cookie left");set("heading","Where do you break it?");
+ set("story","For two years, you’ve kept leaving the last one for each other. Tonight Nina pushes the plate toward you. “We can’t leave it for the next tenants.”");
+ choose(reset?1:cut);focusHeading();
+}
+["left","middle","right"].forEach((side,i)=>$("cut-"+side).addEventListener("click",()=>choose(i)));
+$("break").addEventListener("click",split);$("change").addEventListener("click",()=>back());
+$("give-left").addEventListener("click",()=>give(0));$("give-right").addEventListener("click",()=>give(1));
+$("again").addEventListener("click",()=>back(true));
+choose(1);
+</script>
+<script>window.arcadeSlovak={
+  "exact": {
+    "The Last Cookie · Mini Arcade": "Posledná sušienka · Mini Arcade",
+    "The last night in the old flat": "Posledný večer v starom byte",
+    "The Last Cookie": "Posledná sušienka",
+    "Nina moves out tomorrow. You’re sitting on a moving box, sharing tea from the mugs you forgot to pack.": "Nina sa zajtra sťahuje. Sedíš na sťahovacej škatuli a spolu pijete čaj z hrnčekov, ktoré ste zabudli zabaliť.",
+    "Two plates on a table, with a large cookie between them": "Dva taniere na stole a medzi nimi veľká sušienka",
+    "One cookie left": "Zostala jedna sušienka",
+    "Where do you break it?": "Kde ju zlomíš?",
+    "For two years, you’ve kept leaving the last one for each other. Tonight Nina pushes the plate toward you. “We can’t leave it for the next tenants.”": "Dva roky ste si tú poslednú vždy nechávali navzájom. Dnes Nina prisunie tanier k tebe. „Nenecháme ju predsa ďalším nájomníkom.“",
+    "Where to snap the cookie": "Miesto zlomu sušienky",
+    "Left seam": "Vľavo",
+    "Middle seam": "V strede",
+    "Right seam": "Vpravo",
+    "Snap here": "Zlomiť tu",
+    "Which piece to give Nina": "Ktorý kúsok dať Nine",
+    "Give Nina the left piece": "Dať Nine ľavý kúsok",
+    "Give Nina the right piece": "Dať Nine pravý kúsok",
+    "Change the break": "Zmeniť miesto zlomu",
+    "Share it again": "Rozdeliť ju znova",
+    "Small plain piece": "Malý kúsok bez čokolády",
+    "Big piece with chocolate": "Veľký kúsok s čokoládou",
+    "A small plain piece on the left. A big piece with chocolate on the right.": "Vľavo malý kúsok bez čokolády. Vpravo veľký s čokoládou.",
+    "Half without chocolate": "Polovica bez čokolády",
+    "Half with chocolate": "Polovica s čokoládou",
+    "About the same size, but only the right half gets the chocolate.": "Kúsky sú približne rovnaké, no čokoláda je len v pravom.",
+    "Little curled tail": "Malý zahnutý chvostík",
+    "Almost all the cookie and the chocolate go left. The curled tail goes right.": "Takmer celá sušienka aj s čokoládou zostane vľavo. Vpravo bude len zahnutý chvostík.",
+    "“The little one? That’s the crunchy bit.”": "„Ten malý? Veď ten chrumká najviac.“",
+    "Nina dips her piece in the tea, the way she always tells you not to. It breaks off. You both fish for it with spoons.": "Nina si namočí kúsok do čaju, hoci ti vždy hovorí, aby si to nerobil. Kúsok sa odlomí a obaja ho lovíte lyžičkami.",
+    "In the morning, there are two spoons on your windowsill. Nina left hers there on purpose.": "Ráno sú na parapete dve lyžičky. Nina tam tú svoju nechala naschvál.",
+    "“Hey. That’s nearly the whole thing.”": "„Hej, veď to je skoro celá.“",
+    "Nina pinches off a corner of the chocolate and nudges it across the table to your plate. You can actually hear it land.": "Nina odlomí kúsok čokolády a pošle ti ho cez stôl na tanier. Keď dopadne, počuješ tiché ťuknutie.",
+    "She takes her mug tomorrow. You both leave one crumb on the windowsill, just for tonight.": "Zajtra si vezme svoj hrnček. Dnes obaja necháte na parapete po jednej omrvinke. Len na túto noc.",
+    "“Even halves. Extremely professional.”": "„Rovnaké polovice. Veľmi profesionálne.“",
+    "Nina lines the two broken edges up on the table. They fit exactly, even with the chocolate on your side. You get a photo before either of you takes a bite.": "Nina priloží odlomené okraje k sebe. Zapadnú presne, aj keď čokoláda je na tvojej strane. Spravíš fotku, kým sa niekto zahryzne.",
+    "In the morning, she texts you the photo from the train. “If anyone asks, we measured.”": "Ráno ti z vlaku pošle fotku. „Keby sa niekto pýtal, merali sme to.“",
+    "“You left me the good bit.”": "„Mne ostalo to najlepšie.“",
+    "Nina splits the chocolate with the back of a spoon and slides half to you. Now the two halves really are even.": "Nina rozlomí čokoládu obrátenou lyžičkou a polovicu ti prisunie. Teraz sú si tie kúsky naozaj rovné.",
+    "In the morning, she texts from the train: “Next time there’s a last one, I’m not waiting two years.”": "Ráno ti napíše z vlaku: „Keď nabudúce ostane posledná, nebudem čakať dva roky.“",
+    "“Well, that’s a terrible split.”": "„Tak toto je hrozné delenie.“",
+    "Nina gives you a corner of the chocolate anyway. She leans in to see the tiny tail on your plate. “Still. I think you got the better shape.”": "Nina ti aj tak dá kúsok čokolády. Nakloní sa nad chvostík na tvojom tanieri. „Ale podľa mňa máš krajší tvar.“",
+    "Right before she leaves, she sticks a note on the empty tin: “Next batch at yours?”": "Tesne pred odchodom nalepí na prázdnu dózu odkaz: „Nabudúce pečieme u teba?“",
+    "“Wait. It looks like a tiny dinosaur.”": "„Počkaj. Veď to je malý dinosaurus.“",
+    "Nina stands the curled tail upright against her mug and makes it take a bow. You laugh hard enough to spill your tea.": "Nina oprie chvostík o hrnček, postaví ho a nechá ho ukloniť sa. Rozosmeje ťa to tak, že rozleješ čaj.",
+    "The next morning she sends a photo from the train. The little dinosaur is on her tray. She packed it for the trip.": "Ráno pošle fotku z vlaku. Na stolíku má malého dinosaura. Zabalila si ho na cestu.",
+    "Two pieces": "Dva kúsky",
+    "Which piece does Nina get?": "Ktorý kúsok dostane Nina?",
+    "The other piece stays with you. Look before you choose.": "Druhý kúsok zostane tebe. Najprv si oba prezri.",
+    "Your plate is on the left · Nina’s is on the right": "Tvoj tanier je vľavo · Ninin vpravo"
+  }
+};</script>
+<script src="./arcade-language.js"></script>
+</body></html>

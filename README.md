@@ -49,3 +49,9 @@ Tap out a rhythm at a rainy crossing, then make room for the strangers who join 
 [![PLAY THE STEP BACK](play-the-step-back.svg)](https://boriz0.github.io/mini-arcade-play/the-step-back.html)
 
 Help Lea learn to ride her bicycle. Click, tap, or press Space to start and to let go. Three endings, all playable without sound.
+
+## The Last Cookie
+
+[![PLAY THE LAST COOKIE](play-the-last-cookie.svg)](https://boriz0.github.io/mini-arcade-play/the-last-cookie.html)
+
+Split one cookie two ways: where you break it and which half you give Nina. Six endings, in English and Slovak.
