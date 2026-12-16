@@ -346,7 +346,8 @@ function whistle(pan,scale){
  osc.connect(breath);breath.connect(chan);osc.start(t);osc.stop(t+.5);
 }
 function elapsed(){return (pausedAt??performance.now())-timeZero;}
-function setText(id,text){const node=el(id);if(node.textContent!==text)node.textContent=text;}
+const renderedCopy=new Map();
+function setText(id,text){if(renderedCopy.get(id)===text)return;renderedCopy.set(id,text);el(id).textContent=text;}
 function setPhase(value){if(el('stage').dataset.phase!==value)el('stage').dataset.phase=value;}
 function setPause(){
  const shouldPause=manualPaused||hiddenPaused;
@@ -536,4 +537,99 @@ document.addEventListener('keydown',e=>{
   e.preventDefault();if(!e.repeat)inputClap();
  }
 });
-</script></body></html>
+</script><script>window.arcadeSlovak={
+  "exact": {
+    "The First Clap · Mini Arcade": "Prvé zatlieskanie · Mini Arcade",
+    "← Mini Arcade": "← Mini Arcade",
+    "The First Clap": "Prvé zatlieskanie",
+    "A school recital · Row two": "Školský koncert · Druhý rad",
+    "A small school stage, seen from the second row, with a child at an upright piano.": "Pohľad z druhého radu na malé školské javisko, kde pri pianíne sedí dievča.",
+    "Tonight’s program · No. 7": "Dnešný program · Č. 7",
+    "Small Weather": "Malé počasie",
+    "Your friend Mina wrote this piece. You promised to sit in the second row, where she could find you if she looked up.": "Túto skladbu napísala tvoja kamarátka Mina. Máš jej sedieť v druhom rade. Keď zdvihne zrak, nájde ťa tam.",
+    "Take your seat": "Sadni si",
+    "About a minute and a half. Sound is on by default.": "Približne minúta a pol. Zvuk je predvolene zapnutý.",
+    "The recital": "Koncert",
+    "About to begin": "O chvíľu začína",
+    "Paused. Resume when you’re ready.": "Pozastavené. Pokračuj, keď budeš chcieť.",
+    "Clap": "Zatlieskať",
+    "Tap or press Space to clap. One clap, many, or none.": "Ťukni alebo stlač medzerník. Môžeš zatlieskať raz, viackrát alebo vôbec.",
+    "Pause": "Pozastaviť",
+    "Resume": "Pokračovať",
+    "After the recital": "Po koncerte",
+    "By the stage door": "Pri dverách do zákulisia",
+    "Mina": "Mina",
+    "In the margin of her program, Mina writes:": "Na okraj programu si Mina zapíše:",
+    "The First Clap · End": "Prvé zatlieskanie · Koniec",
+    "Back to the recital": "Späť na koncert",
+    "Sound unavailable": "Zvuk nie je dostupný",
+    "Sound on": "Zvuk zapnutý",
+    "Sound off": "Zvuk vypnutý",
+    "Ended early": "Skončila predčasne",
+    "Piece finished": "Skladba dohraná",
+    "She straightens the program on the piano.": "Na pianíne si urovná program.",
+    "Her shoes don’t quite reach the pedals.": "Topánkami ledva dočiahne na pedále.",
+    "The room settles.": "Sála stíchne.",
+    "A note lands wrong. She stops.": "Zaznie nesprávny tón. Mina prestane hrať.",
+    "She goes back two notes.": "Vráti sa o dva tóny späť.",
+    "This time, she keeps going.": "Tentoraz hrá ďalej.",
+    "Her hands leave the keys.": "Zdvihne ruky z klávesov.",
+    "The woman beside you folds her program.": "Žena vedľa teba preloží program napoly.",
+    "“When everyone stood up, I thought I was supposed to stop.”": "„Keď všetci vstali, myslela som si, že mám prestať hrať.“",
+    "“I looked for you in the second row. I bowed, but there was still a little more I wanted you to hear.”": "„Hľadala som ťa v druhom rade. Uklonila som sa, ale ešte som ti chcela niečo zahrať.“",
+    "When you got everyone on their feet, I felt brave enough to bow. I wish I’d felt brave enough to keep playing.": "Keď sa po tvojom potlesku všetci postavili, nabrala som odvahu ukloniť sa. Škoda, že som ju nenašla aj na to, aby som hrala ďalej.",
+    "“When everyone stood up, I thought I was supposed to leave.”": "„Keď sa všetci postavili, myslela som si, že mám odísť.“",
+    "“Then I saw you still clapping. So I bowed again.”": "„Potom som ťa zbadala. Ešte stále som od teba počula potlesk. Tak som sa uklonila znova.“",
+    "It was easier to believe the room was cheering for me once I’d played the last note.": "Keď som dohrala posledný tón, ľahšie sa mi verilo, že tlieskajú mne.",
+    "I thought one wrong note had spoiled the whole thing. You were still clapping when I looked up.": "Myslela som si, že som jedným zlým tónom pokazila celú skladbu. Keď som zdvihla zrak, od teba ešte stále znel potlesk.",
+    "“I could hear you first. Then somebody on the other side.”": "„Najprv som počula teba. Potom niekoho na druhej strane sály.“",
+    "“I hadn’t realized the whole room was listening.”": "„Netušila som, že ma počúva celá sála.“",
+    "I knew you’d come for me. I didn’t expect anyone else to clap, too.": "Vedela som, že tam budeš kvôli mne. Nečakala som, že zatlieska aj niekto iný.",
+    "“I thought the silence meant I’d got everything wrong.”": "„Myslela som si, že to ticho znamená, že som všetko pokazila.“",
+    "“Then I heard your clap. I don’t think I’ll be quite so sure what everyone’s thinking next time.”": "„Potom som začula tvoj potlesk. Nabudúce si asi už nebudem taká istá, že viem, čo si všetci myslia.“",
+    "For a second I thought even you wished I hadn’t played. I’m glad I heard you before I left.": "Na chvíľu som si myslela, že aj tebe by bolo milšie, keby som nehrala. Som rada, že som ťa ešte pred odchodom počula.",
+    "“I thought I’d have to get up in all that silence.”": "„Myslela som si, že budem musieť vstať v tom hroznom tichu.“",
+    "“Then I heard you. I stayed at the piano a second longer.”": "„Potom som ťa začula. Ešte chvíľku som zostala sedieť pri pianíne.“",
+    "The longer it stayed quiet, the worse I remembered playing. Your clap made me stop counting the mistakes.": "Čím dlhšie bolo ticho, tým horšie sa mi zdalo, že som hrala. Keď som začula tvoj potlesk, prestala som rátať chyby.",
+    "“When you clapped in the middle, I lost my place.”": "„Potlesk uprostred skladby ma zmiatol. Stratila som miesto v notách.“",
+    "“After the last note, I looked up. That time I could smile.”": "„Po poslednom tóne som zdvihla zrak. Tentoraz som sa dokázala usmiať.“",
+    "The first clap made me lose my place. The one after the last note made me glad you came.": "Pri prvom zatlieskaní som stratila miesto v notách. Keď som ťa začula po poslednom tóne, tešilo ma, že si tam.",
+    "“I saw you in the second row.”": "„Videla som ťa v druhom rade.“",
+    "“I’d been looking at the keys so long, I forgot I could look up.”": "„Tak dlho som hľadela na klávesy, až som zabudla, že môžem zdvihnúť zrak.“",
+    "I only heard one person clap. I was really glad it was you.": "Počula som len jeden potlesk. Som veľmi rada, že bol od teba.",
+    "“For a minute I thought they liked it.”": "„Chvíľu som si myslela, že sa im to páči.“",
+    "“After the last note, nobody clapped. I couldn’t tell what had changed.”": "„Po poslednom tóne nikto netlieskal. Nevedela som, čo sa zmenilo.“",
+    "They clapped before the end. I wish I knew what they thought of the part I was proudest of.": "Tlieskali pred koncom. Rada by som vedela, čo si mysleli o tej časti, na ktorú som bola najviac hrdá.",
+    "“I heard a clap when I was still trying to find my place.”": "„Začula som potlesk, keď som ešte len hľadala, kde v notách som.“",
+    "“After the last note I waited for another one. I wish I hadn’t looked at the floor.”": "„Po poslednom tóne som čakala, či príde ešte jedno zatlieskanie. Škoda, že som hľadela do zeme.“",
+    "I kept waiting for you to clap again. I started to think I’d let you down.": "Čakala som na ďalší potlesk od teba. Začínala som si myslieť, že som ťa sklamala.",
+    "“I kept looking at the floor so no one would see me cry.”": "„Dívala som sa do zeme, aby ma nik nevidel plakať.“",
+    "“I liked the ending when I played it at home. I think I’ll play it there again tonight.”": "„Keď som to hrala doma, koniec sa mi páčil. Asi si ho tam dnes večer zahrám znova.“",
+    "When even the second row stayed quiet, I thought I’d let everyone down.": "Keď aj druhý rad ostal ticho, myslela som si, že som všetkých sklamala.",
+    "No. 7 · An early bow": "Č. 7 · Predčasná poklona",
+    "Mina takes her hands off the keys.": "Mina zdvihne ruky z klávesov.",
+    "She stands and bows, with the last lines still on the music stand.": "Vstane a ukloní sa. Na stojane pred ňou ešte čakajú posledné riadky nôt.",
+    "The applause rolls into the space where the ending should have been.": "Sálou sa valí potlesk. Tam, kde malo zaznieť finále.",
+    "No. 7 · Mina": "Č. 7 · Mina",
+    "A whistle, then people on their feet. Mina tries to keep playing.": "Niekto zapíska a ľudia vstanú. Mina sa snaží hrať ďalej.",
+    "A few people mistake the clapping for the end of the piece.": "Pár ľudí si po zatlieskaní myslí, že skladba už skončila.",
+    "Mina flinches. Her hand hesitates over the keys.": "Mina sa strhne. Ruka jej zaváha nad klávesmi.",
+    "No. 7 · The last note": "Č. 7 · Posledný tón",
+    "Mina wipes her cheek with her sleeve.": "Mina si rukávom utrie líce.",
+    "Mina looks out at the rows of quiet faces, then down at her shoes.": "Mina sa pozrie na rady mlčiacich tvárí a potom sklopí zrak k topánkam.",
+    "No. 7 · Small Weather": "Č. 7 · Malé počasie",
+    "A whistle cuts through the clapping. People stand.": "Potleskom prenikne písknutie. Ľudia sa postavia.",
+    "Mina is smiling so hard she almost forgets to bow.": "Mina sa tak usmieva, až sa takmer zabudne ukloniť.",
+    "Two people across the aisle take up your rhythm.": "Dvaja ľudia na druhej strane uličky sa pridajú do tvojho rytmu.",
+    "More hands join in.": "Pridávajú sa ďalší.",
+    "The last few claps fade. Mina takes a breath.": "Doznieva posledný potlesk. Mina sa nadýchne.",
+    "Mina looks straight at you. A small smile.": "Mina sa pozrie priamo na teba. Trochu sa usmeje.",
+    "A few people are watching you now.": "Niektorí ľudia sa teraz pozerajú na teba.",
+    "A quiet interactive story about a school recital and one clap that changes the room.": "Tichý interaktívny príbeh o školskom koncerte a jednom zatlieskaní, ktoré zmení atmosféru v sále."
+  },
+  "templates": {
+    "{n}s left": "Zostáva {n} s"
+  }
+};</script>
+<script src="./arcade-language.js"></script>
+</body></html>

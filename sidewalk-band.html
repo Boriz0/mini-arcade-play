@@ -130,4 +130,45 @@ $("again").addEventListener("click",()=>running?stop():play("replay",3));
 $("reset").addEventListener("click",()=>reset(true));
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&listeningMode!=="final")stop();if(document.hidden)cancelVoices()});
 reset(false);
-</script></body></html>
+</script><script>window.arcadeSlovak={
+  "exact": {
+    "Sidewalk Band · Mini Arcade": "Kapela na chodníku · Mini Arcade",
+    "‹ Mini Arcade": "‹ Mini Arcade",
+    "Sound off": "Zvuk vypnutý",
+    "Sound on": "Zvuk zapnutý",
+    "A small game about starting something": "Malá hra o tom, ako niečo vznikne",
+    "Sidewalk Band": "Kapela na chodníku",
+    "A long red light. Nobody has looked up from their shoes.": "Červená svieti už dlho. Všetci ešte stále hľadia na svoje topánky.",
+    "Three strangers at a crossing on a rainy evening": "Traja neznámi ľudia pri priechode v daždivý večer",
+    "Tap or click a beat to add or remove a note. With a keyboard, use Tab or the arrow keys to reach beats, then Space to toggle.": "Ťuknutím alebo kliknutím pridáš či odoberieš tón. Na klávesnici vyber dobu tabulátorom alebo šípkami a tón prepni medzerníkom.",
+    "Preview loop": "Prehrať ukážku",
+    "Stop preview": "Zastaviť ukážku",
+    "The light changes.": "Naskočí zelená.",
+    "Across the road, the three of you go in different directions.": "Na druhej strane cesty sa každý vydá iným smerom.",
+    "From half a block away, you hear the person with the keys give your rhythm one last shake.": "O kus ďalej ešte začuješ, ako niekto posledný raz zacinká kľúčmi v tvojom rytme.",
+    "Nobody learned anybody’s name. You’ll know that sound tomorrow.": "Ani si si s nikým nevymenil meno. No ten zvuk spoznáš aj zajtra.",
+    "Play the song again": "Prehrať skladbu znova",
+    "Stop song": "Zastaviť skladbu",
+    "Start over": "Začať odznova",
+    "Shoe tap": "Klopkanie topánky",
+    "Keys": "Kľúče",
+    "Hum": "Pospevovanie",
+    "You tap your shoe.": "Ťukneš topánkou o chodník.",
+    "Start with any beat. A little rhythm is enough.": "Začni na ktorejkoľvek dobe. Stačí malý rytmus.",
+    "Let them hear it": "Nech to počujú",
+    "The person beside you shakes their keys.": "Vedľa teba zacinkajú kľúče.",
+    "“Wait. What if this goes here?” They answer your rhythm. Keep their jingle or move it around.": "„Počkaj. A čo takto?“ Cinkanie odpovedá na tvoj rytmus. Nechaj ho tak alebo ho presuň.",
+    "Make room for one more": "Prizvať ešte niekoho",
+    "Someone under the purple coat starts to hum.": "Niekto vo fialovom kabáte si začne pospevovať.",
+    "They fill a gap the two of you left. Change it if you like, then hear what the three of you made.": "Pospevovanie sa vmestí do medzery vo vašom rytme. Môžeš ho zmeniť a potom si vypočuť, čo ste spolu vymysleli.",
+    "Play our song": "Zahrať našu skladbu",
+    "The three of you play while the light is still red.": "Hráte spolu, kým na semafore ešte svieti červená."
+  },
+  "templates": {
+    "Part {number} of 3": "Časť {number} z 3",
+    "{instrument}, beat {number}": "{instrument:p}, doba {number}",
+    "Add at least one note to {part} first.": "Najprv do aktuálneho riadka pridaj aspoň jeden tón."
+  }
+};</script>
+<script src="./arcade-language.js"></script>
+</body></html>
