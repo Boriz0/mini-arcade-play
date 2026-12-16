@@ -61,3 +61,9 @@ Split one cookie two ways: where you break it and which half you give Nina. Six 
 [![PLAY THE DARK IS OURS](play-the-dark-is-ours.svg)](https://boriz0.github.io/mini-arcade-play/the-dark-is-ours.html)
 
 Turn the shapes in your sister’s room into shadow puppets. She’ll remember the two you show her. Play with keyboard, mouse, or touch in English or Slovak.
+
+## A Place to Sit
+
+[![PLAY A PLACE TO SIT](play-a-place-to-sit.svg)](https://boriz0.github.io/mini-arcade-play/a-place-to-sit.html)
+
+Give an old station bench a new home, then come back to see who sits there. Play in English or Slovak with a keyboard, mouse, or touchscreen.
