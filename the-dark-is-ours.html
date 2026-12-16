@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171525"><title>The Dark Is Ours</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#141322;color:#fff4e2}*{box-sizing:border-box}body{margin:0}main{max-width:740px;margin:auto;padding:16px clamp(12px,4vw,36px) 36px}a{color:#efccff}h1,h2{font-family:Georgia,serif;line-height:1.04;margin:.25em 0}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.73rem;color:#d4b8e3}h1{font-size:clamp(2.4rem,8vw,4.2rem)}p{margin:.5em 0 1em;color:#e5d7e8}button{font:inherit;font-weight:650;cursor:pointer;background:#2c2742;color:#fff4e2;border:1px solid #736082;border-radius:10px;padding:8px 13px;min-height:44px}button:hover{background:#40354e}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f5d992;outline-offset:3px}button[aria-pressed=true],button.primary{background:#f9d99d;border-color:#f9d99d;color:#292133}button:disabled{opacity:.55;cursor:default}#wall{width:100%;height:auto;display:block;background:#241d35;border:1px solid #584a69;border-radius:16px}.warm{fill:#fff0b0}.motion{transition:transform .28s ease}.floor{fill:#1e1b31}#scene{position:relative;margin:14px 0}.scene-label{position:absolute;left:8px;top:8px;color:#ffeed0;background:#20192c;border-radius:6px;padding:3px 8px;font-size:.8rem}#step{min-height:7em}.objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.objects button{padding-inline:6px;min-width:0;overflow-wrap:anywhere}.objects svg{width:44px;height:32px;display:block;margin:0 auto 2px;fill:currentColor}label{display:block;color:#f6dfa9}input[type=range]{width:100%;accent-color:#f4cd87;margin:3px 0;min-height:44px;cursor:ew-resize}.status{font-size:.92rem;color:#f4d791}.footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.ending{border-left:3px solid #e6bb7c;padding-left:13px}.bow{transform-box:fill-box;transform-origin:center;animation:bow 1.6s ease both}.appear{animation:appear .72s ease both}@keyframes bow{0%{scale:1}50%{scale:1.13 .8}100%{scale:1}}@keyframes appear{from{opacity:0}to{opacity:1}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main>
+<header><a href="./index.html">← Mini Arcade</a><p class="eyebrow">A game about being brave together</p><h1>The Dark Is Ours</h1></header>
+<div id="scene">
+<svg id="wall" viewBox="0 0 600 272" aria-hidden="true">
+<defs>
+<radialGradient id="beamGlow"><stop stop-color="#ffe4a3"/><stop offset=".69" stop-color="#efbb84"/><stop offset="1" stop-color="#a26870" stop-opacity=".2"/></radialGradient>
+<linearGradient id="room" x2="0" y2="1"><stop stop-color="#24203c"/><stop offset="1" stop-color="#3b293e"/></linearGradient>
+<symbol id="hare" viewBox="0 0 90 74"><path d="M13 57q3-13 22-18-9-24-2-29 7-5 15 24-1-26 7-26 9 2 4 25 12 3 26 15 3 6-7 9l-13 1q-2 14-24 13H21q-7 0-5-6l-7-2q-4-4 4-6z"/><circle cx="65" cy="45" r="2.6" fill="#ecba8c"/></symbol>
+<symbol id="ship" viewBox="0 0 90 74"><path d="M10 51h72L69 66H27ZM44 7h3v42h-3ZM42 14v33H20ZM50 19l21 28H50Z"/><path d="M4 71q9-8 19 0 9-8 19 0 9-8 19 0 9-8 19 0" fill="none" stroke="currentColor" stroke-width="2.6"/></symbol>
+<symbol id="dragon" viewBox="0 0 90 74"><path d="M3 63q12 4 20-6L12 31l22 4-4-24 20 23 10-19 7 11 12-3-3 10 11 5q0 7-11 7l-6-3q3 27-25 27H30L18 72Q7 71 3 63Z"/><circle cx="71" cy="35" r="2" fill="#ecba8c"/></symbol>
+</defs>
+<path fill="url(#room)" d="M0 0h600v272H0z"/><path class="floor" d="M0 227h600v45H0z"/>
+<path d="M15 256h110v-80q0-12-10-12H22q-9 0-9 10z" fill="#20192c"/><path d="M13 211h116v31H13z" fill="#6e4566"/><path d="M17 240h4v23h-4zm102 0h4v23h-4z" fill="#372433"/>
+<g id="child"><path d="M46 224q2-32 31-37 25-2 32 37z" fill="#806483"/><path d="M67 184q-13-33 10-36 24-7 28 16-2 14-13 23z" fill="#372330"/><path d="M87 156q13 6 13 12l5 4-6 2q-2 10-11 9-10-3-11-13z" fill="#dda581"/><circle cx="94" cy="165" r="1.7" fill="#382537"/></g>
+<g id="light" class="motion"><ellipse cx="0" cy="115" rx="120" ry="104" fill="url(#beamGlow)"/></g>
+<g id="frame" fill="none" stroke="#fff1c7" stroke-width="2" stroke-dasharray="4 7" opacity=".72"><rect x="320" y="46" width="118" height="128" rx="58"/></g>
+<g id="shadow" class="motion" fill="#322136" color="#322136"><use id="shadowUse" x="-54" y="63" width="108" height="92" href="#hare"/></g>
+<g id="duet" fill="#322136" color="#322136" style="display:none"><use id="firstUse" x="257" y="85" width="70" height="68"/><use id="secondUse" x="425" y="85" width="70" height="68"/><path d="M375 142q-16-9-13-16 4-8 13 0 9-8 13 0 3 7-13 16Z" fill="#8d5469"/></g>
+<path d="M497 252h67v6h-67zM525 222h9v31h-9z" fill="#100f1c"/><path d="M483 197l35 2 22 17-11 19-25-3-25-24z" fill="#c39373"/><path d="M480 207l24 25 4-6-22-27z" fill="#ffe4ad"/>
+</svg><div class="scene-label" id="stepLabel">Before the show</div>
+</div>
+<section id="step" aria-labelledby="heading"><h2 id="heading" tabindex="-1">A knock from the radiator</h2><p id="story">Your little sister Ema can't sleep. The radiator knocks and she pulls the blanket up to her eyes. You have a flashlight and three paper cutouts.</p><div id="outcome" class="ending" hidden><p id="firstMemory"></p><p id="secondMemory"></p><p id="lastLine">You leave the flashlight beside her pillow. You can hear her practicing the voices after you shut the door.</p></div></section>
+<div id="play" hidden>
+<div id="objects" class="objects" role="group" aria-label="Paper cutouts">
+<button type="button" data-id="hare" aria-pressed="false"><svg viewBox="0 0 90 74" aria-hidden="true"><use href="#hare"/></svg>Rabbit</button>
+<button type="button" data-id="ship" aria-pressed="false"><svg viewBox="0 0 90 74" aria-hidden="true"><use href="#ship"/></svg>Boat</button>
+<button type="button" data-id="dragon" aria-pressed="false"><svg viewBox="0 0 90 74" aria-hidden="true"><use href="#dragon"/></svg>Dragon</button>
+</div>
+<div id="aim" hidden><label for="beam">Move the flashlight into the chalk oval.</label><input id="beam" type="range" min="0" max="10" value="2" step="1"><div id="status" class="status" role="status">The shadow is left of the oval.</div></div>
+</div>
+<div class="footer"><button id="next" type="button" class="primary">Turn on the flashlight</button></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const dialogue={
+ hare:["The rabbit jumps at the next knock. “See? I'm not the only one,” Ema says.","She makes the rabbit jump once, then gives it a very serious bow."],
+ ship:["The boat rocks when the pipes knock. Ema whispers, “That's the waves.”","She rocks the boat twice. “The waves haven't sunk us yet.”"],
+ dragon:["At the next knock, the dragon opens its mouth. Ema laughs. “It's got hiccups!”","She makes the dragon hiccup and has to start its roar over."]
+};
+const stage={start:["Before the show","A knock from the radiator"],one:["Shadow 1 of 2","Pick the first paper cutout."],two:["Shadow 2 of 2","Pick a different paper cutout."],end:["Ema’s turn","She asks for the flashlight."]};
+let mode="start",selected=null,picked=[];
+const put=(id,t)=>{$(id).textContent=t};
+function go(m){mode=m;render();$("heading").focus()}
+function aim(){
+ const n=Number($("beam").value), x=120+n*36, good=n===7;
+ $("light").setAttribute("transform","translate("+x+" 0)");
+ $("shadow").setAttribute("transform","translate("+x+" 0)");
+ if(selected)$("shadowUse").setAttribute("href","#"+selected);
+ $("shadow").hidden=!selected;$("shadow").style.display=selected?"":"none";
+ $("light").style.display=mode==="start"?"none":"";
+ $("frame").style.display=mode==="one"||mode==="two"?"":"none";
+ if(mode==="end")$("light").setAttribute("transform","translate(377 0) scale(1.33 1)");
+ const text=good?"The shadow fits. Show it to Ema.":n<7?"The shadow is left of the oval.":"The shadow is right of the oval.";
+ if($("status").dataset.message!==text){$("status").dataset.message=text;put("status",text)}
+ $("beam").setAttribute("aria-valuetext",good?"Inside the oval":n<7?"Left of the oval":"Right of the oval");
+ $("next").disabled=(mode==="one"||mode==="two")&&(!selected||!good);
+}
+function render(){
+ const playing=mode==="one"||mode==="two", done=mode==="end";
+ put("stepLabel",stage[mode][0]);put("heading",stage[mode][1]);
+ put("story",mode==="start"?"Your little sister Ema can't sleep. The radiator knocks and she pulls the blanket up to her eyes. You have a flashlight and three paper cutouts.":mode==="one"?"A chalk oval on the wall is your stage. Move your shadow there to start the show.":mode==="two"?dialogue[picked[0]][0]:"The radiator makes its loudest knock yet. This time Ema sits up. She puts both paper cutouts against the wall.");
+ $("play").hidden=!playing;$("aim").hidden=!selected;$("outcome").hidden=!done;
+ $("duet").style.display=done?"":"none";
+ for(const b of document.querySelectorAll("[data-id]")){
+  b.disabled=picked.includes(b.dataset.id);b.setAttribute("aria-pressed",b.dataset.id===selected?"true":"false");
+ }
+ put("next",mode==="start"?"Turn on the flashlight":done?"Play again":"Show the shadow");
+ if(done){
+  put("firstMemory",dialogue[picked[0]][1]);put("secondMemory",dialogue[picked[1]][1]);
+  $("firstUse").setAttribute("href","#"+picked[0]);$("secondUse").setAttribute("href","#"+picked[1]);
+  for(const [id,cls] of [["duet","appear"],["secondUse","bow"]]){
+   $(id).classList.remove(cls);void $(id).getBoundingClientRect();$(id).classList.add(cls);
+  }
+ }
+ aim();
+}
+for(const b of document.querySelectorAll("[data-id]")) b.addEventListener("click",()=>{
+ if(!["one","two"].includes(mode)||picked.includes(b.dataset.id))return;
+ selected=b.dataset.id;$("aim").hidden=false;
+ for(const other of document.querySelectorAll("[data-id]"))other.setAttribute("aria-pressed",other===b?"true":"false");
+ aim();
+});
+$("beam").addEventListener("input",aim);
+$("next").addEventListener("click",()=>{
+ if(mode==="start"){go("one");return}
+ if(mode==="end"){selected=null;picked=[];go("start");return}
+ if(!selected||Number($("beam").value)!==7)return;
+ picked.push(selected);selected=null;$("beam").value=picked.length===1?"10":"2";
+ go(picked.length===1?"two":"end");
+});
+render();
+window.arcadeSlovak={exact:{
+ "The Dark Is Ours":"Tma je naša","A game about being brave together":"Hra o tom, ako si navzájom dodávame odvahu","← Mini Arcade":"← Mini Arcade",
+ "Before the show":"Pred predstavením","A knock from the radiator":"Z radiátora sa ozve buchnutie","Your little sister Ema can't sleep. The radiator knocks and she pulls the blanket up to her eyes. You have a flashlight and three paper cutouts.":"Tvoja malá sestra Ema nevie zaspať. Keď v radiátore zabúcha, pritiahne si prikrývku až k očiam. Máš baterku a tri papierové výstrižky.",
+ "Turn on the flashlight":"Zapni baterku","Shadow 1 of 2":"Tieň 1 z 2","Pick the first paper cutout.":"Vyber prvý papierový výstrižok.","Shadow 2 of 2":"Tieň 2 z 2","Pick a different paper cutout.":"Vyber iný papierový výstrižok.","A chalk oval on the wall is your stage. Move your shadow there to start the show.":"Ovál nakreslený kriedou na stene je vaše javisko. Presuň doň tieň a predstavenie sa môže začať.",
+ "Paper cutouts":"Papierové výstrižky","Rabbit":"Zajac","Boat":"Loďka","Dragon":"Drak","Move the flashlight into the chalk oval.":"Posuň svetlo baterky do kriedového oválu.","The shadow fits. Show it to Ema.":"Tieň je v ovále. Ukáž ho Eme.","The shadow is left of the oval.":"Tieň je naľavo od oválu.","The shadow is right of the oval.":"Tieň je napravo od oválu.","Show the shadow":"Ukáž tieň","Inside the oval":"V ovále","Left of the oval":"Naľavo od oválu","Right of the oval":"Napravo od oválu",
+ "The rabbit jumps at the next knock. “See? I'm not the only one,” Ema says.":"Pri ďalšom buchnutí zajac nadskočí. „Vidíš? Aj on sa zľakol,“ povie Ema.",
+ "The boat rocks when the pipes knock. Ema whispers, “That's the waves.”":"Keď v radiátore zabúcha, loďka sa zakolíše. „To sú vlny,“ zašepká Ema.",
+ "At the next knock, the dragon opens its mouth. Ema laughs. “It's got hiccups!”":"Pri ďalšom buchnutí drak otvorí papuľu. Ema sa zasmeje. „On štikúta!“",
+ "Ema’s turn":"Teraz je na rade Ema","She asks for the flashlight.":"Vypýta si baterku.","The radiator makes its loudest knock yet. This time Ema sits up. She puts both paper cutouts against the wall.":"Radiátor buchne hlasnejšie ako predtým. Tentoraz sa Ema posadí. Podrží pred stenou oba papierové výstrižky.",
+ "She makes the rabbit jump once, then gives it a very serious bow.":"Nechá zajaca raz vyskočiť a potom sa s ním veľmi vážne ukloní.",
+ "She rocks the boat twice. “The waves haven't sunk us yet.”":"Dvakrát zakolíše loďkou. „Vlny nás ešte nepotopili.“",
+ "She makes the dragon hiccup and has to start its roar over.":"Nechá draka štikútať, až musí zarevať odznova.",
+ "You leave the flashlight beside her pillow. You can hear her practicing the voices after you shut the door.":"Necháš jej baterku pri vankúši. Aj cez zatvorené dvere počuješ, ako si skúša hlasy bábok.",
+ "Play again":"Hrať znova"
+},templates:{}};
+</script><script src="./arcade-language.js"></script>
+</body></html>

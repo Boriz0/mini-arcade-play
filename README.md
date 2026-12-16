@@ -55,3 +55,9 @@ Help Lea learn to ride her bicycle. Click, tap, or press Space to start and to l
 [![PLAY THE LAST COOKIE](play-the-last-cookie.svg)](https://boriz0.github.io/mini-arcade-play/the-last-cookie.html)
 
 Split one cookie two ways: where you break it and which half you give Nina. Six endings, in English and Slovak.
+
+## The Dark Is Ours
+
+[![PLAY THE DARK IS OURS](play-the-dark-is-ours.svg)](https://boriz0.github.io/mini-arcade-play/the-dark-is-ours.html)
+
+Turn the shapes in your sister’s room into shadow puppets. She’ll remember the two you show her. Play with keyboard, mouse, or touch in English or Slovak.
