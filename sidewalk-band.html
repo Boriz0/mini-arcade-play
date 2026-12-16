@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201a34"><title>Sidewalk Band · Mini Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#201a34;color:#fff4d8;font:1rem/1.5 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:16px clamp(12px,4vw,25px) 36px}header,.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:#ffdc95}h1{font:800 clamp(2.4rem,9vw,4.4rem)/1 Georgia,serif;margin:14px 0 6px;letter-spacing:-.04em}p{margin:6px 0 12px}.sub{color:#e0d3eb}.kicker{color:#ffdc95;text-transform:uppercase;letter-spacing:.13em;font-weight:800;font-size:.74rem}.street{display:block;width:100%;height:auto;border-radius:20px;margin-top:12px;background:#574168}svg .person{transition:opacity .55s,transform .55s;transform-box:fill-box;transform-origin:50% 100%}svg .away{opacity:0;transform:translateY(12px)}svg .bounce{transform:translateY(-7px)}.card{padding:14px;border:1px solid #735e86;background:#342948;border-radius:16px;margin-top:12px}h2{font-size:1.24rem;margin:0}.track{margin:10px 0 14px;padding:0;border:0;min-width:0}.track legend{font-weight:750}.pads{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}button{font:inherit;font-weight:750;cursor:pointer;color:#fff4d8;background:#49395e;border:1px solid #987fae;border-radius:9px;min-height:44px;padding:6px 12px}button:focus-visible,a:focus-visible{outline:3px solid #ffe4a0;outline-offset:3px}button:disabled{opacity:.55;cursor:default}.pads button{padding:0;min-width:0;font-size:.83rem}.pads button[aria-pressed=true]{color:#252034;background:var(--ink,#ffdc95);border-color:transparent}.pads button.current{box-shadow:inset 0 0 0 2px #fff4d8}.pads button[aria-pressed=true].current{box-shadow:inset 0 0 0 2px #311b42}.primary{background:#ffdc95;color:#2d203c;border:0}.hint{min-height:2em;color:#e8cfea}.hidden,[hidden]{display:none!important}.aside{color:#e2cde9;font-size:.88rem;margin-bottom:0}#ending p{max-width:50ch}@media(max-width:365px){.pads{gap:3px}.card{padding:10px}.controls button{padding:6px 8px}}@media(prefers-reduced-motion:reduce){svg .person{transition:none}svg .bounce{transform:none}}
+</style></head>
+<body><main><header><a href="./">‹ Mini Arcade</a><button type="button" id="sound" aria-pressed="false">Sound off</button></header>
+<div class="kicker">A small game about starting something</div><h1>Sidewalk Band</h1><p class="sub">A long red light. Nobody has looked up from their shoes.</p>
+<svg class="street" viewBox="0 0 620 230" role="img" aria-label="Three strangers at a crossing on a rainy evening">
+<defs><linearGradient id="sky" x2="0%" y2="100%"><stop stop-color="#4f3a70"/><stop offset="1" stop-color="#965c85"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffdc95" stop-opacity=".85"/><stop offset="1" stop-color="#ffb365" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0h620v230H0z"/><path fill="#594268" d="M0 37h98v101H0zm110 19h88v82h-88zm103-32h77v114h-77zm88 40h70v74h-70zm85-20h122v94H386zm134 15h100v79H520z"/><path stroke="#ecad8d" stroke-width="8" opacity=".58" stroke-dasharray="14 14" d="M14 87h70m43 17h57m42-46h56m127 28h83m43 18h67"/><path fill="#302841" d="M0 138h620v92H0z"/><path fill="#a688a4" d="M0 150h620v5H0z"/><path fill="#a088a2" opacity=".45" d="m0 205 125-38h27L51 205zm97 0 86-38h27l-62 38zm97 0 46-38h26l-23 38zm97 0 7-38h26l14 38zm97 0-31-38h25l54 38z"/><ellipse fill="#c092ab" opacity=".36" cx="507" cy="197" rx="72" ry="5"/>
+<circle cx="542" cy="79" r="67" fill="url(#glow)"/><path stroke="#292337" stroke-width="6" d="M542 164V74"/><rect x="530" y="46" width="24" height="43" rx="8" fill="#292337"/><circle id="signal" cx="542" cy="59" r="6" fill="#ff947b"/>
+<g class="person" id="shoe"><ellipse cx="153" cy="169" rx="27" ry="4" fill="#1e192c"/><path d="M144 131v34h-13m26-34v34h13" fill="none" stroke="#f6b880" stroke-width="6" stroke-linecap="round"/><path d="M141 107q15-9 24 0l8 34h-44z" fill="#e99f7c"/><circle cx="152" cy="94" r="12" fill="#ffdaab"/><path d="M138 92a14 14 0 0 1 27 0z" fill="#53415d"/><path d="M109 78q42-56 87 0z" fill="#e99f7c"/><path d="M152 76v25" stroke="#3b2b48" stroke-width="3"/></g>
+<g class="person" id="keys"><ellipse cx="307" cy="171" rx="26" ry="4" fill="#1e192c"/><path d="M298 133v34h-10m27-34v34h11" fill="none" stroke="#abcbd8" stroke-width="6" stroke-linecap="round"/><path d="M288 110q18-13 34 0l7 36h-44z" fill="#95bcd1"/><circle cx="306" cy="93" r="13" fill="#aa736c"/><path d="M293 94c-5-21 25-26 27-4l-7-4-7 6z" fill="#331f32"/><circle cx="314" cy="95" r="1.7" fill="#291b31"/><circle cx="317" cy="125" r="7" fill="#e9ddab"/><path d="m317 125 11 8" stroke="#ffe0a6" stroke-width="3"/></g>
+<g class="person" id="hum"><ellipse cx="447" cy="169" rx="26" ry="4" fill="#1e192c"/><path d="M438 134v31h-12m27-31v31h11" fill="none" stroke="#c6adce" stroke-width="6" stroke-linecap="round"/><path d="M431 108q16-10 29 0l8 35h-43z" fill="#c8a9da"/><circle cx="445" cy="92" r="12" fill="#eeb79e"/><path d="M429 94q-3-18 17-17 18 2 13 20l-5-14-19 10z" fill="#493049"/><path d="M437 110q15 9 23 0" fill="none" stroke="#fdcaa2" stroke-width="5"/></g>
+</svg>
+<section class="card" id="work" aria-labelledby="round"><p class="kicker" id="label"></p><h2 id="round"></h2><p id="line" aria-live="polite"></p><p class="aside" id="guide">Tap or click a beat to add or remove a note. With a keyboard, use Tab or the arrow keys to reach beats, then Space to toggle.</p><div id="tracks"></div><div class="controls"><button type="button" id="listen">Preview loop</button><button type="button" id="next" class="primary"></button></div><p class="hint" id="hint" aria-live="polite"></p></section>
+<section class="card" id="ending" hidden aria-labelledby="endingTitle"><h2 id="endingTitle" tabindex="-1">The light changes.</h2><p>Across the road, the three of you go in different directions.</p><p>From half a block away, you hear the person with the keys give your rhythm one last shake.</p><p>Nobody learned anybody’s name. You’ll know that sound tomorrow.</p><div class="controls"><button type="button" id="again">Play the song again</button><button type="button" id="reset" class="primary">Start over</button></div></section>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const names=["Shoe tap","Keys","Hum"], ids=["shoe","keys","hum"], colors=["#ffc58e","#b6e0ed","#e7c7fc"];
+const rounds=[
+["You tap your shoe.","Start with any beat. A little rhythm is enough.","Let them hear it"],
+["The person beside you shakes their keys.","“Wait. What if this goes here?” They answer your rhythm. Keep their jingle or move it around.","Make room for one more"],
+["Someone under the purple coat starts to hum.","They fill a gap the two of you left. Change it if you like, then hear what the three of you made.","Play our song"]
+];
+let notes, stage, running=false, playhead=-1, timeline=[], listeningMode="", sound=false, audio, generation=0, voices=new Set();
+function status(msg){$("hint").textContent=msg;}
+function render(focus){
+ const r=rounds[stage];
+ $("label").textContent="Part "+(stage+1)+" of 3";
+ $("round").textContent=r[0]; $("line").textContent=r[1]; $("next").textContent=r[2];
+ $("tracks").replaceChildren();
+ for(let i=0;i<=stage;i++){
+  const group=document.createElement("fieldset");group.className="track";group.style.setProperty("--ink",colors[i]);
+  const legend=document.createElement("legend");legend.textContent=names[i];group.append(legend);
+  const grid=document.createElement("div");grid.className="pads";
+  for(let b=0;b<8;b++){
+   const key=document.createElement("button");key.type="button";key.textContent=b+1;
+   key.setAttribute("aria-label",names[i]+", beat "+(b+1));
+   key.setAttribute("aria-pressed",notes[i][b]);key.id="pad-"+i+"-"+b;
+   key.addEventListener("click",()=>toggle(i,b));
+   key.addEventListener("keydown",event=>{
+    const d={ArrowLeft:[0,-1],ArrowRight:[0,1],ArrowUp:[-1,0],ArrowDown:[1,0]}[event.key];if(!d)return;
+    const target=$("pad-"+Math.max(0,Math.min(stage,i+d[0]))+"-"+Math.max(0,Math.min(7,b+d[1])));
+    event.preventDefault();target.focus();
+   });grid.append(key);
+  }
+  group.append(grid);$("tracks").append(group);
+ }
+ for(let i=0;i<3;i++)$(ids[i]).classList.toggle("away",i>stage);
+ update();if(focus)$("round").focus();
+}
+function update(){
+ const any=notes.slice(0,stage+1).some(row=>row.some(Boolean));
+ $("listen").disabled=(!any&&!running)||listeningMode==="final";$("listen").textContent=running?"Stop preview":"Preview loop";
+ $("next").disabled=listeningMode==="final";
+ $("sound").setAttribute("aria-pressed",sound);$("sound").textContent=sound?"Sound on":"Sound off";
+ $("again").textContent=running?"Stop song":"Play the song again";
+}
+function unlock(){
+ if(!sound)return;
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio??=new Audio();if(audio.state==="suspended")audio.resume().catch(()=>{});}catch{}
+}
+function tone(row,beat){
+ if(!sound||!audio||audio.state!=="running")return;
+ const t=audio.currentTime;
+ const pitches=[[112,108,116,112,106,108,114,106],[659,784,880,784,740,880,988,784],[262,330,392,330,294,349,330,262]];
+ const osc=audio.createOscillator(),gain=audio.createGain();const len=[.11,.16,.31][row];osc.type=row===0?"sine":row===1?"triangle":"sine";
+ osc.frequency.setValueAtTime(pitches[row][beat],t);
+ if(row===0)osc.frequency.exponentialRampToValueAtTime(58,t+.1);
+ gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime([.26,.09,.13][row],t+.017);gain.gain.exponentialRampToValueAtTime(.001,t+len);
+ osc.connect(gain);gain.connect(audio.destination);voices.add(osc);osc.onended=()=>{voices.delete(osc);osc.disconnect();gain.disconnect()};osc.start(t);osc.stop(t+len+.01);
+}
+function cancelVoices(){for(const v of voices){try{v.stop()}catch{}}voices.clear();}
+function toggle(i,b){
+ if(listeningMode==="final")return;
+ notes[i][b]=!notes[i][b];$("pad-"+i+"-"+b).setAttribute("aria-pressed",notes[i][b]);status("");
+ unlock();if(notes[i][b]&&!running)tone(i,b);update();
+}
+function mark(beat){
+ if(playhead>=0)for(let i=0;i<3;i++)$("pad-"+i+"-"+playhead)?.classList.remove("current");
+ playhead=beat;
+ for(let i=0;i<3;i++){
+  const active=beat>=0&&notes[i][beat]&&i<=stage;
+  if(beat>=0)$("pad-"+i+"-"+beat)?.classList.add("current");
+  $(ids[i]).classList.toggle("bounce",Boolean(active));
+  if(active)tone(i,beat);
+ }
+}
+function stop(){
+ generation++;timeline.forEach(clearTimeout);timeline=[];running=false;listeningMode="";mark(-1);cancelVoices();update();
+}
+function play(mode,bars,done){
+ stop();unlock();running=true;listeningMode=mode;const tag=generation;update();mark(0);
+ for(let tick=1;tick<bars*8;tick++)timeline.push(setTimeout(()=>{if(tag===generation)mark(tick%8)},tick*295));
+ timeline.push(setTimeout(()=>{if(tag===generation){stop();done?.()}},bars*8*295+50));
+}
+function next(){
+ if(listeningMode==="final")return;
+ if(!notes[stage].some(Boolean)){status("Add at least one note to "+names[stage].toLowerCase()+" first.");$("pad-"+stage+"-0").focus();return;}
+ stop();status("");
+ if(stage<2){
+  stage++;
+  if(stage===1){
+   const taps=notes[0].map((on,beat)=>on?beat:-1).filter(beat=>beat>=0);
+   for(const beat of taps.slice(0,3))notes[1][(beat+1)%8]=true;
+  }else{
+   const gaps=notes[0].map((on,beat)=>!on&&!notes[1][beat]?beat:-1).filter(beat=>beat>=0);
+   notes[2][gaps[0]??0]=true;
+   if(gaps.length>3)notes[2][gaps[3]]=true;
+  }
+  render(true);return;
+ }
+ status("The three of you play while the light is still red.");
+ $("tracks").querySelectorAll("button").forEach(k=>k.disabled=true);
+ play("final",3,()=>{
+  $("work").hidden=true;$("ending").hidden=false;$("signal").setAttribute("fill","#abe8a7");$("endingTitle").focus();
+ });
+}
+function reset(focus){
+ notes=Array.from({length:3},()=>Array(8).fill(false));stage=0;stop();
+ $("ending").hidden=true;$("work").hidden=false;$("signal").setAttribute("fill","#ff947b");status("");render(focus);
+}
+$("round").tabIndex=-1;
+$("sound").addEventListener("click",()=>{sound=!sound;if(sound)unlock();else cancelVoices();update()});
+$("listen").addEventListener("click",()=>running?stop():play("preview",2));
+$("next").addEventListener("click",next);
+$("again").addEventListener("click",()=>running?stop():play("replay",3));
+$("reset").addEventListener("click",()=>reset(true));
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&running&&listeningMode!=="final")stop();if(document.hidden)cancelVoices()});
+reset(false);
+</script></body></html>

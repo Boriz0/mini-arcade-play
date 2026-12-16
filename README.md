@@ -37,3 +37,9 @@ Guide a neighbor upstairs in a blackout. The emergency circuit can light only on
 Pack up three things a friend left behind. A note on the back of an object might change what you put in the box.
 
 [Browse the arcade](https://boriz0.github.io/mini-arcade-play/)
+
+## Sidewalk Band
+
+[![PLAY SIDEWALK BAND](play-sidewalk-band.svg)](https://boriz0.github.io/mini-arcade-play/sidewalk-band.html)
+
+Tap out a rhythm at a rainy crossing, then make room for the strangers who join in. Play with a keyboard, mouse, or touch; sound is optional.
