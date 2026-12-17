@@ -85,3 +85,9 @@ Run a string between two windows. The route decides which little memories make i
 [![PLAY THE BACKUP DANCER](play-the-backup-dancer.svg)](https://boriz0.github.io/mini-arcade-play/the-backup-dancer.html)
 
 Rehearse three dance moves with Zora. When she freezes onstage, give her a cue she knows. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## A Little More Line
+
+[![PLAY A LITTLE MORE LINE](play-a-little-more-line.svg)](https://boriz0.github.io/mini-arcade-play/a-little-more-line.html)
+
+Read the wind, fly a paper kite, and decide whether to share the spool. Play in English or Slovak with a keyboard, mouse, or touchscreen.

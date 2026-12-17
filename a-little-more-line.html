@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e2ece4"><title>A Little More Line</title>
+<style>
+:root{color:#243b41;background:#e6efe7;font:16px/1.53 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:680px;margin:auto;padding:16px clamp(10px,4vw,36px) 36px}header{margin-bottom:13px}a{color:#255c62}h1,h2{font-family:Georgia,serif;line-height:1.04;margin:.25em 0}h1{font-size:clamp(2.4rem,9vw,4.35rem)}h2{font-size:clamp(1.4rem,5vw,2rem)}p{margin:.5em 0 .85em}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.73rem;font-weight:720;color:#3b625c}.art{display:block;width:100%;height:auto;border-radius:20px;border:1px solid #799991;background:#bbddd8}.art.finished{border:6px solid #fffae9;box-shadow:0 2px 6px #526f7066}.tail{animation:sway 1.15s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:top left}@keyframes sway{to{rotate:-9deg}}.gust{animation:move 1.5s ease-in-out infinite alternate}@keyframes move{to{translate:21px 0}}button{font:inherit;font-weight:675;cursor:pointer;background:#fcf8e9;color:#284950;border:1px solid #668888;border-radius:9px;padding:8px 11px;min-height:44px;min-width:0}button:hover{background:#d9ebe4}button:focus-visible,a:focus-visible{outline:3px solid #b1543d;outline-offset:3px}.primary{background:#2c555e;color:#fff4db;border-color:#2c555e}.primary:hover{background:#376b74}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.note{font-size:.92rem;color:#355b5f}.ending{border-left:3px solid #bd6049;padding-left:13px}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main><header><a href="./index.html">← Mini Arcade</a><p class="eyebrow">One afternoon on the hill</p><h1>A Little More Line</h1></header>
+<svg class="art" id="art" viewBox="0 0 600 270" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#98cdc9"/><stop offset="1" stop-color="#f8e4ae"/></linearGradient><g id="child"><path d="M-8 22l-5 25m18-25 10 25" stroke="#304958" stroke-width="6" stroke-linecap="round"/><path d="M-12 0h24l7 28h-38z" fill="currentColor"/><circle cy="-12" r="13" fill="#d29573"/><path d="M-12-10q-8-17 10-18 17-2 17 15-12-1-16-7-5 8-11 10z" fill="#563840"/></g></defs>
+<path d="M0 0h600v270H0z" fill="url(#sky)"/><circle cx="92" cy="61" r="28" fill="#ffdfa1"/>
+<path d="M0 169q78-5 138-65 61-44 133 20 82 53 154 29 107-38 175 4v113H0z" fill="#91aa95"/>
+<path d="M0 208q124-24 228-1 135 29 222-13 81-30 150-10v86H0z" fill="#7fa084"/>
+<path d="M0 246q120-23 211 2 114 28 230-13 87-27 159-17v52H0z" fill="#567f6e"/>
+<g opacity=".78" fill="#fff2d6"><path d="M236 44q9-14 23-8 12-15 25-2 15-2 21 9 10 0 15 7h-93q0-5 9-6z"/><path d="M96 105q6-10 20-7 12-15 26-2 16 0 22 12H91q-1-3 5-3z"/></g>
+<g id="gust" class="gust" stroke="#fff1d2" stroke-width="2.8" stroke-linecap="round" fill="none" style="display:none"><path d="M348 53h71q15-1 13-9-2-8-9-5M469 82h58q18 1 17-9m-146 29h66"/></g>
+<path id="line" stroke="#4e5752" stroke-width="1.7" fill="none"/>
+<g id="kite"><path d="M0-15 21 3 0 22-18 3Z" fill="#d15546" stroke="#713e44" stroke-width="1.4"/><path d="M0-15 21 3 0 22Z" fill="#ffe49c"/><path d="M0-15V22M-18 3h39" stroke="#91444a" stroke-width="1"/><g class="tail"><path d="M0 22q4 12 23 14 15 1 14 13" stroke="#81464a" fill="none"/><path d="M9 33l-4 5 10 2 3-10zm21 6-7 5 13 3-1-11z" fill="#d15546"/></g></g>
+<g transform="translate(128 194) scale(1.07)"><use href="#child" color="#e5a060"/><path id="arm0" d="M9 5l20 7" fill="none" stroke="#d29573" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(208 203) scale(.86)"><use href="#child" color="#bd5563"/><path id="arm1" d="M9 5l12 5" fill="none" stroke="#d29573" stroke-width="5" stroke-linecap="round"/></g>
+<ellipse id="spool" cx="158" cy="204" rx="7" ry="5" fill="#eed294" stroke="#774f45" stroke-width="1.5"/>
+<g id="flowers" fill="#ffd68a"><circle cx="249" cy="251" r="3"/><circle cx="271" cy="241" r="2"/><circle cx="299" cy="255" r="4"/><circle cx="518" cy="235" r="4"/><circle cx="547" cy="241" r="3"/></g>
+</svg>
+<section><h2 id="heading" tabindex="-1">The paper kite</h2><p id="description"></p><p id="detail" class="note" role="status" hidden></p></section>
+<div class="controls" id="choices" hidden><button type="button" class="primary" id="give">Let out line</button><button type="button" id="reel">Reel in</button></div>
+<div class="controls" id="share" hidden><button type="button" class="primary" id="hand">Give Liv the spool</button><button type="button" id="keep">Keep the spool</button></div>
+<div class="ending" id="ending" hidden><p id="caption"></p></div>
+<div class="controls"><button type="button" class="primary" id="next">Lift the kite</button></div>
+</main><script>
+const $=id=>document.getElementById(id);
+const sk={};const t=(a,b)=>(sk[a]=b,a);
+[
+ ["A Little More Line","Ešte kúsok šnúry"],["One afternoon on the hill","Jedno popoludnie na kopci"],
+ ["The paper kite","Papierový šarkan"],["Reel in","Navinúť šnúru"],["Let out line","Povoliť šnúru"],
+ ["Give Liv the spool","Podať Liv cievku"],["Keep the spool","Nechať si cievku"],
+ ["She holds out a hand","Natiahnutá ruka"],["The photo","Fotka"],["Ready for a photo","Čas na fotku"]
+].forEach(x=>t(...x));
+const breeze=[true,false,true,false];
+const heads=[t("Wind 1 of 4","Vietor 1 zo 4"),t("Wind 2 of 4","Vietor 2 zo 4"),t("Wind 3 of 4","Vietor 3 zo 4"),t("Wind 4 of 4","Vietor 4 zo 4")];
+const intro=t("Your little sister Liv made the kite. She wants a photo for Mum, who’s working the late shift. She asks you to fly it while she watches the ribbon.","Tvoja malá sestra Liv vyrobila šarkana. Chce fotku pre mamu, ktorá má poobednú zmenu. Poprosí ťa, aby si ho pustil. Ona bude sledovať stužku.");
+const gust=t("A gust lifts the ribbon. Let out line to ride the gust; reeling in brings the kite lower.","Poryv zdvihne stužku. Keď povolíš šnúru, šarkan vyletí vyššie. Navíjaním ho pritiahneš nižšie.");
+const calm=t("The ribbon droops. Reel in to keep the line tight; letting it out makes the kite sink.","Stužka ovisne. Navíjaním udržíš šnúru napnutú. Ak ju povolíš, šarkan klesne.");
+const request=t("Liv stops watching the ribbon and looks at the spool. “Can I try the next bit?”","Liv odtrhne oči od stužky a pozrie na cievku. „Môžem to teraz skúsiť ja?“");
+const shoot=t("A walker offers to take the photo. The kite will be where you left it, and the spool will be in the same hands.","Okoloidúca ponúkne, že vás odfotí. Šarkan je tam, kam ste ho dostali, a cievka zostáva v tých istých rukách.");
+const levels=[
+ t("The kite is down in the grass.","Šarkan leží v tráve."),
+ t("The kite is just above the grass.","Šarkan je tesne nad trávou."),
+ t("The kite is flying low.","Šarkan letí nízko."),
+ t("The kite is halfway up.","Šarkan je v polovici výšky."),
+ t("The kite is above the hill.","Šarkan je nad kopcom."),
+ t("The kite is up by the clouds.","Šarkan je pri oblakoch."),
+ t("The kite is high against the sky.","Šarkan je vysoko na oblohe.")
+];
+const replies=[
+ t("Liv runs back into the frame holding the kite by a corner. She asks Mum to look closely at the ribbon: she cut it out of an old shirt herself.","Liv vbehne späť do záberu a drží šarkana za roh. Mame napíše, nech si dobre prezrie stužku. Sama ju vystrihla zo starej košele."),
+ t("Liv points out the red speck in the sky in the photo. She writes, “I MADE THAT!” in letters so big there’s no room for anything else.","Liv na fotke ukazuje červenú bodku na oblohe. Napíše „VYROBILA SOM HO JA!“ tak veľkými písmenami, že sa tam už nič iné nezmestí."),
+ t("The paper is in the grass, but Liv is still holding the spool. She asks for one more photo. “So Mum can see whose turn it is when she comes next time.”","Šarkan je v tráve, ale Liv stále drží cievku. Poprosí ešte o jednu fotku. „Aby mama videla, kto bude na rade, keď nabudúce príde s nami.“"),
+ t("The ribbon is a red slash above the hill. In the photo the string leads right down to Liv’s hands. She sends it to Mum without a caption, then adds just three words: “Look who’s holding.”","Stužka je nad kopcom len červená čiarka. Na fotke vedie šnúra až k Liviným rukám. Pošle ju mame bez popisu. Potom dopíše: „Pozri, kto ho drží.“")
+];
+const lowFlying=[
+ t("The kite hangs low behind you. Liv holds up a narrow scrap of the same ribbon for Mum to see up close.","Šarkan letí nízko za vami. Liv zdvihne odrezok zo stužky, aby ju mama videla zblízka."),
+ t("The kite is hard to spot in the photo. Liv holds the spool up a little higher so Mum can see who took the last turn.","Šarkana na fotke ledva vidno. Liv zdvihne cievku o čosi vyššie, aby mama videla, kto ho púšťal naposledy.")
+];
+const lift=t("Lift the kite","Zdvihnúť šarkana"),photo=t("Take the photo","Odfotiť sa"),again=t("Play again","Hrať znova");
+let turn=-1,height=1,shared=null,done=false;
+const put=(id,v)=>{$(id).textContent=v};
+function render(){
+ const offer=turn===2&&shared===null, active=turn>=0&&turn<4&&!offer;
+ const x=345+height*24,y=height===0?241:217-height*30, sx=shared?231:158,sy=shared?210:204;
+ $("kite").setAttribute("transform","translate("+x+" "+y+") rotate("+(height?-10:79)+")");
+ $("line").setAttribute("d","M"+sx+" "+sy+" Q"+(sx+x)/2+" "+(height>0?(sy+y)/2+12:253)+" "+x+" "+(height?y+5:y));
+ $("spool").setAttribute("cx",sx);$("spool").setAttribute("cy",sy);
+ $("arm0").setAttribute("d",shared?"M9 5l8 17":"M9 5l20 7");$("arm1").setAttribute("d",shared?"M9 5l19 2":"M9 5l12 5");
+ $("gust").style.display=active&&breeze[turn]?"":"none";
+ $("art").classList.toggle("finished",done);$("art").dataset.altitude=height;$("art").dataset.shared=!!shared;
+ $("choices").hidden=!active;$("share").hidden=!offer;$("ending").hidden=!done;
+ $("next").hidden=active||offer;$("detail").hidden=turn<0||done;
+ put("detail",levels[height]);
+ put("heading",done?"The photo":turn<0?"The paper kite":offer?"She holds out a hand":active?heads[turn]:"Ready for a photo");
+ put("description",done?"":turn<0?intro:offer?request:active?(breeze[turn]?gust:calm):shoot);
+ put("next",done?again:turn<0?lift:photo);
+ if(done)put("caption",height===0?replies[shared?2:0]:height>=5?replies[shared?3:1]:lowFlying[shared?1:0]);
+}
+function step(out){
+ if(turn<0||turn>=4||(turn===2&&shared===null))return;
+ height=Math.max(0,Math.min(6,height+(breeze[turn]?(out?2:-1):(out?-1:1))));
+ turn++;update();
+}
+function update(){render();$("heading").focus()}
+$("give").onclick=()=>step(true);$("reel").onclick=()=>step(false);
+$("hand").onclick=()=>{shared=true;update()};$("keep").onclick=()=>{shared=false;update()};
+$("next").onclick=()=>{if(done){done=false;turn=-1;height=1;shared=null}else if(turn===4)done=true;else if(turn===-1)turn=0;update()};
+render();window.arcadeSlovak={exact:sk,templates:{}};
+</script><script src="./arcade-language.js"></script></body></html>
