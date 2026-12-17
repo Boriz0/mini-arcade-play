@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#183442"><title>Two Ends of a String</title>
+<style>
+:root{color:#eef8e7;background:#132b38;font:16px/1.53 system-ui,sans-serif}*{box-sizing:border-box}body{margin:0}main{max-width:680px;margin:auto;padding:16px clamp(10px,4vw,36px) 36px}header{margin-bottom:13px}a{color:#bee6dd}h1,h2{font-family:Georgia,serif;line-height:1.04;margin:.25em 0}h1{font-size:clamp(2.4rem,9vw,4.35rem)}h2{font-size:clamp(1.4rem,5vw,2rem)}p{margin:.5em 0 .85em}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:.73rem;font-weight:720;color:#d2dfa8}.field{position:relative;background:#26465a;border:1px solid #709094;border-radius:16px;padding:8px;isolation:isolate}.grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.cell{height:clamp(48px,12vw,65px);padding:0!important;font-size:clamp(1.1rem,5vw,1.8rem);min-width:0;background:#1f3b4e;color:#ffe4a6;border-color:#516e76;opacity:1}.cell:hover{background:#304d60}.cell[data-kind="block"]{background:repeating-linear-gradient(130deg,#283742 0 7px,#33494e 7px 14px);color:#e1c4ad}.cell[data-kind="end"],.cell[data-kind="start"]{background:#344f50}.cell[data-used=true]{background:#415625;color:#fff4bb}.cell[data-head=true]{box-shadow:inset 0 0 0 3px #f7d393}.cell[data-next=true]{border:2px solid #b0c7ae}.cell span{position:relative;z-index:2;filter:drop-shadow(0 1px 2px #1a2832)}svg.trace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}.trace path{fill:none;stroke:#f6cb80;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}button{font:inherit;font-weight:675;cursor:pointer;background:#2c4a59;color:#fbf4df;border:1px solid #769293;border-radius:8px;padding:7px 12px;min-height:44px}button:hover{background:#42616b}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #ffd88c;outline-offset:2px;z-index:3}.primary{background:#ebc890;color:#273834;border-color:#ebc890}.primary:hover{background:#ffe3a7}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.note{font-size:.92rem;color:#c7e4d9}.meter{font-weight:650;color:#ffdea3}.tokens{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:8px 0}.tokens li{background:#40572f;color:#fff4ca;border:1px solid #92a46a;padding:3px 9px;border-radius:100px}.ending{border-left:3px solid #ecbb79;padding-left:13px;animation:arrive .65s ease both}@keyframes arrive{from{opacity:0}to{opacity:1}}[hidden]{display:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main><header><a href="./index.html">← Mini Arcade</a><p class="eyebrow">One last call across the courtyard</p><h1>Two Ends of a String</h1></header>
+<p id="setup">Tomorrow your friend Ada moves away. Tonight she holds a tin can at her window. You have the other can, eight lengths of string, and a courtyard full of things you both remember.</p>
+<h2 id="heading" tabindex="-1">Connect the windows</h2>
+<p id="hint" class="note">Tap a neighboring tile or focus the string and use the arrow keys. You can go around the walls. Pass over keepsakes to bring them into the call.</p>
+<div class="field"><div id="grid" class="grid" role="group" aria-label="Courtyard"></div></div>
+<p class="meter" id="meter" role="status"></p><p class="note" id="message" role="status"></p>
+<ul class="tokens" id="tokens" aria-label="Keepsakes on the string"></ul>
+<div class="controls" id="moves">
+<button type="button" id="undo">Undo last tile</button><button type="button" id="reset">Rewind the string</button><button type="button" id="call" class="primary" disabled>Pick up the can</button>
+</div>
+<div class="controls" id="words" hidden><button type="button" id="listen" class="primary">Listen first</button><button type="button" id="speak">Speak first</button><button type="button" id="revise">Change the route</button></div>
+<section class="ending" id="ending" hidden><p id="first"></p><div id="memories"></div><p id="last"></p><button type="button" id="again">Play again</button></section>
+</main><script>
+const $=id=>document.getElementById(id);
+const tr={};
+function t(en,sk){tr[en]=sk;return en}
+[
+["Two Ends of a String","Dva konce špagátu"],["One last call across the courtyard","Posledný hovor cez dvor"],
+["Tomorrow your friend Ada moves away. Tonight she holds a tin can at her window. You have the other can, eight lengths of string, and a courtyard full of things you both remember.","Tvoja kamarátka Ada sa zajtra sťahuje. Dnes večer drží pri okne plechovku. Ty máš druhú plechovku, špagát na osem políčok a medzi vami je dvor plný spoločných spomienok."],
+["Connect the windows","Spoj okná"],["Tap a neighboring tile or focus the string and use the arrow keys. You can go around the walls. Pass over keepsakes to bring them into the call.","Ťukni na susedné políčko alebo vyber koniec špagátu a použi šípky. Múry obíď. Keď špagát povedie cez predmet, pripomenie vám ho počas hovoru."],
+["Courtyard","Dvor"],["Keepsakes on the string","Spomienky na špagáte"],["Undo last tile","Vrátiť posledné políčko"],["Rewind the string","Navinúť špagát"],["Pick up the can","Zdvihnúť plechovku"],
+["Listen first","Najprv počúvať"],["Speak first","Najprv prehovoriť"],["Change the route","Zmeniť trasu"],["Play again","Hrať znova"],
+["Your window","Tvoje okno"],["Ada’s window","Adino okno"],["Wall","Múr"],["Open tile","Voľné políčko"]
+].forEach(x=>t(...x));
+const relics={
+ 1:{icon:"🔔",name:t("Bicycle bell","Zvonček z bicykla"),lines:[
+ t("Ada taps the can twice, like the bicycle bell she rang whenever she got home.","Ada dvakrát ťukne do plechovky. Tak isto zvonila na bicykli, keď prišla domov."),
+ t("You tap the can twice, like Ada’s bicycle bell. She taps twice back before you finish the second tap.","Dvakrát ťukneš do plechovky ako na Adin zvonček z bicykla. Pri druhom ťuknutí ti už odpovedá.")
+ ]},
+ 3:{icon:"★",name:t("Chalk star","Hviezda z kriedy"),lines:[
+ t("Ada asks if the crooked chalk star is still there. You tell her it is. She asks you to leave it crooked.","Ada sa spýta, či je tam ešte krivá hviezda z kriedy. Povieš jej, že áno. Poprosí ťa, aby si ju nenarovnával."),
+ t("You tell her the chalk star survived last night’s rain. Ada laughs. “The crooked point too?”","Povieš jej, že hviezda z kriedy prežila včerajší dážď. Ada sa zasmeje. „Aj ten krivý cíp?“")
+ ]},
+ 17:{icon:"🧦",name:t("Striped sock","Pruhovaná ponožka"),lines:[
+ t("Ada brings up the striped sock that blew off the line. “I still have the other one.”","Ada spomenie pruhovanú ponožku, ktorú vietor sfúkol zo šnúry. „Tú druhú ešte mám.“"),
+ t("You tell her the striped sock is still caught on the fence. Ada says she’ll wear the other one on moving day.","Povieš jej, že pruhovaná ponožka ešte stále visí na plote. Ada vraví, že tú druhú si obuje v deň sťahovania.")
+ ]}
+};
+const errors={
+ wall:t("The string can’t go through the wall.","Cez múr špagát neprejde."),
+ next:t("Choose a tile next to the end of the string.","Vyber políčko vedľa konca špagátu."),
+ used:t("The string is already here. Undo to back up.","Tu už špagát vedie. Ak sa chceš vrátiť, použi tlačidlo späť."),
+ full:t("No string left. Undo a few tiles to try a shorter route.","Špagát sa minul. Vráť pár políčok a skús kratšiu trasu."),
+ ready:t("The string is taut. Ada lifts her can.","Špagát je napnutý. Ada zdvihne plechovku.")
+};
+const connected=t("The line is open","Spojenie funguje"),finalTitle=t("Across the courtyard","Na druhej strane dvora");
+const first=[
+ t("You press the can to your ear. For a moment there’s only Ada breathing. Then she says, “I’m glad you picked up.”","Pritlačíš si plechovku k uchu. Chvíľu počuješ len Adin dych. Potom povie: „Som rada, že si zdvihol.“"),
+ t("You start to say goodbye. What comes out instead is, “It’s going to be weird without you.” Ada lets you finish.","Začneš sa lúčiť. Namiesto rozlúčky z teba vyjde: „Bez teba to tu bude čudné.“ Ada ťa nechá dohovoriť.")
+];
+const empty=[
+ t("Neither of you fills the next silence. Ada moves the can closer. You can hear her laugh under her breath.","Ani jeden z vás ďalšie ticho nepreruší. Ada si plechovku pritiahne bližšie. Počuješ, ako sa potichu zasmeje."),
+ t("“It’ll be weird for me too,” she says. It’s the first thing she’s said about leaving that sounds like a complaint.","„Aj pre mňa to bude čudné,“ povie. Prvýkrát sa o sťahovaní zmieni tak, akoby sa jej doň ani nechcelo.")
+];
+const last=[
+ t("Before she hangs up, Ada asks you to keep your can. She says she’ll pack hers on top, where she can find it.","Kým skončíte, Ada ťa poprosí, aby si si plechovku nechal. Tú svoju si vraj zbalí navrch, aby ju ľahko našla."),
+ t("When you put the can down, you find that Ada is still holding her end of the string tight. You stay at the window a little longer.","Keď položíš plechovku, zistíš, že Ada stále drží svoj koniec špagátu napnutý. Ešte chvíľu zostaneš pri okne.")
+];
+for(let n=0;n<=8;n++)t("String left: "+n+" / 8","Zostáva špagát na "+n+" / 8 políčok");
+const names={start:"Your window",end:"Ada’s window",block:"Wall",open:"Open tile"};
+const glyph={start:"🥫",end:"🥫",block:"▧",open:"·"};
+const blocks=new Set([12,13]);
+const S=10,E=14,W=5,MAX=8;
+let route=[S],phase=0,status="";
+const adjacent=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W))===1;
+const type=i=>i===S?"start":i===E?"end":blocks.has(i)?"block":"open";
+const tile=Array.from({length:20},(_,i)=>{
+ const b=document.createElement("button"), name=relics[i]?.name??names[type(i)];
+ const col=i%W+1,row=Math.floor(i/W)+1;
+ const label=t(name+", row "+row+", column "+col,tr[name]+", riadok "+row+", stĺpec "+col);
+ b.type="button";b.className="cell";b.dataset.kind=type(i);b.setAttribute("aria-label",label);b.dataset.tile=i;
+ const span=document.createElement("span");span.setAttribute("aria-hidden","true");span.textContent=relics[i]?.icon??glyph[type(i)];b.append(span);
+ b.onclick=()=>move(i,true);$("grid").append(b);return b;
+});
+const ns="http://www.w3.org/2000/svg";
+const svg=document.createElementNS(ns,"svg");svg.classList.add("trace");svg.setAttribute("aria-hidden","true");
+const path=document.createElementNS(ns,"path");svg.append(path);$("grid").append(svg);
+function trace(){
+ const box=$("grid").getBoundingClientRect();if(!box.width)return;
+ svg.setAttribute("viewBox","0 0 "+box.width+" "+box.height);
+ path.setAttribute("d",route.map((i,n)=>{const r=tile[i].getBoundingClientRect();return (n?"L":"M")+(r.left-box.left+r.width/2)+" "+(r.top-box.top+r.height/2)}).join(" "));
+}
+function draw(focus=false){
+ const h=route.at(-1), done=h===E;
+ tile.forEach((b,i)=>{
+  b.tabIndex=phase===0&&i===h?0:-1;
+  b.dataset.used=route.includes(i);b.dataset.head=i===h;b.dataset.next=phase===0&&!done&&adjacent(h,i)&&!blocks.has(i)&&!route.includes(i);
+  if(i===h)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+ });
+ $("meter").textContent="String left: "+(MAX-route.length+1)+" / 8";
+ $("message").textContent=status;
+ const memories=route.filter(i=>relics[i]);
+ $("tokens").replaceChildren(...memories.map(i=>{const li=document.createElement("li");li.dataset.memory=i;li.textContent=relics[i].name;return li}));
+ $("undo").disabled=route.length===1;$("reset").disabled=route.length===1;$("call").disabled=!done;
+ $("hint").hidden=phase!==0;$("moves").hidden=phase!==0;$("words").hidden=phase!==1;$("ending").hidden=phase!==2;
+ $("heading").textContent=phase===0?"Connect the windows":phase===1?connected:finalTitle;
+ trace();if(focus)tile[h].focus({preventScroll:true});
+}
+function move(i,focus){
+ if(phase!==0)return;
+ const head=route.at(-1);
+ if(i===route.at(-2)){route.pop();status=""}
+ else if(i===head)return;
+ else if(!adjacent(head,i))status=errors.next;
+ else if(blocks.has(i))status=errors.wall;
+ else if(route.includes(i))status=errors.used;
+ else if(head===E)return;
+ else if(route.length>MAX)status=errors.full;
+ else{route.push(i);status=i===E?errors.ready:""}
+ draw(focus);
+}
+$("grid").addEventListener("keydown",ev=>{
+ const step={ArrowUp:-W,ArrowDown:W,ArrowLeft:-1,ArrowRight:1}[ev.key];
+ if(step===undefined||phase!==0)return;
+ ev.preventDefault();const h=route.at(-1),i=h+step;if(i>=0&&i<20&&adjacent(h,i))move(i,true);
+});
+function toPhase(p){phase=p;draw();$("heading").focus()}
+$("undo").onclick=()=>{if(route.length>1){route.pop();status="";draw(true)}};
+$("reset").onclick=()=>{route=[S];status="";draw(true)};
+$("call").onclick=()=>{if(route.at(-1)===E)toPhase(1)};
+$("revise").onclick=()=>toPhase(0);
+function conclude(order){
+ const saved=route.filter(i=>relics[i]);
+ $("first").textContent=first[order];
+ $("memories").replaceChildren(...(saved.length?saved.map(i=>relics[i].lines[order]):[empty[order]]).map(s=>{const p=document.createElement("p");p.textContent=s;return p}));
+ $("last").textContent=last[order];toPhase(2);
+}
+$("listen").onclick=()=>conclude(0);$("speak").onclick=()=>conclude(1);
+$("again").onclick=()=>{route=[S];status="";toPhase(0)};
+draw();
+new ResizeObserver(trace).observe($("grid"));
+window.arcadeSlovak={exact:tr,templates:{}};
+</script><script src="./arcade-language.js"></script></body></html>

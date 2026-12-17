@@ -73,3 +73,9 @@ Give an old station bench a new home, then come back to see who sits there. Play
 [![PLAY PLEASE DO NOT SHAKE](play-please-do-not-shake.svg)](https://boriz0.github.io/mini-arcade-play/please-do-not-shake.html)
 
 Carry a birthday cake over three bumps and see what happens to the frosting portrait. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## Two Ends of a String
+
+[![PLAY TWO ENDS OF A STRING](play-two-ends-of-a-string.svg)](https://boriz0.github.io/mini-arcade-play/two-ends-of-a-string.html)
+
+Run a string between two windows. The route decides which little memories make it across. Play in English or Slovak with a keyboard, mouse, or touchscreen.
