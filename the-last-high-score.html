@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#16152a"><title>The Last High Score</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#141325;--cab:#232340;--ink:#fffaef;--muted:#cbc9e6;--gold:#ffdf88;--pink:#ffb5cc;--line:#575477}
+body{margin:0;background:radial-gradient(ellipse at 50% 20%,#2b2549,var(--bg) 72%);color:var(--ink);font:1rem/1.44 system-ui,sans-serif;min-height:100vh}
+main{width:min(100%,660px);padding:16px clamp(12px,4vw,25px) 25px;margin:auto}a{color:var(--gold)}h1,h2,p{margin:0}h1{font-size:clamp(2rem,7vw,3.55rem);line-height:1.04;letter-spacing:-.05em;margin:.2rem 0 .45rem}h2{line-height:1.15;font-size:1.5rem;margin-bottom:.5rem}.eyebrow,.label{font-weight:750;color:var(--gold);font-size:.77rem;letter-spacing:.085em;text-transform:uppercase}.intro{color:var(--muted);max-width:57ch;margin-bottom:.9rem}.cab{border:1px solid var(--line);border-radius:20px;padding:clamp(10px,4vw,20px);background:var(--cab);box-shadow:0 12px 0 #111123,0 20px 34px #06061180}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}.stats div{min-width:0;background:#171728;padding:7px 4px;text-align:center;border-radius:8px}.stats b{display:block;color:var(--ink);font-family:ui-monospace,monospace;font-size:clamp(1.05rem,4vw,1.55rem);line-height:1.1}.stats span{display:block;font-size:.73rem;color:var(--muted)}.how{font-size:.91rem;margin-bottom:10px;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.screen{background:repeating-linear-gradient(#141726 0 4px,#171a2a 4px 5px);border:1px solid #6c6592;border-radius:12px;padding:10px}.screen .row{margin-top:5px}.screen .row:first-of-type{margin-top:0}.cell,button.lane{min-width:0;min-height:42px;border-radius:6px;border:1px solid #41435f;text-align:center;display:grid;place-items:center;position:relative;background:#242742;color:var(--ink);padding:1px;font-family:ui-monospace,monospace;font-size:clamp(.85rem,4vw,1.3rem);font-weight:800}.preview{opacity:.76}.cell[data-kind="star"],button[data-kind="star"]{color:var(--gold)}.cell[data-kind="ticket"],button[data-kind="ticket"]{color:var(--pink)}.ship{background:#121729;color:#8ce4e0}.ship.current{border-color:#8ce4e0;color:#8ce4e0;background:#1f444d}.next-label{margin-top:7px}.key-buttons{margin:6px 0 0}.lane:not(:disabled){cursor:pointer;border-color:#aaa4ce;background:#3c3b64;min-height:48px}.lane:disabled{opacity:.37}.help{font-size:.78rem;color:var(--muted);margin:7px 0 0}.feedback{min-height:1.55em;color:var(--pink);font-weight:700;font-size:.9rem;margin-top:8px}.legend{display:flex;flex-wrap:wrap;gap:4px 13px;color:var(--muted);font-size:.8rem;margin-top:7px}.legend b{color:var(--gold)}button:focus-visible,a:focus-visible{outline:3px solid #9deee5;outline-offset:3px}button:hover:not(:disabled){filter:brightness(1.15)}
+.finish{border:1px solid #bd8799;border-radius:13px;background:#331e39;padding:clamp(13px,4vw,26px)}.finish p+p{margin-top:.65rem}.finish .result{font-weight:800;color:var(--gold);margin-bottom:.7rem}.record-board{display:flex;justify-content:space-between;gap:12px;padding:8px 11px;margin:9px 0 11px;border:1px solid #6c6592;border-radius:6px;background:#1f1b34;color:var(--gold);font:800 .95rem ui-monospace,monospace}.finish .tickets{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}.ticket{font:800 .85rem ui-monospace,monospace;padding:6px 9px;border-radius:3px;background:#ffb5cc;color:#411e37;border:1px dashed #812f53;animation:arrive .3s ease-out both}.again{appearance:none;min-height:46px;font:inherit;font-weight:800;color:#1c203c;background:var(--gold);border:0;border-radius:8px;padding:6px 14px;cursor:pointer;margin-top:15px}.back{display:inline-block;margin-bottom:11px;font-size:.88rem}@keyframes arrive{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><main>
+<a class="back" href="./">← Mini Arcade</a>
+<p class="eyebrow">One credit left</p><h1>The Last High Score</h1>
+<p class="intro">The arcade closes for good tonight. For years, you and Klara have taken turns stealing first place under P1 and KLA. She has fed the last token into the machine and stepped aside.</p>
+<div class="cab">
+ <div class="stats"><div><b id="score">00</b><span>Your score</span></div><div><b>12</b><span>Klara’s record</span></div><div><b id="round">1 / 8</b><span>Drop</span></div><div><b id="ticket-count">0</b><span>Tickets</span></div></div>
+ <section id="play">
+ <p class="how">Catch one thing per drop. Stay in your lane or move one lane sideways. The row above shows what’s coming next.</p>
+ <div class="screen">
+ <p class="label" id="preview-label">Next drop</p><div class="row preview" id="preview" aria-hidden="true"></div>
+ <p class="label next-label" id="drop-label">Catch now</p><div class="row key-buttons" id="lanes" role="group" aria-labelledby="drop-label"></div>
+ <div class="row" id="ship" aria-hidden="true"></div>
+ </div>
+ <div class="legend"><span><b>★</b> <span>2 points</span></span><span><b>●</b> <span>1 point</span></span><span><b>▰</b> <span>Paper ticket, no points</span></span></div>
+ <p class="help">Choose a lit lane. Keyboard: ← / ↓ / →, or Tab and Enter.</p>
+ <p id="feedback" class="feedback" role="status"></p>
+ </section>
+ <section id="ending" class="finish" hidden>
+ <h2 tabindex="-1" id="end-title">The screen goes dark.</h2><div class="record-board"><span>Record</span><span id="record"></span></div><p class="result" id="result"></p>
+ <p id="klara"></p><div class="tickets" id="tickets" aria-hidden="true"></div><p id="paper"></p>
+ <button class="again" id="again">Play the last credit again</button>
+ </section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const sk={};const t=(en,sl)=>(sk[en]=sl,en);
+[
+ ['The Last High Score','Posledný rekord'],['← Mini Arcade','← Miniherňa'],['One credit left','Zostáva jeden žetón'],
+ ['The arcade closes for good tonight. For years, you and Klara have taken turns stealing first place under P1 and KLA. She has fed the last token into the machine and stepped aside.','Dnes večer herňu nadobro zatvoria. Roky ste sa s Klárou striedali na prvom mieste ako P1 a KLA. Vhodila do automatu posledný žetón a ustúpila.'],
+ ['Tickets','Lístky'],['Record','Rekord'],['Your score','Tvoje skóre'],['Klara’s record','Klárin rekord'],['Drop','Kolo'],
+ ['Catch one thing per drop. Stay in your lane or move one lane sideways. The row above shows what’s coming next.','V každom kole chyť jednu vec. Zostaň vo svojej dráhe alebo sa posuň o jednu vedľa. Horný riadok ukazuje, čo príde v ďalšom kole.'],
+ ['Next drop','Ďalšie kolo'],['Catch now','Chyť teraz'],['2 points','2 body'],['1 point','1 bod'],['Paper ticket, no points','Papierový lístok bez bodov'],
+ ['Choose a lit lane. Keyboard: ← / ↓ / →, or Tab and Enter.','Vyber rozsvietenú dráhu. Klávesnica: ← / ↓ / → alebo Tab a Enter.'],
+ ['The screen goes dark.','Obrazovka zhasne.'],['Play the last credit again','Zahrať posledný žetón znova']
+].forEach(([a,b])=>t(a,b));
+const items={
+ star:{mark:'★',points:2,label:t('star, 2 points','hviezda, 2 body'),caught:t('Caught a star. +2 points.','Hviezda. +2 body.')},
+ coin:{mark:'●',points:1,label:t('coin, 1 point','minca, 1 bod'),caught:t('Caught a coin. +1 point.','Minca. +1 bod.')},
+ ticket:{mark:'▰',points:0,label:t('paper ticket, no points','papierový lístok, bez bodov'),caught:t('A pink ticket slips out of the machine.','Z automatu vykĺzne ružový lístok.')},
+ empty:{mark:'·',points:0,label:t('empty','prázdna'),caught:t('Nothing caught.','Nič si nechytil.')}
+};
+const pattern=[[1,3],[0,3],[1,2],[2,1],[3,0],[4,1],[3,2],[2,3]];
+const board=pattern.map(([star,ticket],r)=>Array.from({length:5},(_,i)=>i===star?'star':i===ticket?'ticket':(i+r)%3===0?'empty':'coin'));
+for(let i=0;i<5;i++)Object.values(items).forEach(({label})=>t('Lane '+(i+1)+': '+label,'Dráha '+(i+1)+': '+sk[label]));
+const resultText=[
+ [t('Klara keeps the record.','Rekord zostáva Kláre.'),t('“Twelve,” Klara says. “I was hoping you’d make me work for it one more time.” But she doesn’t sound disappointed.','„Dvanásť,“ povie Klára. „Dúfala som, že mi to ešte raz poriadne sťažíš.“ Ale neznie sklamane.')],
+ [t('You tie the record.','Vyrovnávaš rekord.'),t('The board puts you side by side. Klara laughs. “Ten years and it never occurred to us to do that.”','Na tabuli sú vaše iniciály vedľa seba. Klára sa zasmeje: „Desať rokov a toto nám ani raz nenapadlo.“')],
+ [t('You beat the record.','Prekonávaš rekord.'),t('Your initials flash over Klara’s. She thumps the glass once, proud enough to forget to pretend she’s annoyed.','Tvoje iniciály blikajú nad Klárinými. Buchne dlaňou do skla. Od hrdosti úplne zabudne predstierať, že ju to hnevá.')]
+];
+const paperText=[
+ t('Klara takes a faded pink ticket out of her wallet. Your old initials are on the back. “You thought I threw these away whenever you beat me.” She tucks it into your hand. “This one was the first.”','Klára vytiahne z peňaženky vyblednutý ružový lístok. Na jeho zadnej strane sú tvoje staré iniciály. „Myslel si, že ich vždy vyhodím, keď ma porazíš.“ Vtlačí ti ho do dlane. „Tento bol prvý.“'),
+ t('Klara lays a faded pink ticket next to the one you caught. The old one has your initials on the back. She writes hers on yours. “There. Now we both have one.”','Klára položí vyblednutý ružový lístok vedľa toho, čo si chytil. Na starom sú tvoje iniciály. Na tvoj napíše svoje. „Tak. Teraz máme každý jeden.“'),
+ t('Klara pulls a faded pink ticket from her wallet. Your initials are on the back. You slide the tickets you caught into her hand. She writes tomorrow’s date on the top one. “Breakfast? No leaderboard.”','Klára vytiahne z peňaženky vyblednutý ružový lístok. Na zadnej strane sú tvoje iniciály. Podáš jej lístky, ktoré si chytil. Na vrchný napíše zajtrajší dátum. „Raňajky? Bez tabuľky rekordov.“')
+];
+let row=0,lane=2,score=0,count=0;
+const buttons=Array.from({length:5},(_,i)=>{const b=document.createElement('button');b.className='lane';b.type='button';b.addEventListener('click',()=>pick(i));$('lanes').append(b);return b});
+function cells(parent,list){parent.replaceChildren(...list.map(([mark,cls,kind])=>{const el=document.createElement('div');el.className=cls;el.textContent=mark;if(kind)el.dataset.kind=kind;return el}))}
+function draw(){
+ $('ticket-count').textContent=count;
+ $('score').textContent=String(score).padStart(2,'0');$('round').textContent=Math.min(row+1,8)+' / 8';
+ if(row===8)return end();
+ const upcoming=board[row+1]||Array(5).fill('empty');
+ cells($('preview'),upcoming.map(key=>[items[key].mark,'cell',key]));
+ $('preview-label').textContent=row===7?t('Last drop','Posledné kolo'):'Next drop';
+ buttons.forEach((b,i)=>{const key=board[row][i];b.disabled=Math.abs(i-lane)>1;b.dataset.kind=key;b.textContent=items[key].mark;b.setAttribute('aria-label','Lane '+(i+1)+': '+items[key].label)});
+ cells($('ship'),buttons.map((_,i)=>[i===lane?'▲':'','cell ship'+(i===lane?' current':'')]));
+}
+function pick(i){
+ if(row>=8||i<0||i>4||Math.abs(i-lane)>1)return;
+ lane=i;const key=board[row][i];score+=items[key].points;if(key==='ticket')count++;
+ row++;$('feedback').textContent=items[key].caught;draw();
+}
+function end(){
+ $('play').hidden=true;$('ending').hidden=false;
+ const [result,story]=resultText[score<12?0:score===12?1:2];
+ $('record').textContent=score>12?'P1 '+score:score===12?'P1 · KLA 12':'KLA 12';
+ $('result').textContent=result;$('klara').textContent=story;$('paper').textContent=paperText[Math.min(count,2)];
+ $('tickets').replaceChildren(...Array.from({length:count+1},(_,i)=>{const el=document.createElement('span');el.className='ticket';el.textContent=i===0?'P1':count===1?'K':'★';return el}));
+ $('end-title').focus();
+}
+$('again').addEventListener('click',()=>{row=score=count=0;lane=2;$('play').hidden=false;$('ending').hidden=true;$('feedback').textContent='';draw();buttons[2].focus()});
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||row>=8||e.defaultPrevented)return;const d={ArrowLeft:-1,ArrowDown:0,ArrowRight:1}[e.key];if(d===undefined)return;e.preventDefault();if(!e.repeat){const focused=buttons.includes(document.activeElement);pick(lane+d);if(focused&&row<8)buttons[lane].focus()}});
+t('Last drop','Posledné kolo');draw();window.arcadeSlovak={exact:sk,templates:{}};
+</script><script src="./arcade-language.js"></script></body></html>

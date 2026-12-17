@@ -91,3 +91,9 @@ Rehearse three dance moves with Zora. When she freezes onstage, give her a cue s
 [![PLAY A LITTLE MORE LINE](play-a-little-more-line.svg)](https://boriz0.github.io/mini-arcade-play/a-little-more-line.html)
 
 Read the wind, fly a paper kite, and decide whether to share the spool. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## The Last High Score
+
+[![PLAY THE LAST HIGH SCORE](play-the-last-high-score.svg)](https://boriz0.github.io/mini-arcade-play/the-last-high-score.html)
+
+Pick a lane in the arcade’s last game. Chase the record or catch the paper tickets that points can’t buy. Play in English or Slovak with a keyboard, mouse, or touchscreen.
