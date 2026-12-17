@@ -97,3 +97,9 @@ Read the wind, fly a paper kite, and decide whether to share the spool. Play in 
 [![PLAY THE LAST HIGH SCORE](play-the-last-high-score.svg)](https://boriz0.github.io/mini-arcade-play/the-last-high-score.html)
 
 Pick a lane in the arcade’s last game. Chase the record or catch the paper tickets that points can’t buy. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## Room Tone
+
+[![PLAY ROOM TONE](play-room-tone.svg)](https://boriz0.github.io/mini-arcade-play/room-tone.html)
+
+Pack a five-second tape with sounds from home. Play it on your first night away. Play in English or Slovak with a keyboard, mouse, or touchscreen.

@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172b25"><title>Room Tone</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}:root{color-scheme:dark;--ink:#fff5df;--muted:#d0d5bd;--gold:#ffdaa4;--line:#58756a;--panel:#203c33}
+body{margin:0;background:radial-gradient(ellipse at 75% 0%,#3e5a48,#132621 65%);color:var(--ink);font:1rem/1.48 system-ui,sans-serif;min-height:100vh}main{width:min(760px,100%);margin:auto;padding:16px clamp(12px,4vw,25px) 25px}p,h1,h2,ol{margin:0}a{color:var(--gold)}.back{display:inline-block;font-size:.88rem;margin-bottom:12px}h1{font:700 clamp(2.4rem,9vw,4.4rem)/1 Georgia,serif;letter-spacing:-.05em;margin:.2rem 0 .45rem}h2{font:700 1.65rem/1.1 Georgia,serif;margin-bottom:8px}.tag{color:var(--gold);font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:800}.intro,.muted{color:var(--muted)}.intro{max-width:62ch;margin-bottom:13px}.panel{padding:clamp(10px,4vw,20px);border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:0 12px 26px #091a1677}.deck{position:relative;background:#1a2623;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0}.deck header{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.reel{height:11px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}.reel i{background:#46524c;border-radius:4px}.reel i.filled{background:#ffd293}.count{font:800 .95rem ui-monospace,monospace}.track{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}.track li{padding:3px 7px;border-radius:5px;background:#355248;color:#fff4db;font-size:.83rem}.track li.active{background:#ffe5b8;color:#21332b;outline:2px solid #fff4d2}.clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.clip{min-width:0;border:1px solid var(--line);border-radius:9px;padding:8px;background:#27483b}.clip:has([aria-pressed=true]){border-color:var(--gold)}.clip:has([data-playing=true]){background:#3a5946}.clip p{font-size:.83rem;color:var(--muted);margin:2px 0 7px}.clip b{font-size:.95rem}.clip .row{display:flex;flex-wrap:wrap;gap:5px}.clip button{flex:1}
+button{color:var(--ink);min-height:44px;background:#223b33;border:1px solid #789181;border-radius:7px;font:inherit;font-weight:700;cursor:pointer;padding:5px 8px}button:hover:not(:disabled){filter:brightness(1.15)}button:disabled{opacity:.55;cursor:not-allowed}button[aria-pressed=true],.primary{background:#ffdaa4;color:#23372e;border-color:#ffc875}button:focus-visible,a:focus-visible{outline:3px solid #e3ffae;outline-offset:3px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.status{font-size:.86rem;color:var(--gold);min-height:1.55em;margin:7px 0 0}.room{position:relative;overflow:hidden;height:144px;margin:12px 0;background:linear-gradient(100deg,#152b36,#293e49 73%,#162b36);border:1px solid #758a85;border-radius:9px;display:grid;place-items:center}.room::after{content:'';position:absolute;bottom:0;background:#142522;height:22%;width:100%;border-top:1px solid #7d765d}.window{position:absolute;width:60px;height:76px;border:4px solid #617c82;left:8%;top:11%;background:#10242e;box-shadow:inset 0 0 12px #647f8b}.lamp{width:125px;height:92px;border-radius:80% 80% 12px 12px;background:radial-gradient(ellipse at bottom,#ffdda49c,transparent 71%);position:absolute;bottom:21%;right:7%;opacity:.5}.capsule{z-index:1;align-self:end;margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.capsule span{padding:4px 8px;color:#392919;background:#ffe1ae;border-radius:4px;border:1px solid #ffe6bf;font-weight:750;font-size:.83rem}.caption{font-size:.9rem;color:var(--gold);min-height:1.55em}.reflect{margin-top:7px}.epilogue{margin:9px 0 0;color:var(--gold)}@media(max-width:440px){.clip .row button{flex-basis:100%}}@media(prefers-reduced-motion:no-preference){.lamp{transition:opacity .2s}.room.sounding .lamp{opacity:1}}
+</style></head><body><main>
+<a class="back" href="./">← Mini Arcade</a>
+<p class="tag">A tape for the first night</p><h1>Room Tone</h1>
+<p class="intro">You’re moving out tomorrow. Mom says there’s room on the tape for five seconds. Not enough for a goodbye. Enough for some of the sounds you won’t hear in your new flat.</p>
+<div class="panel">
+<section id="mix"><h2>Record the house</h2><p class="muted">Preview a sound, then put it on the tape. Pick at least two. The order you add them is the order they play. You can play with sound off.</p>
+<div class="deck"><header><span class="tag">Tape used</span><span class="count" id="used">0 / 5 s</span></header><div class="reel" id="meter" aria-hidden="true"></div><ol class="track" id="draft"></ol></div>
+<div class="clips" id="clips"></div><p class="status" id="mix-status" role="status"></p><div class="actions"><button class="primary" id="finish" disabled>Take the tape with you</button></div></section>
+<section id="night" hidden><h2 tabindex="-1" id="night-title">First night in the new flat</h2><p class="muted">The boxes are still closed. You set the tape player on the floor.</p>
+<div class="room" id="room"><i class="window" aria-hidden="true"></i><i class="lamp" aria-hidden="true"></i><div class="capsule" id="props" aria-hidden="true"></div></div>
+<ol class="track" id="final-track"></ol><p class="caption" id="caption" role="status"></p>
+<div aria-live="polite"><p class="reflect" id="reflection" hidden></p><p class="epilogue" id="epilogue" hidden></p></div>
+<div class="actions"><button class="primary" id="listen">Play your tape</button><button id="restart">Make another tape</button></div></section>
+</div></main><script>
+const $=id=>document.getElementById(id),sk={},t=(a,b)=>(sk[a]=b,a);
+[
+['Room Tone','Zvuky domova'],['← Mini Arcade','← Miniherňa'],['A tape for the first night','Kazeta na prvú noc'],
+['You’re moving out tomorrow. Mom says there’s room on the tape for five seconds. Not enough for a goodbye. Enough for some of the sounds you won’t hear in your new flat.','Zajtra sa sťahuješ. Mama vraví, že na kazete zostalo päť sekúnd. Na rozlúčku je to málo. Na pár zvukov, ktoré v novom byte už nepočuješ, to stačí.'],
+['Record the house','Nahraj zvuky domova'],
+['Preview a sound, then put it on the tape. Pick at least two. The order you add them is the order they play. You can play with sound off.','Vypočuj si zvuk a pridaj ho na kazetu. Vyber aspoň dva. Prehrajú sa v poradí, v akom ich pridáš. Hra funguje aj bez zvuku.'],
+['Tape used','Nahratý čas'],['Take the tape with you','Vezmi kazetu so sebou'],
+['First night in the new flat','Prvá noc v novom byte'],['The boxes are still closed. You set the tape player on the floor.','Škatule sú ešte zatvorené. Položíš prehrávač na zem.'],
+['Play your tape','Prehrať kazetu'],['Stop tape','Zastaviť kazetu'],['Make another tape','Nahrať ďalšiu kazetu'],
+['Preview','Vypočuť'],['Stop','Zastaviť'],['Add','Pridať'],['Remove','Odobrať'],
+['Tape is full for this sound.','Na tento zvuk už na kazete nie je miesto.'],['The tape clicks off.','Kazeta docvakne.']
+].forEach(([a,b])=>t(a,b));
+const clips=[
+ [t('Kettle','Kanvica'),2,t('The kettle hisses, then clicks.','Kanvica zasyčí a cvakne.'),t('For a second, you reach for the second mug. You still haven’t unpacked the first.','Na chvíľu siahneš za druhým hrnčekom. Ešte si nevybalil ani ten prvý.'),'☕'],
+ [t('Keys','Kľúče'),1,t('Keys clatter into the blue bowl.','Kľúče zarachotia v modrej miske.'),t('You turn toward the door before you remember nobody else has a key here.','Obzrieš sa ku dverám, až potom ti dôjde, že od tohto bytu nikto iný nemá kľúč.'),'⚿'],
+ [t('Rain','Dážď'),3,t('Rain rattles on the old metal sill.','Dážď bubnuje na starý plechový parapet.'),t('The rain outside is hitting a different sill. For a moment the two don’t sound so far apart.','Vonku dážď bubnuje na iný parapet. Na chvíľu sa nezdá, že sú od seba tak ďaleko.'),'☂'],
+ [t('Stairs','Schody'),2,t('Three steps and a familiar creak.','Tri kroky a známe zavŕzganie.'),t('You’re still waiting for the fourth creak. You never knew you knew the stairs that well.','Ešte čakáš na štvrté zavŕzganie. Netušil si, že tie schody poznáš až tak dobre.'),'▤'],
+ [t('Two knocks','Dve zaklopania'),1,t('Two soft knocks. Mom’s way of asking to come in.','Dve tiché zaklopania. Tak sa mama pýta, či môže vojsť.'),t('“Come in,” you say out loud, and surprise yourself.','„Ďalej,“ povieš nahlas. Prekvapí ťa to.'),'✊'],
+ [t('Curtain','Záclona'),2,t('The curtain rings run along the rail.','Krúžky záclony zaštrngajú na tyči.'),t('Tomorrow, you decide, the first thing you’ll buy is curtains. Not chairs.','Zajtra si ako prvé kúpiš záclony. Nie stoličky.'),'▥']
+];
+const ending=t('You turn the tape over. The other side is blank. You leave it that way for now.','Otočíš kazetu. Druhá strana je prázdna. Zatiaľ ju tak necháš.');
+let picks=[],stored=[],run=0,timers=[],ctx,master,playing=null;
+const controls=clips.map(([name,sec,caption],i)=>{
+ const art=document.createElement('article');art.className='clip';const title=document.createElement('b');title.textContent=name+' · '+sec+' s';t(title.textContent,sk[name]+' · '+sec+' s');
+ const p=document.createElement('p');p.textContent=caption;
+ const row=document.createElement('div');row.className='row';const a=document.createElement('button'),b=document.createElement('button');
+ for(const label of ['Preview','Stop','Add','Remove'])t(label+': '+name,sk[label]+': '+sk[name]);
+ a.addEventListener('click',()=>{if(playing===i){stop();return}play([i],i)});
+ b.addEventListener('click',()=>{stop();if(picks.includes(i))picks=picks.filter(x=>x!==i);else if(used()+sec<=5)picks.push(i);else{$('mix-status').textContent='Tape is full for this sound.';return}draw()});
+ row.append(a,b);art.append(title,p,row);$('clips').append(art);return {a,b};
+});
+const used=()=>picks.reduce((n,i)=>n+clips[i][1],0);
+function list(root,ids){root.replaceChildren(...ids.map(i=>{const el=document.createElement('li');el.textContent=clips[i][0];el.dataset.id=i;return el}))}
+function draw(){
+ const n=used();$('used').textContent=n+' / 5 s';$('meter').replaceChildren(...Array.from({length:5},(_,i)=>{const a=document.createElement('i');if(i<n)a.className='filled';return a}));
+ list($('draft'),picks);$('finish').disabled=picks.length<2;$('mix-status').textContent='';sync();
+}
+function sync(){
+ clips.forEach(([name],i)=>{const a=controls[i].a,b=controls[i].b;const pa=playing===i?'Stop':'Preview',pb=picks.includes(i)?'Remove':'Add';
+ a.textContent=pa;a.setAttribute('aria-label',pa+': '+name);a.dataset.playing=String(playing===i);b.textContent=pb;b.setAttribute('aria-label',pb+': '+name);b.setAttribute('aria-pressed',String(picks.includes(i)));});
+ $('listen').textContent=playing==='tape'?'Stop tape':'Play your tape';
+}
+function stop(){run++;timers.forEach(clearTimeout);timers=[];if(master){master.disconnect();master=null}playing=null;$('room').classList.remove('sounding');$('caption').textContent='';$('mix-status').textContent='';document.querySelectorAll('.track .active').forEach(e=>e.classList.remove('active'));sync()}
+function make(i,time,dest){
+ const tone=(d,f,to,v,at=0,type='sine')=>{const n=ctx.createOscillator(),g=ctx.createGain(),s=time+at;n.type=type;n.frequency.setValueAtTime(f,s);n.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(v,s+.009);g.gain.exponentialRampToValueAtTime(.001,s+d);n.connect(g);g.connect(dest);n.start(s);n.stop(s+d+.01)};
+ const noise=(d,f,v,at=0,mode='bandpass')=>{const n=ctx.createBufferSource(),g=ctx.createGain(),filter=ctx.createBiquadFilter(),s=time+at,len=Math.ceil(ctx.sampleRate*d);const buffer=ctx.createBuffer(1,len,ctx.sampleRate),a=buffer.getChannelData(0);for(let j=0;j<len;j++)a[j]=Math.random()*2-1;n.buffer=buffer;filter.type=mode;filter.frequency.value=f;g.gain.setValueAtTime(.001,s);g.gain.linearRampToValueAtTime(v,s+Math.min(.055,d/3));g.gain.exponentialRampToValueAtTime(.001,s+d);n.connect(filter);filter.connect(g);g.connect(dest);n.start(s)};
+ if(i===0){noise(1.55,3100,.22);tone(.9,480,1240,.1,.56);noise(.12,1800,.5,1.77)}
+ if(i===1)[0,.09,.19,.33,.52].forEach((a,j)=>{tone(.1,1400+j*280,470+j*160,.12,a,'triangle');noise(.08,3200,.18,a)});
+ if(i===2){noise(2.9,2200,.15,0,'lowpass');for(let j=0;j<20;j++)noise(.07,900+j*35,.12,j*.139);}
+ if(i===3)[.15,.66,1.26].forEach((a,j)=>{tone(.23,105,43,.18,a);noise(.27,j===2?1250:430,.19,a);if(j===2)tone(.45,360,240,.11,a+.12,'triangle')});
+ if(i===4)[.12,.43].forEach(a=>{tone(.19,165,68,.22,a);noise(.07,650,.25,a)});
+ if(i===5){noise(1.45,2200,.2);[.18,.4,.7,1,1.36].forEach((a,j)=>tone(.14,1050-j*74,660,.1,a,'triangle'))}
+}
+async function play(ids,mode){
+ stop();const token=run;playing=mode;sync();
+ if(mode==='tape'){$('reflection').hidden=true;$('epilogue').hidden=true;}
+ let target=null;try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){ctx??=new AC();if(ctx.state!=='running')ctx.resume().catch(()=>{});target=ctx.createGain();target.gain.value=.63;target.connect(ctx.destination);master=target}}catch{}
+ let offset=0;const now=ctx?.currentTime??0;
+ ids.forEach((i,j)=>{if(target)make(i,now+.03+offset,target);timers.push(setTimeout(()=>{if(run!==token)return;if(mode==='tape'){$('caption').textContent=clips[i][2];$('room').classList.add('sounding');[...$('final-track').children].forEach((el,k)=>el.classList.toggle('active',j===k))}else $('mix-status').textContent=clips[i][2]},30+1000*offset));offset+=clips[i][1]});
+ timers.push(setTimeout(()=>{if(run!==token)return;stop();if(mode==='tape'){$('caption').textContent='The tape clicks off.';$('reflection').textContent=clips[ids[0]][3];$('reflection').hidden=false;$('epilogue').textContent=ending;$('epilogue').hidden=false;}},60+1000*offset));
+}
+$('finish').addEventListener('click',()=>{
+ if(picks.length<2)return;stop();stored=[...picks];$('mix').hidden=true;$('night').hidden=false;list($('final-track'),stored);
+ $('props').replaceChildren(...stored.map(i=>{const x=document.createElement('span');x.textContent=clips[i][4];return x}));
+ $('night-title').focus();
+});
+$('listen').addEventListener('click',()=>{if(playing==='tape')stop();else play(stored,'tape')});
+$('restart').addEventListener('click',()=>{stop();picks=[];stored=[];$('reflection').hidden=true;$('epilogue').hidden=true;$('night').hidden=true;$('mix').hidden=false;draw();controls[0].a.focus()});
+draw();window.arcadeSlovak={exact:sk,templates:{}};
+</script><script src="./arcade-language.js"></script></body></html>
