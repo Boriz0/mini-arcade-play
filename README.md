@@ -79,3 +79,9 @@ Carry a birthday cake over three bumps and see what happens to the frosting port
 [![PLAY TWO ENDS OF A STRING](play-two-ends-of-a-string.svg)](https://boriz0.github.io/mini-arcade-play/two-ends-of-a-string.html)
 
 Run a string between two windows. The route decides which little memories make it across. Play in English or Slovak with a keyboard, mouse, or touchscreen.
+
+## The Backup Dancer
+
+[![PLAY THE BACKUP DANCER](play-the-backup-dancer.svg)](https://boriz0.github.io/mini-arcade-play/the-backup-dancer.html)
+
+Rehearse three dance moves with Zora. When she freezes onstage, give her a cue she knows. Play in English or Slovak with a keyboard, mouse, or touchscreen.
